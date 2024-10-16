@@ -1,4 +1,4 @@
-extends Button
+extends ControllerButton
 
 
 #func _on_pressed():
