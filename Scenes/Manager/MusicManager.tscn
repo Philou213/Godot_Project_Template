@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" path="res://Scripts/Manager/MusicManager.gd" id="1_dxv8p"]
 
-[node name="MusicManager" type="AudioStreamPlayer"]
-autoplay = true
+[node name="MusicManager" type="Node"]
 script = ExtResource("1_dxv8p")
+crossfade_time = 1.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -80.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+volume_db = -80.0
