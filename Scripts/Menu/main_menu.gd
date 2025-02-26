@@ -1,6 +1,6 @@
-extends Control
+extends Node2D
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	SubsystemManager.get_music_manager()
+	if get_tree().current_scene == self :
+		SubSystemManager.get_scene_manager().load_main_menu.call_deferred(Vector2.ZERO)
+		queue_free()
