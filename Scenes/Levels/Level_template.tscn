@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://5aby6u28a7xv"]
+[gd_scene load_steps=2 format=3 uid="uid://5aby6u28a7xv"]
+
+[ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_ihkxr"]
 
 [node name="LevelTemplate" type="Node2D"]
 
@@ -13,3 +15,10 @@ size_flags_vertical = 6
 text = "Game level"
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PauseMenu" parent="Camera2D" instance=ExtResource("1_ihkxr")]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0

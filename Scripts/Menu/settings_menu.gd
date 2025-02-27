@@ -63,11 +63,6 @@ func _on_tab_changed(_tab: int) -> void:
 func _ready() -> void:
 	get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	
-	if get_tree().current_scene == get_parent().get_parent() :
-		SubSystemManager.get_scene_manager().load_settings_menu.call_deferred(Vector2.ZERO)
-		get_parent().get_parent().queue_free()
-		return
-	
 	_update_fullscreen_mode()
 	addVsyncs()
 	update_volume_sliders()
@@ -141,7 +136,6 @@ func _on_fullscreen_check_box_toggled(toggled_on: bool) -> void:
 func _on_back_pressed() -> void:
 	if restore_on_exit :
 		if !exiting :
-			SubSystemManager.get_hud_manager()._start_speedrun_counter()
 			SubSystemManager.get_scene_manager().load_previous_scene()
 			exiting = true
 	else :
