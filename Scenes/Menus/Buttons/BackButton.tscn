@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dwg5gvl6rrjeg"]
 
-[ext_resource type="Script" path="res://Scripts/floating_ui.gd" id="1_pmpv1"]
+[ext_resource type="Script" path="res://Scripts/UI/floating_ui.gd" id="1_pmpv1"]
 [ext_resource type="Texture2D" uid="uid://cexyw4bucmdps" path="res://Assets/Icons/back.svg" id="2_clchx"]
 [ext_resource type="Script" path="res://Scripts/Buttons/back_script.gd" id="3_uvvv1"]
 
@@ -8,8 +8,6 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_pmpv1")
-vertical_intensity = 7.0
-horizontal_intensity = 12
 
 [node name="Button" type="TextureButton" parent="."]
 layout_mode = 0

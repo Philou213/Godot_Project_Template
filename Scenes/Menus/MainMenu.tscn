@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/Menu/main_menu.gd" id="1_2asjq"]
 [ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="2_q8shq"]
-[ext_resource type="Script" path="res://Scripts/floating_ui.gd" id="2_y3dni"]
+[ext_resource type="Script" path="res://Scripts/UI/floating_ui.gd" id="2_y3dni"]
 [ext_resource type="PackedScene" uid="uid://b5dqpgdoeb6x" path="res://Scenes/Menus/Buttons/Button.tscn" id="4_mxlt2"]
 [ext_resource type="Script" path="res://Scripts/Buttons/play_btn.gd" id="4_q0me5"]
 [ext_resource type="Script" path="res://Scripts/Buttons/credits_btn.gd" id="5_tryhm"]

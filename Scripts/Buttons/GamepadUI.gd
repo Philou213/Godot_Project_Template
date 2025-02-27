@@ -14,7 +14,7 @@ func _initialize_inputs():
 	
 func _input(event):
 	var current_screen := SubSystemManager.get_scene_manager().get_current_scene()
-	if not current_screen or not current_screen.is_ancestor_of(self) : return
+	#if not current_screen or not current_screen.is_ancestor_of(self) : return
 	#Mouse inputs
 	if (event is InputEventMouse):
 		if (!IsMouseControlled):

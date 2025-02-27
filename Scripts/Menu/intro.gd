@@ -31,5 +31,4 @@ func _on_timer_timeout() -> void:
 func show_main_menu():
 	SubSystemManager.get_music_manager().play_music(preload("res://Assets/Music/Music.mp3"))
 	SubSystemManager.get_scene_manager().load_main_menu()
-	SubSystemManager.get_hud_manager()._show_hud()
 	queue_free()

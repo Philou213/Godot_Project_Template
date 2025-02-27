@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://dh4cjxs7i6o8c"]
 
 [ext_resource type="Script" path="res://Scripts/Buttons/pause_menu.gd" id="1_87pjb"]
-[ext_resource type="Script" path="res://Scripts/floating_ui.gd" id="2_dm8fx"]
+[ext_resource type="Script" path="res://Scripts/UI/floating_ui.gd" id="2_dm8fx"]
 [ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="2_gauam"]
 [ext_resource type="Texture2D" uid="uid://ctdmg0n2p42nd" path="res://Assets/Icons/menu.svg" id="3_60wth"]
 [ext_resource type="Texture2D" uid="uid://dhktegc0h20rg" path="res://Assets/Icons/close.svg" id="4_x5f66"]
