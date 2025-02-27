@@ -145,7 +145,7 @@ func _on_back_pressed() -> void:
 			SubSystemManager.get_scene_manager().load_previous_scene()
 			exiting = true
 	else :
-		if !exiting and SubSystemManager.get_scene_manager().load_main_menu() :
+		if !exiting and await SubSystemManager.get_scene_manager().load_main_menu() :
 			exiting = true
 
 

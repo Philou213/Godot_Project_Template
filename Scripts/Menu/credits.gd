@@ -7,5 +7,5 @@ func _ready() -> void:
 		queue_free()
 
 func _on_back_pressed() -> void:
-	if can_exit and SubSystemManager.get_scene_manager().load_main_menu() :
+	if can_exit and await SubSystemManager.get_scene_manager().load_main_menu() :
 		can_exit = false
