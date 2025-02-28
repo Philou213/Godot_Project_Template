@@ -71,7 +71,7 @@ func reset_scene():
 	load_scene(scene)
 	
 func get_current_scene() -> Node:
-	return get_tree().current_scene
+	return current_scene
 
 func _init() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
