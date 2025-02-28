@@ -1,0 +1,58 @@
+[gd_scene load_steps=11 format=3 uid="uid://blirv3itbin1"]
+
+[ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
+[ext_resource type="Script" path="res://Scripts/Entities/Player/player.gd" id="2_55anl"]
+[ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="3_c8dsp"]
+[ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
+[ext_resource type="Script" path="res://Scripts/map.gd" id="5_y1e06"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daf2k"]
+size = Vector2(38, 42)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ec4o"]
+texture = ExtResource("4_wrbux")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mk8s2"]
+sources/0 = SubResource("TileSetAtlasSource_4ec4o")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6cgdw"]
+noise_type = 0
+fractal_type = 3
+fractal_octaves = 1
+fractal_ping_pong_strength = 3.325
+metadata/_preview_in_3d_space_ = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s5d3c"]
+width = 32
+height = 18
+noise = SubResource("FastNoiseLite_6cgdw")
+
+[node name="Game" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PauseMenu" parent="Camera2D" instance=ExtResource("1_6t2gv")]
+visible = false
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+motion_mode = 1
+script = ExtResource("2_55anl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(0, 19)
+shape = SubResource("RectangleShape2D_daf2k")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(5, 5)
+texture = ExtResource("3_c8dsp")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(5, 5)
+tile_set = SubResource("TileSet_mk8s2")
+script = ExtResource("5_y1e06")
+noise_map = SubResource("NoiseTexture2D_s5d3c")
