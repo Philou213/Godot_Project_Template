@@ -22,10 +22,6 @@ boot_splash/image="res://Assets/Videos/letters-dark.png"
 config/icon="res://favicon.ico"
 config/windows_native_icon="res://favicon.ico"
 
-[autoload]
-
-DiscordRPCLoader="*res://addons/discord-rpc-gd/nodes/discord_autoload.gd"
-
 [debug]
 
 settings/stdout/verbose_stdout=true
