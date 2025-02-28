@@ -15,3 +15,6 @@ func update(_delta: float):
 	
 func physics_update(_delta: float):
 	push_error("Method 'physics_update' must be implemented")
+
+#For transition
+#Transitioned.emit(self,"NameOfTheStateNode")
