@@ -58,7 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
 script = ExtResource("1_f2mn3")
-FirstControl = NodePath("TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox")
+FirstControl = NodePath("TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox")
 
 [node name="Title" type="Label" parent="Settings"]
 layout_mode = 2
@@ -73,7 +73,7 @@ theme_override_constants/outline_size = 10
 theme_override_constants/shadow_outline_size = 10
 theme_override_fonts/font = ExtResource("2_clsxa")
 theme_override_font_sizes/font_size = 56
-text = "SETTINGS"
+text = "Settings"
 label_settings = SubResource("LabelSettings_lwssg")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -100,20 +100,20 @@ current_tab = 0
 tab_focus_mode = 0
 script = ExtResource("5_a5ffe")
 
-[node name="VIDEO" type="MarginContainer" parent="Settings/TabContainer"]
+[node name="Video" type="MarginContainer" parent="Settings/TabContainer"]
 layout_mode = 2
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_bottom = -100
 metadata/_tab_index = 0
 
-[node name="VIDEO" type="VBoxContainer" parent="Settings/TabContainer/VIDEO"]
+[node name="VIDEO" type="VBoxContainer" parent="Settings/TabContainer/Video"]
 layout_mode = 2
 theme_override_constants/separation = 50
 script = ExtResource("8_uraa8")
 
-[node name="VideoSubtitle" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO"]
+[node name="VideoSubtitle" type="Label" parent="Settings/TabContainer/Video/VIDEO"]
 layout_mode = 2
-text = "VIDEO"
+text = "Video"
 label_settings = SubResource("LabelSettings_3tyqm")
 horizontal_alignment = 1
 script = ExtResource("6_oeq6h")
@@ -121,30 +121,30 @@ vertical_intensity = 5.0
 horizontal_intensity = 5
 initialize_position_on_start = false
 
-[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/VIDEO/VIDEO"]
+[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/Video/VIDEO"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Fullscreen" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items"]
+[node name="Fullscreen" type="CenterContainer" parent="Settings/TabContainer/Video/VIDEO/Items"]
 layout_mode = 2
 script = ExtResource("6_oeq6h")
 vertical_intensity = 2.5
 horizontal_intensity = 4
 initialize_position_on_start = false
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/Video/VIDEO/Items/Fullscreen"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Fullscreen" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer"]
+[node name="Fullscreen" type="Label" parent="Settings/TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "FULLSCREEN"
+text = "Fullscreen"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="FullscreenCheckBox" type="CheckButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer"]
+[node name="FullscreenCheckBox" type="CheckButton" parent="Settings/TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
@@ -152,25 +152,25 @@ mouse_default_cursor_shape = 2
 button_pressed = true
 script = ExtResource("9_xieh2")
 
-[node name="V-Sync" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items"]
+[node name="V-Sync" type="CenterContainer" parent="Settings/TabContainer/Video/VIDEO/Items"]
 layout_mode = 2
 script = ExtResource("6_oeq6h")
 vertical_intensity = 2.5
 horizontal_intensity = 4
 initialize_position_on_start = false
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/Video/VIDEO/Items/V-Sync"]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Label" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer"]
+[node name="Label" type="Label" parent="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer"]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "VSYNC"
+text = "Vsync"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="VsyncSlider" type="OptionButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer"]
+[node name="VsyncSlider" type="OptionButton" parent="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -178,21 +178,21 @@ mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("2_clsxa")
 script = ExtResource("9_ytaa6")
 
-[node name="AUDIO" type="MarginContainer" parent="Settings/TabContainer"]
+[node name="Audio" type="MarginContainer" parent="Settings/TabContainer"]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_bottom = -100
 metadata/_tab_index = 1
 
-[node name="AUDIO" type="VBoxContainer" parent="Settings/TabContainer/AUDIO"]
+[node name="AUDIO" type="VBoxContainer" parent="Settings/TabContainer/Audio"]
 layout_mode = 2
 theme_override_constants/separation = 50
 script = ExtResource("8_uraa8")
 
-[node name="AudioSubtitle" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO"]
+[node name="AudioSubtitle" type="Label" parent="Settings/TabContainer/Audio/AUDIO"]
 layout_mode = 2
-text = "AUDIO"
+text = "Audio"
 label_settings = SubResource("LabelSettings_wsq6o")
 horizontal_alignment = 1
 script = ExtResource("6_oeq6h")
@@ -200,29 +200,29 @@ vertical_intensity = 5.0
 horizontal_intensity = 5
 initialize_position_on_start = false
 
-[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/AUDIO/AUDIO"]
+[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/Audio/AUDIO"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Master" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="Master" type="CenterContainer" parent="Settings/TabContainer/Audio/AUDIO/Items"]
 layout_mode = 2
 script = ExtResource("6_oeq6h")
 vertical_intensity = 2.5
 horizontal_intensity = 4
 initialize_position_on_start = false
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/Audio/AUDIO/Items/Master"]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/Audio/AUDIO/Items/Master/HSplitContainer"]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
-text = "MASTER"
+text = "Master"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="MasterSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer"]
+[node name="MasterSlider" type="HSlider" parent="Settings/TabContainer/Audio/AUDIO/Items/Master/HSplitContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -231,25 +231,25 @@ max_value = 1.0
 step = 0.01
 script = ExtResource("9_xieh2")
 
-[node name="Music" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="Music" type="CenterContainer" parent="Settings/TabContainer/Audio/AUDIO/Items"]
 layout_mode = 2
 script = ExtResource("6_oeq6h")
 vertical_intensity = 2.5
 horizontal_intensity = 4
 initialize_position_on_start = false
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/Audio/AUDIO/Items/Music"]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/Audio/AUDIO/Items/Music/HSplitContainer"]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
-text = "MUSIC"
+text = "Music"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="MusicSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer"]
+[node name="MusicSlider" type="HSlider" parent="Settings/TabContainer/Audio/AUDIO/Items/Music/HSplitContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -258,25 +258,25 @@ max_value = 1.0
 step = 0.01
 script = ExtResource("9_xieh2")
 
-[node name="SFX" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="SFX" type="CenterContainer" parent="Settings/TabContainer/Audio/AUDIO/Items"]
 layout_mode = 2
 script = ExtResource("6_oeq6h")
 vertical_intensity = 2.5
 horizontal_intensity = 4
 initialize_position_on_start = false
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/Audio/AUDIO/Items/SFX"]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer"]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
-text = "SFX"
+text = "Sfx"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="SFXSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer"]
+[node name="SFXSlider" type="HSlider" parent="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -322,16 +322,16 @@ horizontal_intensity = 5
 [connection signal="pressed" from="Settings/Back/Button" to="Settings/TabContainer" method="_on_back_pressed"]
 [connection signal="tab_changed" from="Settings/TabContainer" to="Settings/TabContainer" method="_on_tab_changed"]
 [connection signal="update_first_input" from="Settings/TabContainer" to="Settings" method="_on_tab_container_update_first_input"]
-[connection signal="visibility_changed" from="Settings/TabContainer/VIDEO/VIDEO" to="Settings/TabContainer/VIDEO/VIDEO" method="_on_visibility_changed"]
-[connection signal="pressed" from="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" to="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" method="_on_pressed"]
-[connection signal="toggled" from="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" to="Settings/TabContainer" method="_on_fullscreen_check_box_toggled"]
-[connection signal="item_selected" from="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer" method="_on_vsync_slider_item_selected"]
-[connection signal="item_selected" from="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" method="_on_item_selected"]
-[connection signal="pressed" from="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" method="_on_pressed"]
-[connection signal="visibility_changed" from="Settings/TabContainer/AUDIO/AUDIO" to="Settings/TabContainer/AUDIO/AUDIO" method="_on_visibility_changed"]
-[connection signal="value_changed" from="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer/MasterSlider" to="Settings/TabContainer" method="_on_master_slider_value_changed"]
-[connection signal="value_changed" from="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer/MusicSlider" to="Settings/TabContainer" method="_on_music_slider_value_changed"]
-[connection signal="drag_ended" from="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_drag_ended"]
-[connection signal="value_changed" from="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_value_changed"]
+[connection signal="visibility_changed" from="Settings/TabContainer/Video/VIDEO" to="Settings/TabContainer/Video/VIDEO" method="_on_visibility_changed"]
+[connection signal="pressed" from="Settings/TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" to="Settings/TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" method="_on_pressed"]
+[connection signal="toggled" from="Settings/TabContainer/Video/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox" to="Settings/TabContainer" method="_on_fullscreen_check_box_toggled"]
+[connection signal="item_selected" from="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer" method="_on_vsync_slider_item_selected"]
+[connection signal="item_selected" from="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" method="_on_item_selected"]
+[connection signal="pressed" from="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" to="Settings/TabContainer/Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider" method="_on_pressed"]
+[connection signal="visibility_changed" from="Settings/TabContainer/Audio/AUDIO" to="Settings/TabContainer/Audio/AUDIO" method="_on_visibility_changed"]
+[connection signal="value_changed" from="Settings/TabContainer/Audio/AUDIO/Items/Master/HSplitContainer/MasterSlider" to="Settings/TabContainer" method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="Settings/TabContainer/Audio/AUDIO/Items/Music/HSplitContainer/MusicSlider" to="Settings/TabContainer" method="_on_music_slider_value_changed"]
+[connection signal="drag_ended" from="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_drag_ended"]
+[connection signal="value_changed" from="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_value_changed"]
 
 [editable path="Settings/Back"]

@@ -63,7 +63,7 @@ pivot_offset = Vector2(170.43, 21.6613)
 script = ExtResource("4_q0me5")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer/Play" index="0"]
-text = "PLAY"
+text = "Play"
 
 [node name="CenterContainer2" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -80,7 +80,7 @@ pivot_offset = Vector2(169.414, 19.0557)
 script = ExtResource("5_tryhm")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer2/Credits" index="0"]
-text = "CREDITS"
+text = "Credits"
 
 [node name="CenterContainer4" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -97,7 +97,7 @@ pivot_offset = Vector2(168.844, 22.7205)
 script = ExtResource("6_7art6")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer4/Settings" index="0"]
-text = "SETTINGS"
+text = "Settings"
 
 [node name="CenterContainer3" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -114,7 +114,7 @@ pivot_offset = Vector2(168.844, 21.825)
 script = ExtResource("6_xfefy")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer3/Exit" index="0"]
-text = "EXIT"
+text = "Exit"
 
 [node name="Piece" type="Control" parent="MainMenu"]
 layout_mode = 3
