@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://5aby6u28a7xv"]
+[gd_scene load_steps=8 format=3 uid="uid://5aby6u28a7xv"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_ihkxr"]
 [ext_resource type="Texture2D" uid="uid://chvbdbjo8xytd" path="res://Assets/Sprites/MainMenu/By.svg" id="2_cdnpy"]
 [ext_resource type="Script" path="res://Scripts/Player/player.gd" id="2_o5x20"]
 [ext_resource type="Script" path="res://Scripts/Player/Inventory.gd" id="4_yb34y"]
-[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/InventoryShop.tscn" id="5_3ikjm"]
+[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Resources/Shop.tscn" id="5_3ikjm"]
+[ext_resource type="PackedScene" uid="uid://diyfapdv6saeu" path="res://Scenes/Resources/ShopMenu.tscn" id="6_hjq13"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u06nj"]
 
@@ -35,3 +36,5 @@ script = ExtResource("4_yb34y")
 
 [node name="InventoryShop" parent="." instance=ExtResource("5_3ikjm")]
 position = Vector2(278, -14)
+
+[node name="ShopMenu2" parent="InventoryShop" instance=ExtResource("6_hjq13")]

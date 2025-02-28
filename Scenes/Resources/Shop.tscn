@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://d4fkxk6xk3ias"]
+[gd_scene load_steps=6 format=3 uid="uid://d4fkxk6xk3ias"]
 
-[ext_resource type="Script" path="res://Scripts/inventory_shop.gd" id="1_jepq0"]
-[ext_resource type="Texture2D" uid="uid://bnjlvngyx4wqx" path="res://Assets/Sprites/MainMenu/Piece.svg" id="1_ly2hj"]
+[ext_resource type="Script" path="res://Scripts/Resources/shop.gd" id="1_j0i1l"]
+[ext_resource type="Texture2D" uid="uid://bnjlvngyx4wqx" path="res://Assets/Sprites/MainMenu/Piece.svg" id="2_73xmu"]
+[ext_resource type="PackedScene" uid="uid://diyfapdv6saeu" path="res://Scenes/Resources/ShopMenu.tscn" id="3_ma3nx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yplin"]
 size = Vector2(419, 97)
@@ -10,10 +11,10 @@ size = Vector2(419, 97)
 size = Vector2(538, 232)
 
 [node name="InventoryShop" type="StaticBody2D"]
-script = ExtResource("1_jepq0")
+script = ExtResource("1_j0i1l")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_ly2hj")
+texture = ExtResource("2_73xmu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-4.5, -6.5)
@@ -24,6 +25,8 @@ shape = SubResource("RectangleShape2D_yplin")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(3, 1)
 shape = SubResource("RectangleShape2D_n6hjv")
+
+[node name="ShopMenu" parent="." instance=ExtResource("3_ma3nx")]
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
