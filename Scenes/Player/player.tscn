@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://oeykd2ymkrp5"]
+[gd_scene load_steps=9 format=3 uid="uid://oeykd2ymkrp5"]
 
 [ext_resource type="Script" path="res://Scripts/Entities/Player/player.gd" id="1_31iqd"]
 [ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="2_khv4p"]
@@ -6,11 +6,75 @@
 [ext_resource type="PackedScene" uid="uid://u6n7ehanj152" path="res://Scenes/lantern/lantern.tscn" id="4_si8rs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0s76c"]
+radius = 4.0
+
+[sub_resource type="Animation" id="Animation_vxpkh"]
+resource_name = "Walk"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 0), Vector2(0, -10), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3, 0.45, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.139626, 0.0, -0.139626, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_a8v5f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_by11h"]
+_data = {
+"RESET": SubResource("Animation_a8v5f"),
+"Walk": SubResource("Animation_vxpkh")
+}
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_31iqd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 13)
 scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0s76c")
 
@@ -18,7 +82,13 @@ shape = SubResource("CircleShape2D_0s76c")
 scale = Vector2(5, 5)
 texture = ExtResource("2_khv4p")
 
-[node name="Pickaxe" parent="." instance=ExtResource("3_ju4n8")]
-position = Vector2(0, -5)
+[node name="Pickaxe" parent="Sprite2D" instance=ExtResource("3_ju4n8")]
+position = Vector2(0, -1)
+scale = Vector2(0.2, 0.2)
 
 [node name="Lantern" parent="." instance=ExtResource("4_si8rs")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_by11h")
+}

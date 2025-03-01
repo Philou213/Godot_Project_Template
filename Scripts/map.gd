@@ -88,4 +88,4 @@ func generate_ores():
 
 
 func _exit_tree() -> void:
-	world_generation_thread.wait_to_finish()
+	if world_generation_thread : world_generation_thread.wait_to_finish()
