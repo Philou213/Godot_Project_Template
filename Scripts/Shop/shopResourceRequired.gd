@@ -12,7 +12,7 @@ func set_resource(resource : MiningResource):
 
 func check_if_requirement_fullfill(resource : MiningResource) -> bool:
 	if resource.amount >= resourceRequired.amount:
-		text.remove_theme_color_override("font_color")
+		text.modulate = Color.WHITE
 		return true
-	text.add_theme_color_override("font_color", Color.CRIMSON)
+	text.modulate = Color.RED
 	return false
