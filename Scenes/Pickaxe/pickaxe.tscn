@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfxuxaabv5wph"]
+
+[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/pickaxe.png" id="1_oy1cj"]
+[ext_resource type="Script" path="res://Scripts/Entities/Pickaxe/pickaxe.gd" id="1_wegw8"]
+
+[node name="Pickaxe" type="Area2D"]
+monitoring = false
+script = ExtResource("1_wegw8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(18, -2.84217e-14)
+scale = Vector2(5, 5)
+texture = ExtResource("1_oy1cj")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true

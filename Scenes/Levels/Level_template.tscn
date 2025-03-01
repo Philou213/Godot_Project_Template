@@ -1,12 +1,15 @@
-[gd_scene load_steps=7 format=3 uid="uid://5aby6u28a7xv"]
+[gd_scene load_steps=9 format=3 uid="uid://5aby6u28a7xv"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_ihkxr"]
 [ext_resource type="Texture2D" uid="uid://chvbdbjo8xytd" path="res://Assets/Sprites/MainMenu/By.svg" id="2_cdnpy"]
-[ext_resource type="Script" path="res://Scripts/Player/player.gd" id="2_o5x20"]
-[ext_resource type="Script" path="res://Scripts/Player/Inventory.gd" id="4_yb34y"]
-[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="5_3ikjm"]
+[ext_resource type="Script" path="res://Scripts/StateMachine/State_Machine.gd" id="3_0ov5o"]
+[ext_resource type="Script" path="res://Scripts/Entities/ExampleStateMachine/WanderState.gd" id="4_nav0v"]
+[ext_resource type="Script" path="res://Scripts/Entities/ExampleStateMachine/IdleState.gd" id="5_quykv"]
+[ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="6_pv8de"]
+[ext_resource type="PackedScene" uid="uid://6xepe5pmhhf4" path="res://Scenes/Hub/hub.tscn" id="7_ontxl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u06nj"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_daf2k"]
+size = Vector2(176, 123)
 
 [node name="LevelTemplate" type="Node2D"]
 
@@ -20,18 +23,29 @@ offset_right = 0.0
 offset_bottom = 0.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
-script = ExtResource("2_o5x20")
+motion_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
-shape = SubResource("RectangleShape2D_u06nj")
+position = Vector2(-4, -4.5)
+shape = SubResource("RectangleShape2D_daf2k")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-position = Vector2(2, -2.86102e-06)
-scale = Vector2(0.141304, 0.141304)
 texture = ExtResource("2_cdnpy")
 
-[node name="Inventory" type="Node" parent="CharacterBody2D"]
-script = ExtResource("4_yb34y")
+[node name="State machine" type="Node" parent="CharacterBody2D" node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_0ov5o")
+initial_state = NodePath("IdleState")
 
-[node name="InventoryShop" parent="." instance=ExtResource("5_3ikjm")]
-position = Vector2(278, -14)
+[node name="WanderState" type="Node" parent="CharacterBody2D/State machine" node_paths=PackedStringArray("entity")]
+script = ExtResource("4_nav0v")
+entity = NodePath("../..")
+move_speed = 100
+
+[node name="IdleState" type="Node" parent="CharacterBody2D/State machine"]
+script = ExtResource("5_quykv")
+
+[node name="Player" parent="." instance=ExtResource("6_pv8de")]
+position = Vector2(-585, -86)
+
+[node name="Hub" parent="." instance=ExtResource("7_ontxl")]
+position = Vector2(-589, -284)
