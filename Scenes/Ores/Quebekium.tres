@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="OreSpawnParameters" load_steps=3 format=3 uid="uid://dphfy4vklbrnw"]
+
+[ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="1_rji83"]
+[ext_resource type="Texture2D" uid="uid://bmrbo1bdyl857" path="res://Assets/Languages/quebec.png" id="2_8e8ys"]
+
+[resource]
+script = ExtResource("1_rji83")
+ore_type = ""
+sprite = ExtResource("2_8e8ys")
+min_distance_from_spawn = 1000.0
+max_distance_from_spawn = 2000.0
+min_number_of_blobs = 2
+max_number_of_blobs = 5
+min_number_of_nodes_per_blob = 2
+max_number_of_nodes_per_blob = 5
+min_number_of_random_rogue_blobs = 5
+max_number_of_random_rogue_blobs = 10
