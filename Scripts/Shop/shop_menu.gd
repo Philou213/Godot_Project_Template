@@ -1,6 +1,5 @@
 extends Control
 
-var player_inventory
 @onready var itemsContainer = $ItemsContainer
 @export var shopItemTemplate : PackedScene
 
@@ -13,4 +12,7 @@ func get_player_inventory():
 	var children = SubSystemManager.get_scene_manager().current_scene.get_children()
 	for child in children:
 		if child is Player:
-			player_inventory = child.inventory
+			child.inventory.ressources_updated.connect(on_ressources_updated)
+
+func on_ressources_updated(updated_ressources):
+	print("yeah")

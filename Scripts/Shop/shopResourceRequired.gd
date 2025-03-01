@@ -3,9 +3,9 @@ class_name ShopResourceRequired
 
 @onready var texture = $TextureRect
 @onready var text = $Label
-var resourceRequired : ResourceRequired
+var resourceRequired : MiningResource
 
-func set_resource(resource : ResourceRequired):
+func set_resource(resource : MiningResource):
 	resourceRequired = resource
 	text.text = str(resourceRequired.amount)
 	texture.texture = Ressources.get_texture(resource.resource_type)
