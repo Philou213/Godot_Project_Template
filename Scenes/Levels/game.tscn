@@ -424,7 +424,7 @@ environment = SubResource("Environment_r5yry")
 
 [node name="Player" parent="." instance=ExtResource("8_5rcps")]
 y_sort_enabled = true
-position = Vector2(-71, -23)
+position = Vector2(-68, -15)
 SPEED = 500
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
