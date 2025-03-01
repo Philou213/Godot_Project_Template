@@ -50,18 +50,10 @@ enabled=PackedStringArray("res://addons/tile_bit_tools/plugin.cfg")
 
 [global_group]
 
-PuzzlePieces=""
-PuzzlePieceContent=""
-Doors=""
 Player=""
-PlayerSprites=""
 GameManager=""
-Level=""
-LevelSelectButton=""
-Rifts=""
-Tracks=""
-AffectedByInternalLight="This group will automatically change the light masks of its members according to their parent puzzle piece."
 Map=""
+OreNodes=""
 
 [gui]
 

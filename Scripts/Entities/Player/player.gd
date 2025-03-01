@@ -15,9 +15,6 @@ class_name Player
 var current_stamina: float = STAMINA_MAX
 var is_sprinting: bool = false
 
-func _ready():
-	get_tree().get_nodes_in_group("Player")[0]
-	
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
 	flip_sprite(direction.x)
