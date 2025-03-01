@@ -1,4 +1,4 @@
 extends Item
-class_name Pickaxe
+class_name PickaxeItem
 
 @export var lvl : int

@@ -16,6 +16,7 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
 [node name="ShopMenu" type="CanvasLayer"]
+visible = false
 
 [node name="ShopMenu" type="Control" parent="."]
 layout_mode = 3

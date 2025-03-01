@@ -36,7 +36,7 @@ func _on_pressed() -> void:
 	get_better_item()
 
 func get_better_item():
-	if itemResource is Pickaxe:
+	if itemResource is PickaxeItem:
 		get_next_item_of_type()
 
 
@@ -52,7 +52,7 @@ func get_next_item_of_type():
 		while file_name != "":
 			if file_name.ends_with(".tres"):
 				var resource = load(folder_path + file_name)
-				if resource is Pickaxe:
+				if resource is PickaxeItem:
 					items.append(resource)
 				# Move to the next file
 			file_name = dir_access.get_next()

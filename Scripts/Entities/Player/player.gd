@@ -1,10 +1,11 @@
-class_name Player
 extends CharacterBody2D
+class_name Player
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var shape_cast_2d: ShapeCast2D = $ShapeCast2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var pickaxe: Pickaxe = $Pickaxe
+@onready var inventory : Inventory = $Inventory
 
 @export var SPEED: int = 15000
 @export var pickaxe_offset: Vector2 = Vector2(40, 0) 
