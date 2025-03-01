@@ -24,7 +24,7 @@ func load_credits_menu() -> Node2D:
 func load_settings_menu(from_game : bool = false) -> Node2D:
 	var settings = await load_scene(SETTINGS, !from_game)
 	if settings:
-		settings.get_node("Settings/TabContainer").restore_on_exit = from_game
+		settings.get_node("CanvasLayer/Settings/TabContainer").restore_on_exit = from_game
 	return settings
 	
 func load_previous_scene() -> Node2D:

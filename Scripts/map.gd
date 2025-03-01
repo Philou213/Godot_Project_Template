@@ -4,7 +4,7 @@ const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
 @export var noise_map : NoiseTexture2D
 @export var exception_zones: Array[Rect2] = []
 @export var ores_spawn_parameters : Array[OreSpawnParameters]
-@onready var loading_screen: Sprite2D = $"../Player/Camera2D/LoadingScreen"
+@onready var loading_screen: Sprite2D = $"../Player/Camera2D/CanvasLayer/LoadingScreen"
 
 
 func _ready() -> void:
