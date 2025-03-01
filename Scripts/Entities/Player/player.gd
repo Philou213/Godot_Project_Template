@@ -6,21 +6,8 @@ class_name Player
 @onready var inventory : Inventory = $Inventory
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var lantern: Lantern = $Lantern
-@onready var stamina_cooldown: Timer = $Stamina_Cooldown
-@onready var stamina_bar: Sprite2D = $StaminaBar
 
 @export var SPEED: int = 750
-@export var SPRINT_MULTIPLIER: float = 1.5  # Sprint speed is 1.5x normal speed
-@export var STAMINA_CONSUMPTION: float = 1.0 #Stamina consumption per second
-@export var STAMINA_MAX: float = 3.0  # Max stamina in seconds of sprint
-@export var STAMINA_REGEN: float = 1.0  # Stamina regeneration rate per second
-
-var current_stamina: float = STAMINA_MAX
-var is_sprinting: bool = false
-var is_recovering: bool = false
-
-func _ready():
-	pass
 
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
@@ -28,23 +15,8 @@ func _physics_process(delta: float):
 	move(delta, direction)
 
 func _process(delta: float) -> void:
-	is_sprinting = Input.is_action_pressed("Sprint") && current_stamina > 0
 	var mouse_pos = get_global_mouse_position()
 	rotate_pickaxe(mouse_pos, delta)
-	
-	if !is_sprinting && current_stamina < STAMINA_MAX && stamina_cooldown.is_stopped() && !is_recovering:
-		stamina_cooldown.start()
-	
-	#Regen
-	if is_recovering:
-		if current_stamina < STAMINA_MAX:
-			current_stamina = min(current_stamina + STAMINA_REGEN * delta, STAMINA_MAX)
-		else:
-			is_recovering = false
-	
-	#Update stamina bar
-	stamina_bar.scale.x = current_stamina / STAMINA_MAX
-	stamina_bar.visible = current_stamina < STAMINA_MAX
 
 func rotate_pickaxe(mouse_pos: Vector2, delta : float):
 	if pickaxe.swinging : return
@@ -54,21 +26,12 @@ func rotate_pickaxe(mouse_pos: Vector2, delta : float):
 
 
 func move(delta: float, movement: Vector2):
-	var current_speed = SPEED
-
 	if movement != Vector2.ZERO:
-		if is_sprinting:
-				current_stamina -= delta * STAMINA_CONSUMPTION
-				current_stamina = max(current_stamina, 0)
-				current_speed = SPEED * SPRINT_MULTIPLIER
-				is_recovering = false
-		
-		velocity = movement * current_speed
+		velocity = movement * SPEED
 		animation_player.play("Walk")
 	else:
 		animation_player.play("RESET")
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED * 4 * delta)
-		
 
 	move_and_slide()
 
@@ -80,7 +43,3 @@ func flip_sprite(horizontal_movement: float):
 
 func get_movement_direction() -> Vector2:
 	return Input.get_vector("Left", "Right", "Up", "Down")
-
-
-func _on_stamina_cooldown_timeout() -> void:
-	is_recovering = true

@@ -56,6 +56,8 @@ func mine():
 	tween.tween_property(self, "rotation_degrees", rotation_degrees - (20 * direction), 0.2)
 	tween.tween_property(self, "rotation_degrees", rotation_degrees + (80 * direction), 0.15)
 	tween.finished.connect(increase_mining)
+	var pitch = randf_range(0.8,0.9)
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/pickaxe_swish.wav"),-15,pitch)
 	mining_timer.start()
 
 func increase_mining() :
@@ -66,9 +68,12 @@ func increase_mining() :
 	var ore_node : OreNode
 	if ore_nodes.size() > 0 : ore_node = ore_nodes[0]
 	
+	var pitch = randf_range(0.9,1)
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch)
 	if ore_node :
 		mining_indicator.frame = 0
-		ore_node.mine(pickaxe_damage)
+		if !ore_node.mine(pickaxe_damage) :
+			mining_indicator.self_modulate.a = 0
 	else :
 		if mining_indicator.frame > 4 :
 			mining_indicator.self_modulate.a = 0
