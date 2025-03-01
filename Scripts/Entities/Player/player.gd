@@ -9,9 +9,6 @@ class_name Player
 
 @export var SPEED: int = 750
 
-func _ready():
-	get_tree().get_nodes_in_group("Player")[0]
-	
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
 	flip_sprite(direction.x)
