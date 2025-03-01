@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_ihkxr"]
 [ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="5_3ikjm"]
-[ext_resource type="PackedScene" uid="uid://b18kqnc5bifrd" path="res://Scenes/Player/player.tscn" id="6_pv8de"]
+[ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="6_pv8de"]
 [ext_resource type="PackedScene" uid="uid://6xepe5pmhhf4" path="res://Scenes/Hub/hub.tscn" id="7_ontxl"]
 
 [node name="LevelTemplate" type="Node2D"]

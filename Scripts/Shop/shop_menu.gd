@@ -14,8 +14,3 @@ func get_player_inventory():
 	for child in children:
 		if child is Player:
 			player_inventory = child.inventory
-
-
-func _on_visibility_changed() -> void:
-	if visible:
-		pass
