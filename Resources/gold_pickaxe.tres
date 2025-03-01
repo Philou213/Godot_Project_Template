@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Pickaxe" load_steps=2 format=3 uid="uid://pl3hj0sc3u20"]
+[gd_resource type="Resource" script_class="PickaxeItem" load_steps=2 format=3 uid="uid://pl3hj0sc3u20"]
 
 [ext_resource type="Script" path="res://Scripts/Resources/pickaxe.gd" id="1_rd86y"]
 
