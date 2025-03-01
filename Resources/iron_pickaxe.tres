@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Pickaxe" load_steps=6 format=3 uid="uid://cp673q5d1nosh"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/ressourceRequired.gd" id="1_yk1w4"]
+[ext_resource type="Script" path="res://Scripts/Resources/ressourceContainer.gd" id="2_lps52"]
+[ext_resource type="Script" path="res://Scripts/Resources/pickaxe.gd" id="3_ur1ov"]
+
+[sub_resource type="Resource" id="Resource_ik77g"]
+script = ExtResource("1_yk1w4")
+resource_type = 0
+amount = 3
+
+[sub_resource type="Resource" id="Resource_ekf33"]
+script = ExtResource("2_lps52")
+ressources = Array[ExtResource("1_yk1w4")]([SubResource("Resource_ik77g")])
+
+[resource]
+script = ExtResource("3_ur1ov")
+lvl = 1
+name = "Iron pickaxe"
+description = "A pickaxe in iron"
+resources = SubResource("Resource_ekf33")
