@@ -16,3 +16,6 @@ func check_if_requirement_fullfill(resource : MiningResource) -> bool:
 		return true
 	text.modulate = Color.RED
 	return false
+
+func update_amount(newAmount : int):
+	text.text = str(newAmount)
