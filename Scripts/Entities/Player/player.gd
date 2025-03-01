@@ -6,6 +6,7 @@ class_name Player
 @onready var inventory : Inventory = $Inventory
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var lantern: Lantern = $Lantern
+@onready var fog_manager: Node2D = $"../FogManager"
 
 @export var SPEED: int = 750
 
@@ -17,7 +18,7 @@ func _physics_process(delta: float):
 func _process(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
 	rotate_pickaxe(mouse_pos, delta)
-
+	
 func rotate_pickaxe(mouse_pos: Vector2, delta : float):
 	if pickaxe.swinging : return
 	pickaxe.rotation = lerp_angle(pickaxe.rotation, global_position.angle_to_point(mouse_pos), 10 * delta)

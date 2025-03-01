@@ -1,11 +1,4 @@
-[gd_resource type="AudioBusLayout" load_steps=3 format=3 uid="uid://cg80a2p3dlc7n"]
-
-[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_bp77g"]
-resource_name = "Reverb"
-
-[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_oo2sx"]
-resource_name = "Reverb"
-room_size = 0.4
+[gd_resource type="AudioBusLayout" format=3 uid="uid://cg80a2p3dlc7n"]
 
 [resource]
 bus/0/volume_db = -0.130497
@@ -15,13 +8,9 @@ bus/1/mute = false
 bus/1/bypass_fx = false
 bus/1/volume_db = 0.464998
 bus/1/send = &"Master"
-bus/1/effect/0/effect = SubResource("AudioEffectReverb_bp77g")
-bus/1/effect/0/enabled = false
 bus/2/name = &"SFX"
 bus/2/solo = false
 bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = -0.130497
 bus/2/send = &"Master"
-bus/2/effect/0/effect = SubResource("AudioEffectReverb_oo2sx")
-bus/2/effect/0/enabled = true

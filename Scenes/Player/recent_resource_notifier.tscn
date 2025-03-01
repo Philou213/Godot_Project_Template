@@ -18,6 +18,7 @@ offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(72, 7)
+theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("1_3nggn")
 text = "+15"
 horizontal_alignment = 2

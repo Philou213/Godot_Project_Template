@@ -6,8 +6,8 @@ extends Area2D
 @export var max_battery: float = 100.0  # Max battery capacity
 @export var current_battery: float = 100.0  # Current battery level
 @export var consumption_rate: float = 2.0  # Battery drain per second
-@export var min_light_strength: float = 0.2  # Minimum light intensity
-@export var max_light_strength: float = 1.0  # Maximum light intensity
+@export var min_light_scale := Vector2(1,1)  # Minimum light intensity
+@export var max_light_scale := Vector2(10,10) # Maximum light intensity
 @export var min_light_range: float = 50.0  # Minimum light range (scale)
 @export var max_light_range: float = 200.0  # Maximum light range (scale)
 @export var recharge_rate: float = 5.0 #Battery recharge per seconde
@@ -29,14 +29,17 @@ func _process(delta):
 	update_light()
 
 	if time_passed >= 1.0:
-		print("Battery: ", current_battery)
 		time_passed = 0.0 
 
 func update_light():
 	var battery_ratio = current_battery / max_battery
+	var eased_ratio = ease(battery_ratio, 0.5)
 	
-	light.energy = lerp(min_light_strength, max_light_strength, battery_ratio)
-	light.texture_scale = lerp(min_light_range, max_light_range, battery_ratio)
+	light.scale = min_light_scale.lerp(max_light_scale, battery_ratio)
+	var cam := get_viewport().get_camera_2d()
+	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
+	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
+
 	
 func lose_light(battery_lost: float):
 	current_battery -= battery_lost
