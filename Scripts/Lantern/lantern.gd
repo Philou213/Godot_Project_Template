@@ -29,7 +29,6 @@ func _process(delta):
 	update_light()
 
 	if time_passed >= 1.0:
-		print("Battery: ", current_battery)
 		time_passed = 0.0 
 
 func update_light():

@@ -9,6 +9,9 @@ signal ressources_updated(ressources : MiningResourceContainer)
 func _ready() -> void:
 	initialize_ressources()
 	
+func _process(delta: float) -> void:
+	add_ressource(MiningResource.create(Ressources.ResourceType.IRON,1))
+	
 func initialize_ressources():
 	var newRessources : Array[MiningResource]
 	for ressource in Ressources.ResourceType.values():
