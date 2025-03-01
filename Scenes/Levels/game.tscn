@@ -422,7 +422,7 @@ noise = SubResource("FastNoiseLite_6cgdw")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_r5yry")
 
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("8_5rcps")]
+[node name="Player" parent="." instance=ExtResource("8_5rcps")]
 y_sort_enabled = true
 position = Vector2(-71, -23)
 SPEED = 500
