@@ -71,10 +71,12 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
+y_sort_enabled = true
 script = ExtResource("1_31iqd")
 SPEED = 1000
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+y_sort_enabled = true
 position = Vector2(0, 13)
 scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0s76c")
@@ -84,10 +86,12 @@ scale = Vector2(5, 5)
 texture = ExtResource("2_khv4p")
 
 [node name="Pickaxe" parent="Sprite2D" instance=ExtResource("3_ju4n8")]
+z_index = 0
 position = Vector2(0, -1)
 scale = Vector2(0.2, 0.2)
 
 [node name="Lantern" parent="." instance=ExtResource("4_si8rs")]
+y_sort_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

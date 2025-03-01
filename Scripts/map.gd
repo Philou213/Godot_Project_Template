@@ -57,7 +57,7 @@ func generate_ores():
 					distance_from_blob += 1
 					
 				var node = ORE_NODE.instantiate()
-				node.get_node("Sprite2D/Polygon2D").color = parameters.ore_color
+				node.get_node("Accents").color = parameters.ore_color
 				node.required_pick_level = parameters.required_pick_level
 				node.health = parameters.health
 				node.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy

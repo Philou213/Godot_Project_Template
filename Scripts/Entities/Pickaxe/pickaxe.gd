@@ -11,7 +11,13 @@ var map : TileMapLayer
 
 func _ready() -> void:
 	assign_map.call_deferred()
-	mining_indicator.reparent.call_deferred(get_tree().root)
+	setup_mining_indicator.call_deferred()
+
+func setup_mining_indicator():
+	var map := get_parent().get_parent().get_parent().get_node("Map")
+	mining_indicator.reparent(map)
+	map.move_child.call_deferred(mining_indicator, 1)
+	mining_indicator.z_index = 0
 	
 func assign_map() :
 	map = get_tree().get_nodes_in_group("Map")[0]
