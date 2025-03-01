@@ -7,9 +7,11 @@
 size = Vector2(80, 35)
 
 [node name="OreNode" type="StaticBody2D"]
+y_sort_enabled = true
 script = ExtResource("1_3damg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 2
 scale = Vector2(5, 5)
 texture = ExtResource("2_mm14g")
 
