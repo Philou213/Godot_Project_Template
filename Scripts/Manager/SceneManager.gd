@@ -9,7 +9,7 @@ const SETTINGS = preload("res://Scenes/Menus/SettingsMenu.tscn")
 var current_scene
 var previous_scene
 
-@onready var transition_rect_animation = $TransitionRect/AnimationPlayer
+@onready var transition_rect_animation = $CanvasLayer/TransitionRect/AnimationPlayer
 @export var transition_speed = 2
 
 func load_game() -> Node2D:
