@@ -14,3 +14,8 @@ func set_resource(resource : MiningResource):
 func update_resource_requirement():
 	pass
 	#Change color depending if you got enough
+
+func check_if_requirement_fullfill(resource : MiningResource) -> bool:
+	if resource.amount >= resourceRequired.amount:
+		return true
+	return false

@@ -14,8 +14,16 @@ var ShopResourceRequiredScene : PackedScene = preload("res://Scenes/Shop/ShopRes
 func _ready() -> void:
 	set_content()
 	
-func check_if_can_buy():
-	pass
+func find_resource(all_resources : MiningResourceContainer,resourceToFind : Ressources.ResourceType) -> MiningResource:
+	for resource in all_resources.ressources:
+		if resource.resource_type == resourceToFind:
+			return resource
+	return null
+	
+func check_if_can_buy(updated_ressources : MiningResourceContainer):
+	for resourceRequired : ShopResourceRequired in ressources.get_children():
+		var resourceToSend : MiningResource = find_resource(updated_ressources,resourceRequired.resourceRequired.resource_type)
+		resourceRequired.check_if_requirement_fullfill(resourceToSend)
 		
 func set_content():
 	nameLabel.text = items[currentItemIndex].name
@@ -25,8 +33,8 @@ func set_content():
 	for child in ressources.get_children():
 		child.queue_free()
 	#Add resources required
-	if items[currentItemIndex].resources != null:
-		for resourceRequired in items[currentItemIndex].resources.ressources:
+	if items[currentItemIndex].resourcesExport != null:
+		for resourceRequired in items[currentItemIndex].resourcesExport.resourcesExport:
 			var newResource : ShopResourceRequired = ShopResourceRequiredScene.instantiate()
 			newResource.call_deferred("set_resource", resourceRequired)
 			ressources.add_child(newResource)

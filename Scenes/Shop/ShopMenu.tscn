@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://diyfapdv6saeu"]
+[gd_scene load_steps=7 format=3 uid="uid://diyfapdv6saeu"]
 
 [ext_resource type="Script" path="res://Scripts/Shop/shop_menu.gd" id="1_tslf1"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_vpq6g"]
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
+[ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="4_r1qu7"]
+[ext_resource type="Resource" uid="uid://c7ufoa0yunxi8" path="res://Resources/flare.tres" id="5_ilsmg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sevxu"]
 font = ExtResource("2_vpq6g")
@@ -55,5 +57,6 @@ layout_mode = 2
 
 [node name="Flare" parent="ShopMenu/ItemsContainer" instance=ExtResource("3_et2ej")]
 layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([ExtResource("5_ilsmg")])
 
 [connection signal="visibility_changed" from="ShopMenu" to="ShopMenu" method="_on_visibility_changed"]
