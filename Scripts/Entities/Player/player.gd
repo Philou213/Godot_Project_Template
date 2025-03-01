@@ -2,7 +2,6 @@ class_name Player
 extends CharacterBody2D
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
-@onready var shape_cast_2d: ShapeCast2D = $ShapeCast2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var pickaxe: Pickaxe = $Sprite2D/Pickaxe
 @export var SPEED: int = 500

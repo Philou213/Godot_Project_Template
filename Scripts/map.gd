@@ -4,12 +4,15 @@ const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
 @export var noise_map : NoiseTexture2D
 @export var exception_zones: Array[Rect2] = []
 @export var ores_spawn_parameters : Array[OreSpawnParameters]
+@onready var loading_screen: Sprite2D = $"../Player/Camera2D/LoadingScreen"
 
-var world_generation_thread : Thread
 
 func _ready() -> void:
-	pass
-	#generate_map.call_deferred()
+	loading_screen.visible = true
+	loading_screen._on_timer_timeout()
+	generate_ores()
+	await generate_map()
+	loading_screen.visible = false
 
 func is_in_exception_zone(cell: Vector2) -> bool:
 	for zone in exception_zones:
@@ -18,35 +21,23 @@ func is_in_exception_zone(cell: Vector2) -> bool:
 	return false
 
 func generate_map():
-	noise_map.noise.seed = randi_range(0, 999999)
 	clear()
-
-	generate_ores()
-	world_generation_thread = Thread.new()
-	world_generation_thread.start(_thread_func_generate_map_data)
-
-func _thread_func_generate_map_data() -> void:
-	var image = noise_map.get_image()
-	var image_size_x = image.get_width()
-	var image_size_y = image.get_height()
-
+	noise_map.noise.seed = randi_range(0, 999999)
 	var cells_to_set = []
 
-	for x in range(image_size_x):
-		for y in range(image_size_y):
+	for x in range(noise_map.width):
+		for y in range(noise_map.height):
 			if noise_map.noise.get_noise_2d(x,y) > 0.15:
 				var cell = Vector2(
-					x - image_size_x / 2.0,
-					y - image_size_y / 2.0
+					x - noise_map.width / 2.0,
+					y - noise_map.height / 2.0
 				)
 				if not is_in_exception_zone(cell):
 					cells_to_set.append(cell)
-
-	_apply_generated_cells.call_deferred(cells_to_set)
-
-func _apply_generated_cells(cells: Array) -> void:
-	for cell in cells:
-		set_cells_terrain_connect([cell], 0, 0, false)
+		await get_tree().physics_frame
+		loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
+	set_cells_terrain_connect(cells_to_set, 0, 0, true)
+	loading_screen.visible = false
 
 func generate_ores():
 	var spawned_node_positions := []
@@ -78,14 +69,10 @@ func generate_ores():
 					node.health = parameters.health
 					node.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
 					node.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
-					get_tree().root.add_child(node)
+					get_tree().root.add_child.call_deferred(node)
 					node.global_position = spawn_position
 					spawned_node_positions.append(spawn_position)
 					var map_position = local_to_map(to_local(node.global_position))
 					exception_zones.append(Rect2(map_position - Vector2i(2, 2), Vector2(4, 4)))
 				else:
 					print("Warning: Could not find a valid spawn position for a node after many attempts.")
-
-
-func _exit_tree() -> void:
-	if world_generation_thread : world_generation_thread.wait_to_finish()
