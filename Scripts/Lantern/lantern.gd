@@ -37,3 +37,8 @@ func update_light():
 	
 	light.energy = lerp(min_light_strength, max_light_strength, battery_ratio)
 	light.texture_scale = lerp(min_light_range, max_light_range, battery_ratio)
+	
+func lose_light(battery_lost: float):
+	current_battery -= battery_lost
+	max(current_battery, 0)
+	update_light()
