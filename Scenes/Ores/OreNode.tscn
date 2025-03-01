@@ -1,11 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://7syrl0oqcb4q"]
+[gd_scene load_steps=2 format=3 uid="uid://7syrl0oqcb4q"]
 
 [ext_resource type="Script" path="res://Scripts/ore_node.gd" id="1_3damg"]
-[ext_resource type="Texture2D" uid="uid://bmrbo1bdyl857" path="res://Assets/Languages/quebec.png" id="1_y0f8j"]
 
 [node name="OreNode" type="Node2D"]
 script = ExtResource("1_3damg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(5, 5)
-texture = ExtResource("1_y0f8j")

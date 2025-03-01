@@ -1,12 +1,16 @@
-[gd_resource type="Resource" script_class="OreSpawnParameters" load_steps=3 format=3 uid="uid://bxsg1pt0y36b"]
+[gd_resource type="Resource" script_class="OreSpawnParameters" load_steps=4 format=3 uid="uid://bxsg1pt0y36b"]
 
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="1_vxfa3"]
-[ext_resource type="Texture2D" uid="uid://b8bli86s8w3xu" path="res://Assets/Languages/spain.png" id="2_hnb43"]
+[ext_resource type="Texture2D" uid="uid://bn7q201qsax55" path="res://Assets/Sprites/OreStuff.png" id="2_np265"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nsmj"]
+atlas = ExtResource("2_np265")
+region = Rect2(255, 257.5, 45, 46)
 
 [resource]
 script = ExtResource("1_vxfa3")
 ore_type = ""
-sprite = ExtResource("2_hnb43")
+sprite = SubResource("AtlasTexture_8nsmj")
 min_distance_from_spawn = 4000.0
 max_distance_from_spawn = 5000.0
 min_number_of_blobs = 6
@@ -15,3 +19,6 @@ min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 2
 min_number_of_random_rogue_blobs = 5
 max_number_of_random_rogue_blobs = 10
+health = 0
+nb_of_resource_given_per_hit = 0
+nb_of_resource_given_on_destroy = 0
