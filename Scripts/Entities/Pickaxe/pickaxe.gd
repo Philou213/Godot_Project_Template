@@ -1,20 +1,14 @@
 class_name Pickaxe
-extends CharacterBody2D
+extends Area2D
 
-@onready var mining_area: Area2D = $Area2D
 @onready var mining_timer: Timer = $Timer
-@export var pickaxe_level: int = 1
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+var pickaxe_level: int = 1
+var mining := false
 
-func mine():
-	if mining_timer.is_stopped():
-		mining_area.monitoring = true
-		
-		await get_tree().process_frame 
-		
-		for body in mining_area.get_overlapping_bodies():
-			#A changer pour get le minerai
-			if body.has_method("break_mineral") and body.mineral_level <= pickaxe_level:
-				body.break_mineral()
 
-		mining_area.monitoring = false
-		mining_timer.start()
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Click") :
+		mining = true
+	elif event.is_action_released("Click") :
+		mining = false

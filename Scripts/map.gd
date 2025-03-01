@@ -1,4 +1,3 @@
-@tool
 extends TileMapLayer
 
 const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
@@ -9,7 +8,8 @@ const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
 var world_generation_thread : Thread
 
 func _ready() -> void:
-	generate_map.call_deferred()
+	pass
+	#generate_map.call_deferred()
 
 func is_in_exception_zone(cell: Vector2) -> bool:
 	for zone in exception_zones:

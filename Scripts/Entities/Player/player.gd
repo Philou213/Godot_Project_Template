@@ -13,24 +13,19 @@ func _ready():
 	print("Hello neighbor")
 
 func _physics_process(delta: float):
-	var click_just_pressed := Input.is_action_just_pressed("Click")
 	var direction = get_movement_direction()
-	var mouse_pos = get_global_mouse_position()
-	
-	update_pickaxe_position(mouse_pos)
-	rotate_pickaxe(mouse_pos)
-	
 	flip_sprite(direction.x)
 	move(delta, direction)
-	
-	if click_just_pressed:
-		pickaxe.mine()
 
-func update_pickaxe_position(mouse_pos: Vector2):
-	pickaxe.global_position = global_position + pickaxe_offset.rotated((mouse_pos - global_position).angle())
-	
+func _process(delta: float) -> void:
+	var mouse_pos = get_global_mouse_position()
+	rotate_pickaxe(mouse_pos)
+
 func rotate_pickaxe(mouse_pos: Vector2):
 	pickaxe.look_at(mouse_pos)
+	pickaxe.rotation_degrees = fposmod(pickaxe.rotation_degrees, 360)
+	pickaxe.get_node("Sprite2D").flip_v = pickaxe.rotation_degrees > 90 and pickaxe.rotation_degrees < 270
+
 
 func move(delta: float, movement: Vector2):
 	if movement != Vector2.ZERO:

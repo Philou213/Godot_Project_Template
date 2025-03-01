@@ -19,6 +19,6 @@ scale = Vector2(5, 5)
 texture = ExtResource("2_khv4p")
 
 [node name="Pickaxe" parent="." instance=ExtResource("3_ju4n8")]
-position = Vector2(30, 0)
+position = Vector2(0, -5)
 
 [node name="Lantern" parent="." instance=ExtResource("4_si8rs")]
