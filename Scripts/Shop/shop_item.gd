@@ -5,6 +5,9 @@ class_name ShopItem
 @onready var nameLabel = $Label
 @onready var description = $Description
 @onready var img = $Img
+@onready var ressources = $ResourcesRequired
+
+var ShopResourceRequiredScene : PackedScene = preload("res://Scenes/Shop/ShopResourceRequired.tscn")
 
 func _ready() -> void:
 	set_content()
@@ -17,7 +20,15 @@ func set_content():
 	nameLabel.text = itemResource.name
 	img.texture = itemResource.image
 	description.text = itemResource.description
-
+	#Delete all resources
+	for child in ressources.get_children():
+		child.queue_free()
+	#Add resources required
+	if itemResource.resources != null:
+		for resourceRequired in itemResource.resources.ressources:
+			var newResource : ShopResourceRequired = ShopResourceRequiredScene.instantiate()
+			newResource.call_deferred("set_resource", resourceRequired)
+			ressources.add_child(newResource)
 
 func _on_pressed() -> void:
 	#Check if can buy

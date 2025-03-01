@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://d4fkxk6xk3ias"]
 
-[ext_resource type="Script" path="res://Scripts/Resources/shop.gd" id="1_j0i1l"]
+[ext_resource type="Script" path="res://Scripts/Shop/shop.gd" id="1_j0i1l"]
 [ext_resource type="Texture2D" uid="uid://bnjlvngyx4wqx" path="res://Assets/Sprites/MainMenu/Piece.svg" id="2_73xmu"]
 [ext_resource type="PackedScene" uid="uid://diyfapdv6saeu" path="res://Scenes/Shop/ShopMenu.tscn" id="3_ma3nx"]
 
