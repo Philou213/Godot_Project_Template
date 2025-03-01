@@ -72,7 +72,8 @@ func increase_mining() :
 	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch)
 	if ore_node :
 		mining_indicator.frame = 0
-		ore_node.mine(pickaxe_damage)
+		if !ore_node.mine(pickaxe_damage) :
+			mining_indicator.self_modulate.a = 0
 	else :
 		if mining_indicator.frame > 4 :
 			mining_indicator.self_modulate.a = 0

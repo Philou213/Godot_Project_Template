@@ -54,9 +54,10 @@ func generate_ores():
 			for j in range(node_count):
 				var spawn_position: Vector2i = Vector2i()
 				var distance_from_blob := 0
-				while spawn_position in spawned_node_positions:
+				while true:
 					spawn_position = blob_position + Vector2i(randi_range(0, distance_from_blob), randi_range(0, distance_from_blob))
 					distance_from_blob += 1
+					if !spawn_position in spawned_node_positions : break
 					
 				var node = ORE_NODE.instantiate()
 				add_ore.call_deferred(node, parameters, spawn_position)
@@ -66,9 +67,10 @@ func generate_ores():
 func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Vector2):
 	add_child(ore)
 	ore.global_scale = Vector2(1, 1)
-	ore.get_node("Accents").color = parameters.ore_color
+	ore.get_node("Accents").color = Ressources.get_color(parameters.type)
 	ore.required_pick_level = parameters.required_pick_level
 	ore.health = parameters.health
+	ore.type = parameters.type
 	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
 	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
 	ore.global_position = to_global(map_to_local(spawn_position))

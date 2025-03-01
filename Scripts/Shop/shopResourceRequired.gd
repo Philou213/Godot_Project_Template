@@ -8,7 +8,7 @@ var resourceRequired : MiningResource
 func set_resource(resource : MiningResource):
 	resourceRequired = resource
 	text.text = str(resourceRequired.amount)
-	texture.texture = Ressources.get_texture(resource.resource_type)
+	texture.modulate = Ressources.get_color(resource.resource_type)
 
 func check_if_requirement_fullfill(resource : MiningResource) -> bool:
 	if resource.amount >= resourceRequired.amount:

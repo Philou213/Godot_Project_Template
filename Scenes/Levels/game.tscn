@@ -1,14 +1,15 @@
-[gd_scene load_steps=15 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=16 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
 [ext_resource type="Script" path="res://Scripts/map.gd" id="5_y1e06"]
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="6_os7l5"]
-[ext_resource type="Resource" uid="uid://dphfy4vklbrnw" path="res://Scenes/Ores/Quebekium.tres" id="7_jvnow"]
+[ext_resource type="Resource" uid="uid://dphfy4vklbrnw" path="res://Scenes/Ores/RedOre.tres" id="7_jvnow"]
 [ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="8_5rcps"]
-[ext_resource type="Resource" uid="uid://c6gkvp7bth6tn" path="res://Scenes/Ores/Francium.tres" id="8_q6xa1"]
+[ext_resource type="Resource" uid="uid://c6gkvp7bth6tn" path="res://Scenes/Ores/GreenOre.tres" id="8_q6xa1"]
 [ext_resource type="PackedScene" uid="uid://cjtfejhgva1lu" path="res://Scenes/Menus/loading_screen.tscn" id="8_ypbsx"]
-[ext_resource type="Resource" uid="uid://bxsg1pt0y36b" path="res://Scenes/Ores/Spanium.tres" id="9_4rtcf"]
+[ext_resource type="Resource" uid="uid://bxsg1pt0y36b" path="res://Scenes/Ores/BlueOre.tres" id="9_4rtcf"]
+[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="10_5778x"]
 
 [sub_resource type="Environment" id="Environment_r5yry"]
 background_mode = 3
@@ -504,3 +505,6 @@ script = ExtResource("5_y1e06")
 noise_map = SubResource("NoiseTexture2D_s5d3c")
 exception_zones = Array[Rect2]([Rect2(-10, -10, 20, 20)])
 ores_spawn_parameters = Array[ExtResource("6_os7l5")]([ExtResource("7_jvnow"), ExtResource("8_q6xa1"), ExtResource("9_4rtcf")])
+
+[node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
+position = Vector2(-3, -174)
