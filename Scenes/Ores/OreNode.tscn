@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rn64o"]
 size = Vector2(80, 55)
 
-[node name="OreNode" type="StaticBody2D"]
+[node name="OreNode" type="StaticBody2D" groups=["OreNodes"]]
 y_sort_enabled = true
 script = ExtResource("1_3damg")
 

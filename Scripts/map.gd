@@ -39,6 +39,8 @@ func generate_map():
 			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
 	set_cells_terrain_connect(cells_to_set, 0, 0, true)
 	loading_screen.visible = false
+	var mining_indicator = get_tree().get_nodes_in_group("Player")[0].pickaxe.mining_indicator
+	move_child(mining_indicator, get_child_count())
 
 func generate_ores():
 	var spawned_node_positions := []
@@ -57,12 +59,17 @@ func generate_ores():
 					distance_from_blob += 1
 					
 				var node = ORE_NODE.instantiate()
-				node.get_node("Accents").color = parameters.ore_color
-				node.required_pick_level = parameters.required_pick_level
-				node.health = parameters.health
-				node.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
-				node.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
-				get_parent().add_child.call_deferred(node)
-				node.global_position = to_global(map_to_local(spawn_position))
+				add_ore.call_deferred(node, parameters, spawn_position)
 				spawned_node_positions.append(spawn_position)
 				exception_zones.append(Rect2(spawn_position - Vector2i(1, 1), Vector2(2, 2)))
+
+func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Vector2):
+	add_child(ore)
+	ore.global_scale = Vector2(1, 1)
+	ore.get_node("Accents").color = parameters.ore_color
+	ore.required_pick_level = parameters.required_pick_level
+	ore.health = parameters.health
+	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
+	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
+	ore.global_position = to_global(map_to_local(spawn_position))
+	

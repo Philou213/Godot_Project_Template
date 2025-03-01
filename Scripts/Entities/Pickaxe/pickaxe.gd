@@ -5,6 +5,7 @@ extends Area2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var mining_indicator: AnimatedSprite2D = $MiningIndicator
 var pickaxe_level: int = 1
+var pickaxe_damage := 1
 var mining := false
 var swinging := false
 var map : TileMapLayer
@@ -16,7 +17,6 @@ func _ready() -> void:
 func setup_mining_indicator():
 	var map := get_parent().get_parent().get_parent().get_node("Map")
 	mining_indicator.reparent(map)
-	map.move_child.call_deferred(mining_indicator, 1)
 	mining_indicator.z_index = 0
 	
 func assign_map() :
@@ -30,13 +30,18 @@ func _input(event: InputEvent) -> void:
 	
 	if map : 
 		var cell := get_cell_from_position(get_global_mouse_position())
-		if map.get_cell_atlas_coords(cell) == Vector2i(-1,-1) or map.to_global(map.map_to_local(cell)).distance_to(global_position) > 170:
-			mining_indicator.self_modulate.a = 0
-			mining_indicator.frame = 0
-		else :
+		
+		var ore_nodes = get_tree().get_nodes_in_group("OreNodes").filter(func (o) : return get_cell_from_position(o.global_position).is_equal_approx(get_cell_from_position(get_global_mouse_position())))
+		var ore_node : OreNode
+		if ore_nodes.size() > 0 : ore_node = ore_nodes[0]
+		
+		if (ore_node or map.get_cell_atlas_coords(cell) != Vector2i(-1,-1)) and map.to_global(map.map_to_local(cell)).distance_to(global_position) < 170 :
 			mining_indicator.self_modulate.a = 1
 			mining_indicator.global_position = map.to_global(map.map_to_local(get_cell_from_position(get_global_mouse_position())))
 			mining_indicator.global_rotation = 0
+		else :			
+			mining_indicator.self_modulate.a = 0
+			mining_indicator.frame = 0
 
 func _process(delta: float) -> void:
 	if mining_timer.is_stopped() and mining:
@@ -50,12 +55,23 @@ func mine():
 	var tween := create_tween()
 	tween.tween_property(self, "rotation_degrees", rotation_degrees - (20 * direction), 0.2)
 	tween.tween_property(self, "rotation_degrees", rotation_degrees + (80 * direction), 0.15)
-	tween.finished.connect(func () : 
-		if mining_indicator.self_modulate.a != 1 : return
-		mining_indicator.get_node("CPUParticles2D").emitting = true
+	tween.finished.connect(increase_mining)
+	mining_timer.start()
+
+func increase_mining() :
+	if mining_indicator.self_modulate.a != 1 : return
+	mining_indicator.get_node("CPUParticles2D").emitting = true
+
+	var ore_nodes = get_tree().get_nodes_in_group("OreNodes").filter(func (o) : return get_cell_from_position(o.global_position).is_equal_approx(get_cell_from_position(mining_indicator.global_position)))
+	var ore_node : OreNode
+	if ore_nodes.size() > 0 : ore_node = ore_nodes[0]
+	
+	if ore_node :
+		mining_indicator.frame = 0
+		ore_node.mine(pickaxe_damage)
+	else :
 		if mining_indicator.frame > 4 :
 			mining_indicator.self_modulate.a = 0
 			map.set_cells_terrain_connect([get_cell_from_position(mining_indicator.global_position)], 0, -1, false)
-		mining_indicator.frame += 1
-	)
-	mining_timer.start()
+		mining_indicator.frame += pickaxe_damage
+	
