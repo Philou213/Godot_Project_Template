@@ -54,9 +54,10 @@ func generate_ores():
 			for j in range(node_count):
 				var spawn_position: Vector2i = Vector2i()
 				var distance_from_blob := 0
-				while spawn_position in spawned_node_positions:
+				while true:
 					spawn_position = blob_position + Vector2i(randi_range(0, distance_from_blob), randi_range(0, distance_from_blob))
 					distance_from_blob += 1
+					if !spawn_position in spawned_node_positions : break
 					
 				var node = ORE_NODE.instantiate()
 				add_ore.call_deferred(node, parameters, spawn_position)

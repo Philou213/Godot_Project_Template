@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_vd87e")
 type = 1
-ore_color = Color(0, 0, 1, 1)
 min_distance_from_spawn = 50.0
 max_distance_from_spawn = 62.0
 min_number_of_blobs = 10

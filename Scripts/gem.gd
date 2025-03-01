@@ -20,5 +20,14 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and follow_player:
-		body.inventory.add_ressource(MiningResource.create(type, 1))
+		var mining_resource := MiningResource.create(type, 1)
+		body.inventory.add_ressource(mining_resource)
+		body.get_node("RecentResourceNotifier").add(mining_resource)
 		queue_free()
+
+
+func _on_timer_timeout() -> void:
+	var mining_resource := MiningResource.create(type, 1)
+	player.inventory.add_ressource(mining_resource)
+	player.get_node("RecentResourceNotifier").add(mining_resource)
+	queue_free()
