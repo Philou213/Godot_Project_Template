@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://b70giwtwro1b8"]
+[gd_scene load_steps=7 format=3 uid="uid://b70giwtwro1b8"]
 
 [ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="1_7ssrm"]
 [ext_resource type="Script" path="res://Scripts/Shop/shop_item.gd" id="1_t3e4a"]
+[ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="2_ypf4j"]
+[ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="3_5ngbk"]
 [ext_resource type="Texture2D" uid="uid://cexyw4bucmdps" path="res://Assets/Icons/back.svg" id="3_lgfcj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bgmj"]
@@ -21,6 +23,7 @@ offset_right = 300.0
 offset_bottom = 200.0
 flat = true
 script = ExtResource("1_t3e4a")
+items = Array[ExtResource("2_ypf4j")]([ExtResource("3_5ngbk")])
 
 [node name="Panel" type="Panel" parent="."]
 layout_mode = 1

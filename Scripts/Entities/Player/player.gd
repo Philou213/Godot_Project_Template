@@ -5,11 +5,11 @@ class_name Player
 @onready var pickaxe: Pickaxe = $Sprite2D/Pickaxe
 @onready var inventory : Inventory = $Inventory
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var lantern: Lantern = $Lantern
 
 @export var SPEED: int = 750
 
 func _ready():
-	print("Hello neighbor")
 	get_tree().get_nodes_in_group("Player")[0]
 	
 func _physics_process(delta: float):
