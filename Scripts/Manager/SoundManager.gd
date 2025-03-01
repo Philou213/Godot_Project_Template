@@ -2,6 +2,7 @@ extends Node
 class_name SoundManager
 
 @export var pool_size: int = 4
+@onready var timer = $Timer
 var audio_pool: Array = []
 
 func _ready() -> void:
@@ -22,9 +23,11 @@ func get_audio_player() -> AudioStreamPlayer:
 	audio_pool.append(audio_player)
 	return audio_player
 	
-func play_sound(sound_effect: AudioStream, volume_db := 0.0, pitch_scale := 1.0, start_at := 0.0) -> void:
-	var audio_player := get_audio_player()
-	audio_player.stream = sound_effect
-	audio_player.volume_db = volume_db
-	audio_player.pitch_scale = pitch_scale
-	audio_player.play(start_at)
+func play_sound(sound_effect: AudioStream, volume_db := 0.0, pitch_scale := 1.0, start_at := 0.0, use_timer = false) -> void:
+	if use_timer and timer.time_left == 0 or !use_timer:
+		var audio_player := get_audio_player()
+		audio_player.stream = sound_effect
+		audio_player.volume_db = volume_db
+		audio_player.pitch_scale = pitch_scale
+		audio_player.play(start_at)
+		if use_timer: timer.start(0.3)

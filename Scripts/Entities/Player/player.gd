@@ -28,6 +28,8 @@ func rotate_pickaxe(mouse_pos: Vector2, delta : float):
 func move(delta: float, movement: Vector2):
 	if movement != Vector2.ZERO:
 		velocity = movement * SPEED
+		var pitch = randf_range(0.9,1)
+		SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/walk.ogg"),-8,pitch,0,true)
 		animation_player.play("Walk")
 	else:
 		animation_player.play("RESET")
