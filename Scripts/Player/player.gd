@@ -4,6 +4,15 @@ class_name Player
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+var inventory : Inventory
+
+func _ready() -> void:
+	set_inventory()
+			
+func set_inventory():
+	for child in get_children():
+		if child is Inventory:
+			inventory = child
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
