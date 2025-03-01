@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="OreSpawnParameters" load_steps=2 format=3 uid="uid://dbvjoqsc6mti"]
+[gd_resource type="Resource" script_class="OreSpawnParameters" load_steps=2 format=3 uid="uid://dnvrq0encrgx5"]
 
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="1_vd87e"]
 

@@ -27,6 +27,7 @@ position = Vector2(3, 1)
 shape = SubResource("RectangleShape2D_n6hjv")
 
 [node name="ShopMenu" parent="." instance=ExtResource("3_ma3nx")]
+visible = false
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
