@@ -71,7 +71,7 @@ _data = {
 "Walk": SubResource("Animation_vxpkh")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
 script = ExtResource("1_31iqd")
 SPEED = 1000
 

@@ -10,7 +10,8 @@ class_name Player
 
 func _ready():
 	print("Hello neighbor")
-
+	get_tree().get_nodes_in_group("Player")[0]
+	
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
 	flip_sprite(direction.x)

@@ -34,8 +34,9 @@ func generate_map():
 				)
 				if not is_in_exception_zone(cell):
 					cells_to_set.append(cell)
-		await get_tree().physics_frame
-		loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
+		if x % 10 == 0 :
+			await get_tree().physics_frame
+			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
 	set_cells_terrain_connect(cells_to_set, 0, 0, true)
 	loading_screen.visible = false
 
@@ -45,34 +46,23 @@ func generate_ores():
 		var blob_count = randi_range(parameters.min_number_of_blobs, parameters.max_number_of_blobs)
 		for i in range(blob_count):
 			var angle = randf_range(0, 2 * PI)
-			var distance = randf_range(parameters.min_distance_from_spawn, parameters.max_distance_from_spawn)
-			var blob_position = Vector2(cos(angle), sin(angle)) * distance
+			var distance = randi_range(parameters.min_distance_from_spawn, parameters.max_distance_from_spawn)
+			var blob_position = Vector2i(Vector2(cos(angle), sin(angle)) * distance)
 			var node_count = randi_range(parameters.min_number_of_nodes_per_blob, parameters.max_number_of_nodes_per_blob)
 			for j in range(node_count):
-				var spawn_position: Vector2 = Vector2()
-				var valid_position = false
-				var attempts = 0
-				while not valid_position and attempts < 50:
-					# Generate a candidate position relative to the blob
-					spawn_position = blob_position + Vector2(randf() * 400, randf() * 400)
-					valid_position = true
-					# Check the candidate position against all previously spawned nodes
-					for pos in spawned_node_positions:
-						if spawn_position.distance_to(pos) < 200:
-							valid_position = false
-							break
-					attempts += 1
-				# Only spawn the node if a valid position was found
-				if valid_position:
-					var node = ORE_NODE.instantiate()
-					node.get_node("Sprite2D").texture = parameters.sprite
-					node.health = parameters.health
-					node.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
-					node.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
-					get_tree().root.add_child.call_deferred(node)
-					node.global_position = spawn_position
-					spawned_node_positions.append(spawn_position)
-					var map_position = local_to_map(to_local(node.global_position))
-					exception_zones.append(Rect2(map_position - Vector2i(2, 2), Vector2(4, 4)))
-				else:
-					print("Warning: Could not find a valid spawn position for a node after many attempts.")
+				var spawn_position: Vector2i = Vector2i()
+				var distance_from_blob := 0
+				while spawn_position in spawned_node_positions:
+					spawn_position = blob_position + Vector2i(randi_range(0, distance_from_blob), randi_range(0, distance_from_blob))
+					distance_from_blob += 1
+					
+				var node = ORE_NODE.instantiate()
+				node.get_node("Sprite2D/Polygon2D").color = parameters.ore_color
+				node.required_pick_level = parameters.required_pick_level
+				node.health = parameters.health
+				node.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
+				node.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
+				get_parent().add_child.call_deferred(node)
+				node.global_position = to_global(map_to_local(spawn_position))
+				spawned_node_positions.append(spawn_position)
+				exception_zones.append(Rect2(spawn_position - Vector2i(1, 1), Vector2(2, 2)))
