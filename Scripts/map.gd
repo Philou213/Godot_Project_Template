@@ -66,7 +66,7 @@ func generate_ores():
 func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Vector2):
 	add_child(ore)
 	ore.global_scale = Vector2(1, 1)
-	ore.get_node("Accents").color = parameters.ore_color
+	ore.get_node("Accents").color = Ressources.get_color(parameters.type)
 	ore.required_pick_level = parameters.required_pick_level
 	ore.health = parameters.health
 	ore.type = parameters.type
