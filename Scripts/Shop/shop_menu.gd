@@ -14,5 +14,7 @@ func get_player_inventory():
 		if child is Player:
 			child.inventory.ressources_updated.connect(on_ressources_updated)
 
-func on_ressources_updated(updated_ressources):
-	print("yeah")
+func on_ressources_updated(updated_ressources : MiningResourceContainer):
+	for resource : MiningResource in updated_ressources.ressources:
+		print(resource.resource_type)
+		print(resource.amount)

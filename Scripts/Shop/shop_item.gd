@@ -7,11 +7,15 @@ class_name ShopItem
 @onready var img = $Img
 @onready var ressources = $ResourcesRequired
 var currentItemIndex : int = 0
+var can_buy = false
 
 var ShopResourceRequiredScene : PackedScene = preload("res://Scenes/Shop/ShopResourceRequired.tscn")
 
 func _ready() -> void:
 	set_content()
+	
+func check_if_can_buy():
+	pass
 		
 func set_content():
 	nameLabel.text = items[currentItemIndex].name
@@ -28,7 +32,7 @@ func set_content():
 			ressources.add_child(newResource)
 
 func _on_pressed() -> void:
-	#Check if can buy
+	if !can_buy : return
 	#Give item to player
 	get_better_item()
 
