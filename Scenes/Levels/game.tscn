@@ -1,15 +1,14 @@
-[gd_scene load_steps=16 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=15 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
 [ext_resource type="Script" path="res://Scripts/map.gd" id="5_y1e06"]
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="6_os7l5"]
-[ext_resource type="Resource" path="res://Scenes/Ores/Quebekium.tres" id="7_jvnow"]
+[ext_resource type="Resource" uid="uid://dphfy4vklbrnw" path="res://Scenes/Ores/Quebekium.tres" id="7_jvnow"]
 [ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="8_5rcps"]
-[ext_resource type="Resource" path="res://Scenes/Ores/Francium.tres" id="8_q6xa1"]
+[ext_resource type="Resource" uid="uid://c6gkvp7bth6tn" path="res://Scenes/Ores/Francium.tres" id="8_q6xa1"]
 [ext_resource type="PackedScene" uid="uid://cjtfejhgva1lu" path="res://Scenes/Menus/loading_screen.tscn" id="8_ypbsx"]
-[ext_resource type="Resource" path="res://Scenes/Ores/Spanium.tres" id="9_4rtcf"]
-[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="10_5778x"]
+[ext_resource type="Resource" uid="uid://bxsg1pt0y36b" path="res://Scenes/Ores/Spanium.tres" id="9_4rtcf"]
 
 [sub_resource type="Environment" id="Environment_r5yry"]
 background_mode = 3
@@ -472,29 +471,17 @@ drag_top_margin = 0.05
 drag_right_margin = 0.05
 drag_bottom_margin = 0.05
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Player/Camera2D"]
-offset = Vector2(1280, 720)
-transform = Transform2D(1, 0, 0, 1, 1280, 720)
-
-[node name="LoadingScreen" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("8_ypbsx")]
+[node name="LoadingScreen" parent="Player/Camera2D" instance=ExtResource("8_ypbsx")]
 visible = false
 z_index = 100
-position = Vector2(3, 8)
 scale = Vector2(2, 2)
 
-[node name="PauseMenu" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("1_6t2gv")]
+[node name="PauseMenu" parent="Player/Camera2D" instance=ExtResource("1_6t2gv")]
 visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -1277.0
-offset_top = -712.0
-offset_right = -1277.0
-offset_bottom = -712.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 
 [node name="Map" type="TileMapLayer" parent="." groups=["Map"]]
 y_sort_enabled = true
@@ -505,6 +492,3 @@ script = ExtResource("5_y1e06")
 noise_map = SubResource("NoiseTexture2D_s5d3c")
 exception_zones = Array[Rect2]([Rect2(-10, -10, 20, 20)])
 ores_spawn_parameters = Array[ExtResource("6_os7l5")]([ExtResource("7_jvnow"), ExtResource("8_q6xa1"), ExtResource("9_4rtcf")])
-
-[node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
-position = Vector2(-3, -174)

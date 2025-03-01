@@ -7,7 +7,7 @@ class_name PauseMenu
 var is_opened := false
 	
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("Pause") and get_parent().get_parent().is_visible_in_tree():
+	if Input.is_action_just_pressed("Pause") and get_parent().is_visible_in_tree():
 		toggle_pause_menu(!is_opened)
 
 		
