@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://u6n7ehanj152"]
+[gd_scene load_steps=3 format=3 uid="uid://u6n7ehanj152"]
 
 [ext_resource type="Script" path="res://Scripts/Lantern/lantern.gd" id="1_b81em"]
 
-[node name="Lantern" type="PointLight2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpifu"]
+
+[node name="Lantern" type="Area2D"]
 script = ExtResource("1_b81em")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rpifu")
+
+[node name="Light" type="PointLight2D" parent="."]
