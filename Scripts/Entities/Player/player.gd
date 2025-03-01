@@ -1,13 +1,12 @@
 extends CharacterBody2D
 class_name Player
 
-@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var pickaxe: Pickaxe = $Pickaxe
+@onready var pickaxe: Pickaxe = $Sprite2D/Pickaxe
 @onready var inventory : Inventory = $Inventory
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@export var SPEED: int = 15000
-@export var pickaxe_offset: Vector2 = Vector2(40, 0) 
+@export var SPEED: int = 750
 
 func _ready():
 	print("Hello neighbor")
@@ -19,19 +18,22 @@ func _physics_process(delta: float):
 
 func _process(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
-	rotate_pickaxe(mouse_pos)
+	rotate_pickaxe(mouse_pos, delta)
 
-func rotate_pickaxe(mouse_pos: Vector2):
-	pickaxe.look_at(mouse_pos)
+func rotate_pickaxe(mouse_pos: Vector2, delta : float):
+	if pickaxe.swinging : return
+	pickaxe.rotation = lerp_angle(pickaxe.rotation, global_position.angle_to_point(mouse_pos), 10 * delta)
 	pickaxe.rotation_degrees = fposmod(pickaxe.rotation_degrees, 360)
 	pickaxe.get_node("Sprite2D").flip_v = pickaxe.rotation_degrees > 90 and pickaxe.rotation_degrees < 270
 
 
 func move(delta: float, movement: Vector2):
 	if movement != Vector2.ZERO:
-		velocity = movement * SPEED * delta
+		velocity = movement * SPEED
+		animation_player.play("Walk")
 	else:
-		velocity = velocity.move_toward(Vector2.ZERO, SPEED * delta)
+		animation_player.play("RESET")
+		velocity = velocity.move_toward(Vector2.ZERO, SPEED * 4 * delta)
 
 	move_and_slide()
 
