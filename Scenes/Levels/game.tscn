@@ -430,6 +430,7 @@ SPEED = 500
 position = Vector2(71, 23)
 
 [node name="LoadingScreen" parent="Player/Camera2D" instance=ExtResource("8_ypbsx")]
+visible = false
 z_index = 100
 scale = Vector2(2, 2)
 

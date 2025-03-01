@@ -34,8 +34,9 @@ func generate_map():
 				)
 				if not is_in_exception_zone(cell):
 					cells_to_set.append(cell)
-		await get_tree().physics_frame
-		loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
+		if x % 10 == 0 :
+			await get_tree().physics_frame
+			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
 	set_cells_terrain_connect(cells_to_set, 0, 0, true)
 	loading_screen.visible = false
 
