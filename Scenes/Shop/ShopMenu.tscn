@@ -49,10 +49,11 @@ horizontal_alignment = 1
 layout_mode = 0
 offset_left = 17.0
 offset_top = 292.0
-offset_right = 2536.0
-offset_bottom = 1406.0
+offset_right = 2535.85
+offset_bottom = 2892.0
 theme_override_constants/h_separation = 100
 theme_override_constants/v_separation = 100
+columns = 6
 
 [node name="Pickaxe" parent="ShopMenu/ItemsContainer" instance=ExtResource("3_et2ej")]
 layout_mode = 2
