@@ -1,0 +1,77 @@
+extends TileMapLayer
+
+const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
+@export var noise_map : NoiseTexture2D
+@export var exception_zones: Array[Rect2] = []
+@export var ores_spawn_parameters : Array[OreSpawnParameters]
+@onready var loading_screen: Sprite2D = $"../Player/Camera2D/CanvasLayer/LoadingScreen"
+
+
+func _ready() -> void:
+	loading_screen.visible = true
+	loading_screen._on_timer_timeout()
+	generate_ores()
+	await generate_map()
+	loading_screen.visible = false
+
+func is_in_exception_zone(cell: Vector2) -> bool:
+	for zone in exception_zones:
+		if zone.has_point(cell):
+			return true
+	return false
+
+func generate_map():
+	clear()
+	noise_map.noise.seed = randi_range(0, 999999)
+	var cells_to_set = []
+
+	for x in range(noise_map.width):
+		for y in range(noise_map.height):
+			if noise_map.noise.get_noise_2d(x,y) > 0.15:
+				var cell = Vector2(
+					x - noise_map.width / 2.0,
+					y - noise_map.height / 2.0
+				)
+				if not is_in_exception_zone(cell):
+					cells_to_set.append(cell)
+		if x % 10 == 0 :
+			await get_tree().physics_frame
+			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
+	set_cells_terrain_connect(cells_to_set, 0, 0, true)
+	loading_screen.visible = false
+	var mining_indicator = get_tree().get_nodes_in_group("Player")[0].pickaxe.mining_indicator
+	move_child(mining_indicator, get_child_count())
+
+func generate_ores():
+	var spawned_node_positions := []
+	for parameters in ores_spawn_parameters:
+		var blob_count = randi_range(parameters.min_number_of_blobs, parameters.max_number_of_blobs)
+		for i in range(blob_count):
+			var angle = randf_range(0, 2 * PI)
+			var distance = randi_range(parameters.min_distance_from_spawn, parameters.max_distance_from_spawn)
+			var blob_position = Vector2i(Vector2(cos(angle), sin(angle)) * distance)
+			var node_count = randi_range(parameters.min_number_of_nodes_per_blob, parameters.max_number_of_nodes_per_blob)
+			for j in range(node_count):
+				var spawn_position: Vector2i = Vector2i()
+				var distance_from_blob := 0
+				while true:
+					spawn_position = blob_position + Vector2i(randi_range(0, distance_from_blob), randi_range(0, distance_from_blob))
+					distance_from_blob += 1
+					if !spawn_position in spawned_node_positions : break
+					
+				var node = ORE_NODE.instantiate()
+				add_ore.call_deferred(node, parameters, spawn_position)
+				spawned_node_positions.append(spawn_position)
+				exception_zones.append(Rect2(spawn_position - Vector2i(1, 1), Vector2(2, 2)))
+
+func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Vector2):
+	add_child(ore)
+	ore.global_scale = Vector2(1, 1)
+	ore.get_node("Accents").color = Ressources.get_color(parameters.type)
+	ore.required_pick_level = parameters.required_pick_level
+	ore.health = parameters.health
+	ore.type = parameters.type
+	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
+	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
+	ore.global_position = to_global(map_to_local(spawn_position))
+	

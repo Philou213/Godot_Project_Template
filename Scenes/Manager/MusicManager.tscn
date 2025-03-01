@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5qxc36ec5j2k"]
+
+[ext_resource type="AudioStream" uid="uid://cyrr6jy55v0m4" path="res://Assets/Music/dungeon_ambient_1.ogg" id="1_4hp3x"]
+[ext_resource type="Script" path="res://Scripts/Manager/MusicManager.gd" id="1_dxv8p"]
+
+[node name="MusicManager" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_4hp3x")
+volume_db = -1.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+script = ExtResource("1_dxv8p")

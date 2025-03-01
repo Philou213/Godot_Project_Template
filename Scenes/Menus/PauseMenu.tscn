@@ -1,0 +1,111 @@
+[gd_scene load_steps=9 format=3 uid="uid://dh4cjxs7i6o8c"]
+
+[ext_resource type="Script" path="res://Scripts/Buttons/pause_menu.gd" id="1_87pjb"]
+[ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="2_gauam"]
+[ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="3_g35kj"]
+[ext_resource type="PackedScene" uid="uid://b5dqpgdoeb6x" path="res://Scenes/Menus/Buttons/Button.tscn" id="4_uh031"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_02sbc"]
+
+[sub_resource type="Shader" id="Shader_npsy0"]
+code = "shader_type canvas_item;
+
+uniform float amount: hint_range(0.0, 5.0);
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+
+void fragment() {
+	COLOR.rgb = textureLod(SCREEN_TEXTURE, SCREEN_UV, amount).rgb;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ylv5p"]
+shader = SubResource("Shader_npsy0")
+shader_parameter/amount = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_bl745"]
+font = ExtResource("3_g35kj")
+font_size = 60
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+z_index = 100
+material = SubResource("ShaderMaterial_02sbc")
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1170.0
+offset_top = 76.0
+offset_right = 1170.0
+offset_bottom = 76.0
+script = ExtResource("1_87pjb")
+
+[node name="Blur" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ylv5p")
+layout_mode = 0
+offset_left = -3128.0
+offset_top = -2534.0
+offset_right = 6599.0
+offset_bottom = 4396.0
+
+[node name="SuperContainer" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
+anchors_preset = 0
+offset_left = 3.0
+offset_top = -289.0
+offset_right = 3.0
+offset_bottom = -289.0
+script = ExtResource("2_gauam")
+FirstControl = NodePath("Label/Resume")
+
+[node name="Label" type="Label" parent="SuperContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Pause"
+label_settings = SubResource("LabelSettings_bl745")
+
+[node name="Resume" parent="SuperContainer/Label" instance=ExtResource("4_uh031")]
+layout_mode = 1
+offset_top = 67.5
+offset_bottom = 112.5
+text = "
+"
+
+[node name="Label" parent="SuperContainer/Label/Resume" index="0"]
+text = "Resume"
+
+[node name="Settings" parent="SuperContainer/Label" instance=ExtResource("4_uh031")]
+layout_mode = 1
+offset_top = 156.0
+offset_bottom = 201.0
+text = "
+"
+
+[node name="Label" parent="SuperContainer/Label/Settings" index="0"]
+text = "Settings"
+
+[node name="Quit" parent="SuperContainer/Label" instance=ExtResource("4_uh031")]
+layout_mode = 1
+offset_top = 252.0
+offset_bottom = 297.0
+text = "
+"
+
+[node name="Label" parent="SuperContainer/Label/Quit" index="0"]
+text = "Quit"
+
+[connection signal="pressed" from="SuperContainer/Label/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="SuperContainer/Label/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="SuperContainer/Label/Quit" to="." method="_on_quit_pressed"]
+
+[editable path="SuperContainer/Label/Resume"]
+[editable path="SuperContainer/Label/Settings"]
+[editable path="SuperContainer/Label/Quit"]

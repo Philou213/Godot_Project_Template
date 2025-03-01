@@ -1,0 +1,107 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjtfejhgva1lu"]
+
+[ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_to2u4"]
+
+[sub_resource type="Gradient" id="Gradient_e6oum"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0j12l"]
+gradient = SubResource("Gradient_e6oum")
+width = 1280
+height = 720
+
+[sub_resource type="GDScript" id="GDScript_icve5"]
+script/source = "extends Sprite2D
+
+@export_multiline var loading_messages : Array[String]
+@onready var timer: Timer = $Timer
+@onready var loading_message: RichTextLabel = $LoadingMessage
+
+func set_progress(percentage : float) :
+	get_node(\"LoadingBar\").scale.x = (percentage / 100.0) * 1.516
+
+
+func _on_timer_timeout() -> void:
+	timer.start(randf() * 1.0 + 1.5)
+	loading_message.text = loading_messages.pick_random()
+"
+
+[sub_resource type="Gradient" id="Gradient_rg5m0"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cuwhb"]
+gradient = SubResource("Gradient_rg5m0")
+
+[node name="LoadingScreen" type="Sprite2D"]
+texture = SubResource("GradientTexture2D_0j12l")
+script = SubResource("GDScript_icve5")
+loading_messages = Array[String](["
+[wave][center]Mining Bitcoin...[/center][/wave]", "
+[wave][center]Planting diamonds...[/center][/wave]", "
+[wave][center]Removing colors...[/center][/wave]", "
+[wave][center]Increasing scary levels...[/center][/wave]", "
+[wave][center]Adding fun...[/center][/wave]", "
+[wave][center]Removing uninteresting features...[/center][/wave]", "
+[wave][center]Connecting to C.O.D lobby...[/center][/wave]", "
+[wave][center]Removing Minecraft's y axis...[/center][/wave]", "
+[wave][center]Breaking the code...[/center][/wave]", "
+[wave][center]Enabling manual breathing...[/center][/wave]", "
+[wave][center]Jumping to conclusions...[/center][/wave]", "
+[wave][center][INSERT_CLEVER_LOADING_MESSAGE][/center][/wave]", "
+[wave][center]Placing 15 234rth block by hand...[/center][/wave]", "
+[wave][center]Canceling out of scope features...[/center][/wave]", "
+[wave]Off-centering text...[/wave]"])
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(-200, -25, 200, -25, 200, 25, -200, 25)
+closed = true
+width = 5.0
+
+[node name="LoadingBar" type="Sprite2D" parent="."]
+position = Vector2(-194, 0)
+scale = Vector2(1e-05, 38)
+texture = SubResource("GradientTexture1D_cuwhb")
+offset = Vector2(128, 0)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -804.0
+offset_top = -448.0
+offset_right = -476.0
+offset_bottom = -392.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_to2u4")
+theme_override_font_sizes/normal_font_size = 26
+bbcode_enabled = true
+text = "
+[wave][center]Loading...[/center][/wave]"
+
+[node name="LoadingMessage" type="RichTextLabel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -828.0
+offset_top = -332.0
+offset_right = -452.0
+offset_bottom = -250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_to2u4")
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "
+[wave][center]Mining Bitcoin...[/center][/wave]"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.5
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

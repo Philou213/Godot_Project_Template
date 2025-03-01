@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://b70giwtwro1b8"]
+
+[ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="1_7ssrm"]
+[ext_resource type="Script" path="res://Scripts/Shop/shop_item.gd" id="1_t3e4a"]
+[ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="2_ypf4j"]
+[ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="3_5ngbk"]
+[ext_resource type="Texture2D" uid="uid://cexyw4bucmdps" path="res://Assets/Icons/back.svg" id="3_lgfcj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bgmj"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(300, 200)
+offset_right = 300.0
+offset_bottom = 200.0
+flat = true
+script = ExtResource("1_t3e4a")
+items = Array[ExtResource("2_ypf4j")]([ExtResource("3_5ngbk")])
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7bgmj")
+
+[node name="Description" type="Label" parent="."]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 131.0
+offset_right = 287.0
+offset_bottom = 191.0
+text = "item_name"
+label_settings = ExtResource("1_7ssrm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Img" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 46.0
+offset_right = 189.0
+offset_bottom = 142.0
+texture = ExtResource("3_lgfcj")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 22.0
+offset_right = 235.0
+offset_bottom = 45.0
+text = "item_name"
+label_settings = ExtResource("1_7ssrm")
+horizontal_alignment = 1
+
+[node name="ResourcesRequired" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
