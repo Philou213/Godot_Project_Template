@@ -7,6 +7,7 @@
 radius = 9.0
 
 [node name="Gem" type="Area2D"]
+z_index = 3
 script = ExtResource("1_jr4oj")
 
 [node name="Gem" type="Sprite2D" parent="."]
@@ -15,3 +16,5 @@ texture = ExtResource("2_wcf3x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_gtdu3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

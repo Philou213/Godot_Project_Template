@@ -2,7 +2,7 @@ extends Resource
 class_name OreSpawnParameters
 
 @export_category("Type")
-@export var ore_type : String #replace with ore enum
+@export var type : Ressources.ResourceType
 @export var ore_color : Color
 @export_category("Spawning")
 @export var min_distance_from_spawn := 0.0

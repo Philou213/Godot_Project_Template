@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_vxfa3")
-ore_type = ""
+type = 0
 ore_color = Color(0, 0, 1, 1)
 min_distance_from_spawn = 50.0
 max_distance_from_spawn = 62.0

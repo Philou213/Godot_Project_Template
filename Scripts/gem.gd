@@ -1,9 +1,24 @@
-extends Sprite2D
+extends Area2D
 
-var velocity := -100
-var acceleration := 200
+var velocity := 0
+var acceleration := 10000.0
 var player : Player
+var initial_target : Vector2
+var type : Ressources.ResourceType
+var follow_player := false
 
-func _process(delta: float) -> void:
-	velocity += acceleration * delta
-	player.global_position = (player.global_position - global_position).normalized() * velocity
+func _ready() -> void:
+	initial_target = global_position + Vector2(randf_range(-200,200), randf_range(-200,200))
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", initial_target, 0.5).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tween.finished.connect(func() : follow_player = true)
+	
+func _physics_process(delta: float) -> void:
+	if follow_player :
+		velocity += acceleration * delta
+		global_position = global_position.move_toward(player.global_position, velocity * delta)
+
+func _on_body_entered(body: Node2D) -> void:
+	if body is Player and follow_player:
+		body.inventory.add_ressource(MiningResource.create(type, 1))
+		queue_free()
