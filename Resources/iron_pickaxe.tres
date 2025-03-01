@@ -1,12 +1,21 @@
-[gd_resource type="Resource" script_class="Pickaxe" load_steps=3 format=3 uid="uid://cp673q5d1nosh"]
+[gd_resource type="Resource" script_class="Pickaxe" load_steps=6 format=3 uid="uid://cp673q5d1nosh"]
 
 [ext_resource type="Script" path="res://Resources/pickaxe.gd" id="1_2re7u"]
-[ext_resource type="Texture2D" uid="uid://chvbdbjo8xytd" path="res://Assets/Sprites/MainMenu/By.svg" id="1_u61tx"]
+[ext_resource type="Script" path="res://Resources/ressourceRequired.gd" id="1_i1tmj"]
+[ext_resource type="Script" path="res://Resources/ressourceContainer.gd" id="2_b57x2"]
+
+[sub_resource type="Resource" id="Resource_ik77g"]
+script = ExtResource("1_i1tmj")
+resource_type = 0
+amount = 3
+
+[sub_resource type="Resource" id="Resource_ekf33"]
+script = ExtResource("2_b57x2")
+ressources = Array[ExtResource("1_i1tmj")]([SubResource("Resource_ik77g")])
 
 [resource]
 script = ExtResource("1_2re7u")
 lvl = 0
-name = "Iron pickaxe"
-description = "a pickaxe in iron"
-image = ExtResource("1_u61tx")
-resources = []
+name = ""
+description = ""
+resources = SubResource("Resource_ekf33")
