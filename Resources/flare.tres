@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Item" load_steps=2 format=3 uid="uid://c7ufoa0yunxi8"]
+
+[ext_resource type="Script" path="res://Resources/item.gd" id="1_xqoic"]
+
+[resource]
+script = ExtResource("1_xqoic")
+name = "Flare"
+description = "Ligten up"

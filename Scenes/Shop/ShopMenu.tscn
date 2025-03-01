@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://diyfapdv6saeu"]
+[gd_scene load_steps=6 format=3 uid="uid://diyfapdv6saeu"]
 
 [ext_resource type="Script" path="res://Scripts/Resources/shop_menu.gd" id="1_tslf1"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_vpq6g"]
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
+[ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="4_32goh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sevxu"]
 font = ExtResource("2_vpq6g")
@@ -14,7 +15,6 @@ shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
 [node name="ShopMenu" type="CanvasLayer"]
-visible = false
 
 [node name="ShopMenu" type="Control" parent="."]
 layout_mode = 3
@@ -48,5 +48,9 @@ offset_right = 2413.0
 offset_bottom = 1292.0
 theme_override_constants/h_separation = 200
 theme_override_constants/v_separation = 200
+
+[node name="ShopItem" parent="ShopMenu/ItemsContainer" instance=ExtResource("3_et2ej")]
+layout_mode = 2
+itemResource = ExtResource("4_32goh")
 
 [connection signal="visibility_changed" from="ShopMenu" to="ShopMenu" method="_on_visibility_changed"]

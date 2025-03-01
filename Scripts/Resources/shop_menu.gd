@@ -6,7 +6,6 @@ var player_inventory
 
 func _ready() -> void:
 	get_player_inventory()
-	add_items()
 			
 func get_player_inventory():
 	var children = get_tree().current_scene.get_children()
@@ -18,9 +17,3 @@ func get_player_inventory():
 func _on_visibility_changed() -> void:
 	if visible:
 		pass
-
-func add_items():
-	for item in Items.items:
-		var shop_item = shopItemTemplate.instantiate()
-		itemsContainer.add_child(shop_item)
-		shop_item.call_deferred("set_item",item)
