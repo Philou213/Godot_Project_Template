@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://dueaivxyl2lct"]
+[gd_scene load_steps=3 format=3 uid="uid://dueaivxyl2lct"]
 
 [ext_resource type="Texture2D" uid="uid://dhktegc0h20rg" path="res://Assets/Icons/close.svg" id="1_b5ul3"]
 [ext_resource type="Script" path="res://Scripts/Shop/shopResourceRequired.gd" id="1_uburk"]
-[ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="2_aspgm"]
 
 [node name="ShopResourceRequired" type="Control"]
 layout_mode = 3
@@ -27,6 +26,5 @@ offset_top = 5.0
 offset_right = 49.0
 offset_bottom = 28.0
 text = "5"
-label_settings = ExtResource("2_aspgm")
 horizontal_alignment = 1
 vertical_alignment = 1

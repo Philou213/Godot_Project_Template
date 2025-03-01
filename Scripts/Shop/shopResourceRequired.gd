@@ -9,13 +9,10 @@ func set_resource(resource : MiningResource):
 	resourceRequired = resource
 	text.text = str(resourceRequired.amount)
 	texture.texture = Ressources.get_texture(resource.resource_type)
-	update_resource_requirement()
-
-func update_resource_requirement():
-	pass
-	#Change color depending if you got enough
 
 func check_if_requirement_fullfill(resource : MiningResource) -> bool:
 	if resource.amount >= resourceRequired.amount:
+		text.remove_theme_color_override("font_color")
 		return true
+	text.add_theme_color_override("font_color", Color.CRIMSON)
 	return false

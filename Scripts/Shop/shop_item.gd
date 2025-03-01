@@ -21,10 +21,12 @@ func find_resource(all_resources : MiningResourceContainer,resourceToFind : Ress
 	return null
 	
 func check_if_can_buy(updated_ressources : MiningResourceContainer):
+	var fullfilled = true
 	for resourceRequired : ShopResourceRequired in ressources.get_children():
 		var resourceToSend : MiningResource = find_resource(updated_ressources,resourceRequired.resourceRequired.resource_type)
-		resourceRequired.check_if_requirement_fullfill(resourceToSend)
-		
+		if resourceRequired.check_if_requirement_fullfill(resourceToSend) == false : fullfilled = false
+	can_buy = fullfilled
+	
 func set_content():
 	nameLabel.text = items[currentItemIndex].name
 	img.texture = items[currentItemIndex].image
