@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dsfintuaral3i"]
 
-[ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="1_o65dg"]
+[ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="1_2vylr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5ejrq"]
 
@@ -30,4 +30,4 @@ energy = 256.0
 texture = SubResource("GradientTexture2D_bkdyp")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_o65dg")
+texture = ExtResource("1_2vylr")

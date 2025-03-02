@@ -24,8 +24,8 @@ var nb_dynamites : int = 5
 
 var current_item_chosen : int = 1
 var items_dict : Dictionary = {
-	1 : preload("res://Scripts/Entities/flare.tscn"),
-	2 : preload("res://Scripts/Entities/flare.tscn")
+	1 : preload("res://Scenes/throwables/flare.tscn"),
+	2 : preload("res://Scenes/throwables/dynamite.tscn")
 }
 
 var current_stamina: float = STAMINA_MAX
@@ -130,7 +130,7 @@ func throw_dynamite():
 		instance.global_position = global_position + throw_direction * 100
 		instance.global_rotation = global_rotation
 		
-		instance.apply_impulse(throw_direction * 1)
+		instance.apply_impulse(throw_direction * throw_force)
 		
 		nb_dynamites -= 1
 	
@@ -148,3 +148,4 @@ func show_item():
 	if sprite != null:
 		item_chosen.texture = sprite.texture
 		item_chosen.visible = true
+	item.queue_free()
