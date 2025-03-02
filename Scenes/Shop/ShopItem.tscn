@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://b70giwtwro1b8"]
 
-[ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="1_7ssrm"]
 [ext_resource type="Script" path="res://Scripts/Shop/shop_item.gd" id="1_t3e4a"]
 [ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="2_ypf4j"]
 [ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="3_5ngbk"]
 [ext_resource type="Texture2D" uid="uid://cf0n2aaciphj2" path="res://Assets/Sprites/batttery_1.png" id="5_pl6aq"]
+[ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="6_xwd85"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bgmj"]
 bg_color = Color(0, 0, 0, 1)
@@ -50,8 +50,9 @@ offset_left = 9.0
 offset_top = 182.0
 offset_right = 293.0
 offset_bottom = 262.0
+theme_override_fonts/font = ExtResource("6_xwd85")
+theme_override_font_sizes/font_size = 20
 text = "item_description asd asd asd "
-label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -72,8 +73,9 @@ offset_left = 8.0
 offset_top = 21.0
 offset_right = 294.0
 offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("6_xwd85")
+theme_override_font_sizes/font_size = 20
 text = "item_name"
-label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 autowrap_mode = 2
 

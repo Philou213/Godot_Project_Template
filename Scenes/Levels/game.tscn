@@ -45,13 +45,13 @@ func create_ressources(playerInventory : MiningResourceContainer):
 		add_child(newResScene)
 "
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_3mw72"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_soa83"]
 frequency = 1.0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nof5p"]
 width = 640
 height = 360
-noise = SubResource("FastNoiseLite_3mw72")
+noise = SubResource("FastNoiseLite_soa83")
 
 [sub_resource type="GDScript" id="GDScript_c4w0s"]
 script/source = "extends Sprite2D
