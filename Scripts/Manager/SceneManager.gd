@@ -56,7 +56,7 @@ func load_scene(scene_resource : Resource, queue_free_scene : bool = true):
 	#Load Scene
 	if current_scene != null:
 		previous_scene = current_scene
-		if queue_free_scene: current_scene.queue_free()		
+		if queue_free_scene: current_scene.free()
 		else: current_scene.hide()
 	var new_scene_instance = scene_resource.instantiate()
 	get_tree().root.add_child(new_scene_instance)  # Add to scene tree
