@@ -654,6 +654,7 @@ exception_zones = Array[Rect2]([Rect2(-10, -10, 20, 20)])
 ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc8b"), SubResource("Resource_w056a"), SubResource("Resource_6mudc"), SubResource("Resource_brm8n"), SubResource("Resource_7hf6c"), SubResource("Resource_wirlf")])
 
 [node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
+visible = false
 
 [node name="Hub" parent="." instance=ExtResource("9_qki6m")]
 
