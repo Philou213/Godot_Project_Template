@@ -30,7 +30,7 @@ func _process(delta):
 		current_battery = max(current_battery, 0)
 		
 	#Game over
-	if current_battery <= 95:
+	if current_battery == 0:
 		time_passed_in_dark += delta
 		if time_passed_in_dark >= timeInDarkAlive:
 			emit_signal("game_over")
