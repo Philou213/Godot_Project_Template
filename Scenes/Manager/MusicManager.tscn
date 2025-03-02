@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://b5qxc36ec5j2k"]
+[gd_scene load_steps=4 format=3 uid="uid://b5qxc36ec5j2k"]
 
 [ext_resource type="AudioStream" uid="uid://cyrr6jy55v0m4" path="res://Assets/Music/dungeon_ambient_1.ogg" id="1_4hp3x"]
 [ext_resource type="Script" path="res://Scripts/Manager/MusicManager.gd" id="1_dxv8p"]
+[ext_resource type="AudioStream" uid="uid://prj0mqe28na0" path="res://Assets/Sounds/static.mp3" id="3_1jqlq"]
 
 [node name="MusicManager" type="AudioStreamPlayer"]
 process_mode = 3
@@ -11,3 +12,8 @@ autoplay = true
 bus = &"Music"
 parameters/looping = true
 script = ExtResource("1_dxv8p")
+
+[node name="StaticNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_1jqlq")
+volume_db = -80.0
+autoplay = true

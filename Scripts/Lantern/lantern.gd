@@ -93,6 +93,7 @@ func update_light():
 	var cam := get_viewport().get_camera_2d()
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
 	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
+	if battery_ratio >= 0: SubSystemManager.get_music_manager().set_static_noise_volume(lerp(-12, -80, battery_ratio))
 	
 func upgrade_battery(newBattery: LanternBatteryItem):
 	#print(current_battery)
