@@ -114,11 +114,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_jponv")
 
-[node name="Back" parent="Settings" instance=ExtResource("4_4ydkw")]
-offset_left = -69.0
-offset_top = -33.5
-offset_right = -69.0
-offset_bottom = -33.5
+[node name="CanvasLayer" type="CanvasLayer" parent="Settings"]
+
+[node name="Back" parent="Settings/CanvasLayer" instance=ExtResource("4_4ydkw")]
+offset_left = 105.0
+offset_top = 142.0
+offset_right = 105.0
+offset_bottom = 142.0
+scale = Vector2(2.28, 2.28)
 pivot_offset = Vector2(118, 21.5)
 
 [node name="TabContainer" type="TabContainer" parent="Settings"]
@@ -370,7 +373,7 @@ scale = Vector2(4, 4)
 texture = SubResource("NoiseTexture2D_82smj")
 script = SubResource("GDScript_h5b8w")
 
-[connection signal="pressed" from="Settings/Back/Button" to="Settings/TabContainer" method="_on_back_pressed"]
+[connection signal="pressed" from="Settings/CanvasLayer/Back/Button" to="Settings/TabContainer" method="_on_back_pressed"]
 [connection signal="tab_changed" from="Settings/TabContainer" to="Settings/TabContainer" method="_on_tab_changed"]
 [connection signal="update_first_input" from="Settings/TabContainer" to="Settings" method="_on_tab_container_update_first_input"]
 [connection signal="visibility_changed" from="Settings/TabContainer/Video/VIDEO" to="Settings/TabContainer/Video/VIDEO" method="_on_visibility_changed"]
@@ -385,4 +388,4 @@ script = SubResource("GDScript_h5b8w")
 [connection signal="drag_ended" from="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_drag_ended"]
 [connection signal="value_changed" from="Settings/TabContainer/Audio/AUDIO/Items/SFX/HSplitContainer/SFXSlider" to="Settings/TabContainer" method="_on_sfx_slider_value_changed"]
 
-[editable path="Settings/Back"]
+[editable path="Settings/CanvasLayer/Back"]
