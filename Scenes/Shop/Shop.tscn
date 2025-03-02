@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://d4fkxk6xk3ias"]
 
 [ext_resource type="Script" path="res://Scripts/Shop/shop.gd" id="1_j0i1l"]
-[ext_resource type="Texture2D" uid="uid://bnjlvngyx4wqx" path="res://Assets/Sprites/MainMenu/Piece.svg" id="2_73xmu"]
+[ext_resource type="Texture2D" uid="uid://feh5of7b52n1" path="res://Assets/Sprites/red_stall_long.png" id="2_bt0if"]
 [ext_resource type="PackedScene" uid="uid://diyfapdv6saeu" path="res://Scenes/Shop/ShopMenu.tscn" id="3_ma3nx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yplin"]
@@ -14,16 +14,18 @@ size = Vector2(538, 232)
 script = ExtResource("1_j0i1l")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_73xmu")
+texture = ExtResource("2_bt0if")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-4.5, -6.5)
+position = Vector2(0, 20)
+scale = Vector2(0.55, 1.2)
 shape = SubResource("RectangleShape2D_yplin")
 
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(3, 1)
+position = Vector2(0, 1)
+scale = Vector2(0.75, 1)
 shape = SubResource("RectangleShape2D_n6hjv")
 
 [node name="ShopMenu" parent="." instance=ExtResource("3_ma3nx")]

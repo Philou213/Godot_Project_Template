@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=20 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cjtfejhgva1lu" path="res://Scenes/Menus/loading_screen.tscn" id="8_ypbsx"]
 [ext_resource type="Resource" path="res://Scenes/Ores/BlueOre.tres" id="9_4rtcf"]
 [ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="10_5778x"]
+[ext_resource type="PackedScene" uid="uid://cgx6y2ofguvcr" path="res://Scenes/fog_manager.tscn" id="11_yj342"]
 
 [sub_resource type="Environment" id="Environment_r5yry"]
 background_mode = 3
@@ -31,7 +32,8 @@ noise = SubResource("FastNoiseLite_3mw72")
 script/source = "extends Sprite2D
 
 func _process(delta: float) -> void:
-	texture.noise.seed += 1
+	if modulate.a > 0 :
+		texture.noise.seed += 1
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ec4o"]
@@ -531,3 +533,6 @@ ores_spawn_parameters = Array[ExtResource("6_os7l5")]([ExtResource("7_jvnow"), E
 
 [node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
 position = Vector2(-3, -174)
+
+[node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
+visible = false

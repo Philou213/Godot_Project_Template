@@ -54,6 +54,7 @@ Player=""
 GameManager=""
 Map=""
 OreNodes=""
+FogManager=""
 
 [gui]
 
