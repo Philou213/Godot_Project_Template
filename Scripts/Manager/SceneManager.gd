@@ -1,7 +1,7 @@
 extends Node2D
 class_name SceneManager
 
-const GAME = preload("res://Scenes/Levels/game.tscn")
+const GAME = preload("res://Scenes/Levels/Level_template.tscn")
 const CREDITS = preload("res://Scenes/Menus/Credits.tscn")
 const MAIN_MENU = preload("res://Scenes/Menus/MainMenu.tscn")
 const SETTINGS = preload("res://Scenes/Menus/SettingsMenu.tscn")
@@ -9,7 +9,7 @@ const SETTINGS = preload("res://Scenes/Menus/SettingsMenu.tscn")
 var current_scene
 var previous_scene
 
-@onready var transition_rect_animation : AnimationPlayer = $CanvasLayer/TransitionRect/AnimationPlayer
+@onready var transition_rect_animation = $TransitionRect/AnimationPlayer
 @export var transition_speed = 2
 
 func load_game() -> Node2D:
@@ -45,8 +45,6 @@ func load_previous_scene() -> Node2D:
 
 func load_scene(scene_resource : Resource, queue_free_scene : bool = true):
 	
-	if transition_rect_animation.is_playing() : return
-	
 	if current_scene != null and queue_free_scene == false:
 		current_scene.process_mode = Node.PROCESS_MODE_DISABLED
 		
@@ -57,10 +55,9 @@ func load_scene(scene_resource : Resource, queue_free_scene : bool = true):
 	#Load Scene
 	if current_scene != null:
 		previous_scene = current_scene
-		if queue_free_scene: current_scene.free()
+		if queue_free_scene: current_scene.queue_free()		
 		else: current_scene.hide()
 	var new_scene_instance = scene_resource.instantiate()
-	if !queue_free_scene : new_scene_instance.position = Vector2(0,0)
 	get_tree().root.add_child(new_scene_instance)  # Add to scene tree
 	current_scene = new_scene_instance
 	
@@ -74,7 +71,7 @@ func reset_scene():
 	load_scene(scene)
 	
 func get_current_scene() -> Node:
-	return current_scene
+	return get_tree().current_scene
 
 func _init() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
