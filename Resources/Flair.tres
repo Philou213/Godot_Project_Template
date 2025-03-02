@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://c7ufoa0yunxi8"]
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://cfllewn2aws4h"]
 
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="1_ihird"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="2_q6act"]
@@ -15,6 +15,6 @@ resourcesExport = Array[ExtResource("1_ihird")]([SubResource("Resource_mgtbf")])
 
 [resource]
 script = ExtResource("3_s1cyr")
-name = "Flare"
-description = "Ligten up"
+name = "Dynamite"
+description = "Im gonna blow"
 resourcesExport = SubResource("Resource_v3bqq")
