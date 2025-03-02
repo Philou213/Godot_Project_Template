@@ -1,5 +1,6 @@
 extends Area2D
 @onready var prompt: Node2D = $Elevator/Prompt
+@onready var tutorial: Node2D = $Tutorial
 
 func _ready():
 	connect("area_entered", Callable(self, "_on_area_entered"))
@@ -25,7 +26,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _on_body_exited(body: Node2D) -> void:
 	if body is Player :
 		body.arrow.visible = true
-
+		tutorial.visible = false
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player :
