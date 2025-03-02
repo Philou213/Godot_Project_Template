@@ -658,6 +658,9 @@ ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc
 [node name="Hub" parent="." instance=ExtResource("9_qki6m")]
 
 [connection signal="game_over" from="Player/Lantern" to="Player/Camera2D/CanvasLayer/GameOver" method="_on_lantern_game_over"]
+[connection signal="ending_panel_visible" from="Player/Camera2D/CanvasLayer/GameOver" to="Player" method="_on_game_over_ending_panel_visible"]
+[connection signal="ending_panel_visible" from="Player/Camera2D/CanvasLayer/GameOver" to="Player/Sprite2D/Pickaxe" method="_on_game_over_ending_panel_visible"]
+[connection signal="elevator_bought" from="Hub/Elevator" to="Player/Camera2D/CanvasLayer/GameOver" method="_on_elevator_elevator_bought"]
 [connection signal="is_in_shop" from="Hub/InventoryShop" to="Player/Sprite2D/Pickaxe" method="_on_inventory_shop_is_in_shop"]
 
 [editable path="Player"]

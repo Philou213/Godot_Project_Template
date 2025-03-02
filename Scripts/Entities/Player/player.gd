@@ -89,7 +89,7 @@ func update_arrow():
 	if camera:
 		arrow.position.x = 200.0 / camera.zoom.x
 		
-		print(arrow.position.x)
+		#print(arrow.position.x)
 		
 	var angle = global_position.angle_to_point(Vector2.ZERO)
 	arrow_container.rotation = angle
@@ -185,5 +185,5 @@ func show_item():
 	item.queue_free()
 
 
-func _on_lantern_game_over() -> void:
+func _on_game_over_ending_panel_visible() -> void:
 	is_dead = true

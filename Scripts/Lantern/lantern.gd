@@ -57,16 +57,16 @@ func lose_light(battery_lost: float):
 	update_light()
 	
 func upgrade_battery(newBattery: LanternBatteryItem):
-	print(current_battery)
-	print(recharge_rate)
+	#print(current_battery)
+	#print(recharge_rate)
 	var battery_ratio = current_battery / max_battery
 	var recharge_ratio = recharge_rate / max_battery
 
 	max_battery = newBattery.battery
 	current_battery = max_battery * battery_ratio
 	recharge_rate = max_battery * recharge_ratio
-	print(current_battery)
-	print(recharge_rate)
+	#print(current_battery)
+	#print(recharge_rate)
 	
 func upgrade_range(newRange: LanternRangeItem):
 	max_light_scale = Vector2(newRange.range,newRange.range)

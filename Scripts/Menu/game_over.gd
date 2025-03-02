@@ -10,13 +10,16 @@ func _on_restart_pressed() -> void:
 func _on_quit_pressed() -> void:
 		SubSystemManager.get_scene_manager().load_main_menu()
 
+signal ending_panel_visible
 
 func _on_lantern_game_over() -> void:
 	visible = true
 	title.text = gameoverText
 	animation.play("fade_in")
-	
-func _on_win():
+	emit_signal("ending_panel_visible")
+
+func _on_elevator_elevator_bought() -> void:
 	visible = true
 	title.text = winText
 	animation.play("fade_in")
+	emit_signal("ending_panel_visible")
