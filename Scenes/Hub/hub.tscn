@@ -1,12 +1,136 @@
-[gd_scene load_steps=3 format=3 uid="uid://6xepe5pmhhf4"]
+[gd_scene load_steps=18 format=3 uid="uid://6xepe5pmhhf4"]
 
 [ext_resource type="Script" path="res://Scripts/Hub/hub.gd" id="1_w3t3i"]
+[ext_resource type="Texture2D" uid="uid://crps6kf2i4j6y" path="res://Assets/Sprites/Jordans/Jordan 1 Travis Scott.png" id="2_h126w"]
+[ext_resource type="Texture2D" uid="uid://65wkg1dgfxtu" path="res://Assets/Sprites/image - 2024-08-13T085115.704.png" id="3_3jfby"]
+[ext_resource type="Texture2D" uid="uid://48c1dkdbs7a8" path="res://Assets/Sprites/FantasyPlatformerPropsv2/AnimationSheets/SmallProps_Campfire32x32.png" id="4_p22do"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osgxe"]
+
+[sub_resource type="Gradient" id="Gradient_6cueo"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ir1tk"]
+gradient = SubResource("Gradient_6cueo")
+width = 15
+height = 10
+fill = 1
+fill_from = Vector2(5, 5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmdtl"]
+atlas = ExtResource("4_p22do")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3ek1"]
+atlas = ExtResource("4_p22do")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr2kx"]
+atlas = ExtResource("4_p22do")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5noul"]
+atlas = ExtResource("4_p22do")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2bnu"]
+atlas = ExtResource("4_p22do")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j0il"]
+atlas = ExtResource("4_p22do")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0i22w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmdtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3ek1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr2kx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5noul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2bnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0j0il")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dmo4v"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o4lvp"]
+gradient = SubResource("Gradient_dmo4v")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hxfv"]
+size = Vector2(20, 11.3889)
 
 [node name="Hub" type="Area2D"]
 script = ExtResource("1_w3t3i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(10, 10)
+position = Vector2(-8, 5)
+scale = Vector2(75, 50)
 shape = SubResource("RectangleShape2D_osgxe")
+
+[node name="JordanG" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(574, -232)
+rotation = -3.05823
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_h126w")
+
+[node name="JordanD" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(592, -229)
+rotation = -2.04336
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_h126w")
+
+[node name="Trou" type="Sprite2D" parent="."]
+position = Vector2(584, -219)
+texture = SubResource("GradientTexture2D_ir1tk")
+
+[node name="Image-2024-08-13t085115_704" type="Sprite2D" parent="."]
+position = Vector2(-583, -231)
+texture = ExtResource("3_3jfby")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(76, -75)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_0i22w")
+autoplay = "default"
+frame_progress = 0.392075
+
+[node name="Light" type="PointLight2D" parent="AnimatedSprite2D"]
+z_as_relative = false
+position = Vector2(-25.3333, 25)
+scale = Vector2(3.33333, 3.33333)
+energy = 256.0
+texture = SubResource("GradientTexture2D_o4lvp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="AnimatedSprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/StaticBody2D"]
+position = Vector2(0, 9.16667)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("RectangleShape2D_2hxfv")
