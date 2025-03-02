@@ -1,7 +1,7 @@
 extends Control
 @onready var animation = $AnimationPlayer
 @onready var title = $SuperContainer/Label
-@export var gameoverText = "Game over"
+@export var gameoverText = "You are lost. Forever..."
 @export var winText = "You escaped the mine"
 const FLOODLIGHTS = preload("res://Assets/Sounds/floodlights.mp3")
 func _on_restart_pressed() -> void:
