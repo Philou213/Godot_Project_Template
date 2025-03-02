@@ -23,5 +23,5 @@ script = ExtResource("1_vx0hv")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 20
 material = SubResource("ShaderMaterial_ofbmq")
-scale = Vector2(40, 40)
+scale = Vector2(80, 80)
 texture = SubResource("GradientTexture2D_6faqa")

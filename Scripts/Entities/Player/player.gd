@@ -52,6 +52,7 @@ func _process(delta: float) -> void:
 		match current_item_chosen:
 			1: throw_flare()
 			2: throw_dynamite()
+		show_item()
 	
 	
 	is_sprinting = Input.is_action_pressed("Sprint") && current_stamina > 0
@@ -148,8 +149,12 @@ func _on_item_bought(itemBought : Item):
 		lantern.upgrade_range(itemBought)
 	elif itemBought is FlareItem:
 		nb_flares += 1
+		current_item_chosen = 1
+		show_item()
 	elif itemBought is DynamiteItem:
 		nb_dynamites += 1
+		current_item_chosen = 2
+		show_item()
 	remove_resources(itemBought)
 	
 func remove_resources(itemBought : Item):
@@ -160,5 +165,7 @@ func show_item():
 	var sprite = item.find_child("Sprite2D")
 	if sprite != null:
 		item_chosen.texture = sprite.texture
+		item_chosen.label.text = "X " + (str(nb_flares) if current_item_chosen == 1 else str(nb_dynamites))
 		item_chosen.visible = true
+		item_chosen.timer.start()
 	item.queue_free()

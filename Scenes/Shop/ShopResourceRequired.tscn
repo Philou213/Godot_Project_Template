@@ -23,12 +23,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 script = ExtResource("1_uburk")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_right = 30.0
 offset_bottom = 30.0
+mouse_filter = 2
 texture = ExtResource("2_c3rfh")
 expand_mode = 1
 
