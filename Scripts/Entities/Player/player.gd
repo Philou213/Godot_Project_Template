@@ -87,3 +87,7 @@ func get_movement_direction() -> Vector2:
 
 func _on_stamina_cooldown_timeout() -> void:
 	is_recovering = true
+	
+func _on_item_bought(itemBought : Item):
+	if itemBought is PickaxeItem:
+		pickaxe.upgrade_pickaxe(itemBought)

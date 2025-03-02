@@ -15,7 +15,8 @@ resourcesExport = Array[ExtResource("1_em3fk")]([SubResource("Resource_cq3sy")])
 
 [resource]
 script = ExtResource("3_ur1ov")
-lvl = 1
+lvl = 2
+damage = 1.5
 name = "Iron pickaxe"
 description = "A pickaxe in iron"
 resourcesExport = SubResource("Resource_g1y34")

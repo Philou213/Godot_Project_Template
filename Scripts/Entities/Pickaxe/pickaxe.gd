@@ -13,6 +13,10 @@ var map : TileMapLayer
 func _ready() -> void:
 	assign_map.call_deferred()
 	setup_mining_indicator.call_deferred()
+	
+func upgrade_pickaxe(newPickaxe : PickaxeItem):
+	pickaxe_level = newPickaxe.lvl
+	pickaxe_damage = newPickaxe.damage
 
 func setup_mining_indicator():
 	var map := get_parent().get_parent().get_parent().get_node("Map")

@@ -11,8 +11,17 @@ var can_buy = false
 
 var ShopResourceRequiredScene : PackedScene = preload("res://Scenes/Shop/ShopResourceRequired.tscn")
 
+signal item_bought(itemBought : Item)
+
 func _ready() -> void:
 	set_content()
+	await get_tree().physics_frame
+	var children = SubSystemManager.get_scene_manager().current_scene.get_children()
+	for child in children:
+		if child is Player:
+			connect("item_bought", Callable(child,"_on_item_bought"))
+			await get_tree().physics_frame
+			check_if_can_buy(child.inventory.ressources)
 	
 func find_resource(all_resources : MiningResourceContainer,resourceToFind : Ressources.ResourceType) -> MiningResource:
 	for resource in all_resources.ressources:
@@ -43,7 +52,7 @@ func set_content():
 
 func _on_pressed() -> void:
 	if !can_buy : return
-	#Give item to player
+	emit_signal("item_bought", items[currentItemIndex])
 	get_better_item()
 
 func get_better_item():
