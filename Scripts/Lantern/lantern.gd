@@ -2,6 +2,7 @@ class_name Lantern
 extends Area2D
 
 @onready var light: PointLight2D = $Light
+@onready var spawn_timer: Timer = Timer.new()
 
 @export var max_battery: float = 100.0  # Max battery capacity
 @export var current_battery: float = 100.0  # Current battery level
@@ -92,11 +93,6 @@ func update_light():
 	var cam := get_viewport().get_camera_2d()
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
 	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
-	
-func lose_light(battery_lost: float):
-	current_battery -= battery_lost
-	max(current_battery, 0)
-	update_light()
 	
 func upgrade_battery(newBattery: LanternBatteryItem):
 	print(current_battery)
