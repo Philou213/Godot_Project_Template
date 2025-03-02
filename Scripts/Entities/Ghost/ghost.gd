@@ -25,7 +25,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 func _physics_process(delta: float):
 	if player:
 		moveTo(player, delta)
