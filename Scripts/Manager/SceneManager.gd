@@ -12,7 +12,6 @@ var previous_scene
 @onready var transition_rect_animation : AnimationPlayer = $CanvasLayer/TransitionRect/AnimationPlayer
 @export var transition_speed = 2
 
-
 func load_game() -> Node2D:
 	return await load_scene(GAME)
 	
@@ -61,6 +60,7 @@ func load_scene(scene_resource : Resource, queue_free_scene : bool = true):
 		if queue_free_scene: current_scene.free()
 		else: current_scene.hide()
 	var new_scene_instance = scene_resource.instantiate()
+	if !queue_free_scene : new_scene_instance.position = Vector2(0,0)
 	get_tree().root.add_child(new_scene_instance)  # Add to scene tree
 	current_scene = new_scene_instance
 	
