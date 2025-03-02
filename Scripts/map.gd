@@ -5,6 +5,7 @@ const ORE_NODE = preload("res://Scenes/Ores/OreNode.tscn")
 @export var exception_zones: Array[Rect2] = []
 @export var ores_spawn_parameters : Array[OreSpawnParameters]
 @onready var loading_screen: Sprite2D = $"../Player/Camera2D/CanvasLayer/LoadingScreen"
+@onready var player: Player = $"../Player"
 
 
 func _ready() -> void:
@@ -37,10 +38,26 @@ func generate_map():
 		if x % 10 == 0 :
 			await get_tree().physics_frame
 			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
-	set_cells_terrain_connect(cells_to_set, 0, 0, true)
+	await set_cells_terrain_connect_chunked(cells_to_set)
 	loading_screen.visible = false
+	player.process_mode = Node.PROCESS_MODE_INHERIT
 	var mining_indicator = get_tree().get_nodes_in_group("Player")[0].pickaxe.mining_indicator
 	move_child(mining_indicator, get_child_count())
+
+func set_cells_terrain_connect_chunked(cells: Array, chunk_size: int = 100):
+	var total = cells.size()
+	var total_chunks = int(ceil(total / float(chunk_size)))
+	for chunk_index in range(total_chunks):
+		var start = chunk_index * chunk_size
+		var end = min(start + chunk_size, total)
+		var chunk = cells.slice(start, end)
+		
+		set_cells_terrain_connect(chunk, 0, 0, true)
+		
+		var progress = float(chunk_index + 1) / float(total_chunks) * 100.0
+		loading_screen.set_progress(progress)
+		
+		await get_tree().physics_frame
 
 func generate_ores():
 	var spawned_node_positions := []

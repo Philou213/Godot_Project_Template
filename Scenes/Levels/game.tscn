@@ -476,6 +476,7 @@ y_sort_enabled = true
 environment = SubResource("Environment_r5yry")
 
 [node name="Player" parent="." instance=ExtResource("8_5rcps")]
+process_mode = 4
 position = Vector2(-1, -2)
 SPEED = 500
 
@@ -493,9 +494,8 @@ offset = Vector2(1280, 720)
 transform = Transform2D(1, 0, 0, 1, 1280, 720)
 
 [node name="LoadingScreen" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("8_ypbsx")]
-visible = false
+process_mode = 3
 z_index = 100
-position = Vector2(3, 8)
 scale = Vector2(2, 2)
 
 [node name="PauseMenu" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("1_6t2gv")]
