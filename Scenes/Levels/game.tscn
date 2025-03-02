@@ -576,11 +576,6 @@ environment = SubResource("Environment_r5yry")
 process_mode = 4
 position = Vector2(-1, -2)
 SPEED = 500
-SPRINT_MULTIPLIER = null
-STAMINA_CONSUMPTION = null
-STAMINA_MAX = null
-STAMINA_REGEN = null
-throw_force = null
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(71, 23)
