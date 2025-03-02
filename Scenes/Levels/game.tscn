@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=26 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
@@ -579,6 +579,8 @@ health = 567
 min_nb_of_resources_contained = 6
 max_nb_of_resources_contained = 14
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_x5i5x"]
+
 [node name="Game" type="Node2D"]
 modulate = Color(0.00392157, 0.00392157, 0.00392157, 1)
 y_sort_enabled = true
@@ -657,6 +659,24 @@ ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc
 visible = false
 
 [node name="Hub" parent="." instance=ExtResource("9_qki6m")]
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(-8000, 0)
+shape = SubResource("WorldBoundaryShape2D_x5i5x")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(8000, 0)
+shape = SubResource("WorldBoundaryShape2D_x5i5x")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, -8000)
+shape = SubResource("WorldBoundaryShape2D_x5i5x")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Bounds"]
+position = Vector2(0, 8000)
+shape = SubResource("WorldBoundaryShape2D_x5i5x")
 
 [connection signal="game_over" from="Player/Lantern" to="Player/Camera2D/CanvasLayer/GameOver" method="_on_lantern_game_over"]
 [connection signal="ressources_updated" from="Player/Inventory" to="Hub/InventoryShop" method="_on_inventory_ressources_updated"]

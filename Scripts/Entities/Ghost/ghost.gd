@@ -50,6 +50,7 @@ func dead():
 	if audio_player:
 		var tween := get_tree().create_tween()
 		tween.tween_property(audio_player, "volume_db", -20, 0.5) # Fade out over 0.5 seconds
+		tween.parallel().tween_property(self, "modulate:a", 0, 0.5)
 		tween.finished.connect(queue_free) # Wait until fade-out is done before freeing
 	else:
 		queue_free()
