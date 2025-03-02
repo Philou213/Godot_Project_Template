@@ -36,8 +36,12 @@ func _on_body_entered(body):
 	if body is Player:
 		var lantern: Lantern = body.get_node("Lantern")
 		lantern.lose_light(damage)
+		SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/playerHit.ogg"),-4)
 		
-		queue_free()
+		dead()
 	
 func _on_timeout():
+	dead()
+	
+func dead():
 	queue_free()
