@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="6_os7l5"]
 [ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="8_5rcps"]
 [ext_resource type="PackedScene" uid="uid://cjtfejhgva1lu" path="res://Scenes/Menus/loading_screen.tscn" id="8_ypbsx"]
-[ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="10_5778x"]
+[ext_resource type="PackedScene" uid="uid://6xepe5pmhhf4" path="res://Scenes/Hub/hub.tscn" id="9_qki6m"]
 [ext_resource type="PackedScene" uid="uid://cgx6y2ofguvcr" path="res://Scenes/fog_manager.tscn" id="11_yj342"]
 
 [sub_resource type="Environment" id="Environment_r5yry"]
@@ -592,6 +592,7 @@ transform = Transform2D(1, 0, 0, 1, 1280, 720)
 
 [node name="LoadingScreen" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("8_ypbsx")]
 process_mode = 3
+visible = false
 z_index = 100
 scale = Vector2(2, 2)
 
@@ -626,8 +627,7 @@ noise_map = SubResource("NoiseTexture2D_s5d3c")
 exception_zones = Array[Rect2]([Rect2(-10, -10, 20, 20)])
 ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc8b"), SubResource("Resource_w056a"), SubResource("Resource_6mudc"), SubResource("Resource_brm8n"), SubResource("Resource_7hf6c"), SubResource("Resource_wirlf"), SubResource("Resource_i1ubf")])
 
-[node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
-position = Vector2(-3, -174)
-
 [node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
 visible = false
+
+[node name="Hub" parent="." instance=ExtResource("9_qki6m")]
