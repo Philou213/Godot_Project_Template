@@ -1,9 +1,12 @@
 [gd_scene load_steps=4 format=3 uid="uid://dksakn8s5ndk1"]
 
 [ext_resource type="Script" path="res://Scripts/Entities/Ghost/ghost.gd" id="1_f2giy"]
-[ext_resource type="Texture2D" uid="uid://jbcbmu8gub1d" path="res://Assets/Sprites/ghost.png" id="2_ov0gb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hye6l"]
+radius = 7.01142
+
+[sub_resource type="Gradient" id="Gradient_grqtr"]
+colors = PackedColorArray(0, 0, 0, 1, 0.200684, 0.200684, 0.200684, 1)
 
 [node name="Ghost" type="Area2D"]
 script = ExtResource("1_f2giy")
@@ -12,6 +15,21 @@ script = ExtResource("1_f2giy")
 scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_hye6l")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("2_ov0gb")
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 128
+emission_shape = 1
+emission_sphere_radius = 40.0
+gravity = Vector2(0, -50)
+scale_amount_min = 9.26
+scale_amount_max = 21.67
+color_initial_ramp = SubResource("Gradient_grqtr")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+position = Vector2(24, -1)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-19, -8, 3, -13, -3, -5, -14, -3)
+
+[node name="Polygon2D2" type="Polygon2D" parent="."]
+position = Vector2(-5, -1)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-20, -14, -1, -8, -5, -4, -14, -7)
