@@ -32,7 +32,7 @@ func find_resource(all_resources : MiningResourceContainer,resourceToFind : Ress
 func check_if_can_buy(updated_ressources : MiningResourceContainer):
 	var fullfilled = true
 	for resourceRequired : ShopResourceRequired in ressources.get_children():
-		var resourceToSend : MiningResource = find_resource(updated_ressources,resourceRequired.resourceRequired.resource_type)
+		var resourceToSend : MiningResource = find_resource(updated_ressources, resourceRequired.resourceRequired.resource_type)
 		if resourceRequired.check_if_requirement_fullfill(resourceToSend) == false : fullfilled = false
 	if modulate.a < 1 : fullfilled = false
 	can_buy = fullfilled
@@ -67,7 +67,7 @@ func get_better_item():
 		else :
 			modulate.a = 0.5
 			scale = Vector2.ONE
-
+	check_if_can_buy.call_deferred(get_tree().get_nodes_in_group("Player")[0].inventory.ressources)
 
 func _on_mouse_entered() -> void:
 	if modulate.a < 1 : return

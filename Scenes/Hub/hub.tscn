@@ -1,9 +1,15 @@
-[gd_scene load_steps=16 format=3 uid="uid://6xepe5pmhhf4"]
+[gd_scene load_steps=30 format=3 uid="uid://6xepe5pmhhf4"]
 
 [ext_resource type="Script" path="res://Scripts/Hub/hub.gd" id="1_w3t3i"]
 [ext_resource type="Texture2D" uid="uid://w0tqnuts4rqu" path="res://Assets/Sprites/Elevator.png" id="3_8clii"]
+[ext_resource type="PackedScene" uid="uid://dueaivxyl2lct" path="res://Scenes/Shop/ShopResourceRequired.tscn" id="4_3tihf"]
 [ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="4_7ugsu"]
 [ext_resource type="Texture2D" uid="uid://48c1dkdbs7a8" path="res://Assets/Sprites/FantasyPlatformerPropsv2/AnimationSheets/SmallProps_Campfire32x32.png" id="4_p22do"]
+[ext_resource type="Script" path="res://Scripts/elevator.gd" id="4_p86nu"]
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="5_e17qh"]
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="6_s1cta"]
+[ext_resource type="Texture2D" uid="uid://cj1ludy1cp6xv" path="res://Assets/Sprites/Glyphs/E.tres" id="8_ry8jg"]
+[ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="9_3pec1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osgxe"]
 
@@ -71,6 +77,43 @@ fill_to = Vector2(0.5, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2hxfv"]
 size = Vector2(20, 4.72223)
 
+[sub_resource type="Resource" id="Resource_aomh6"]
+script = ExtResource("5_e17qh")
+resource_type = 0
+amount = 200
+
+[sub_resource type="Resource" id="Resource_fhn23"]
+script = ExtResource("5_e17qh")
+resource_type = 1
+amount = 150
+
+[sub_resource type="Resource" id="Resource_m0gpc"]
+script = ExtResource("5_e17qh")
+resource_type = 2
+amount = 100
+
+[sub_resource type="Resource" id="Resource_vs1ot"]
+script = ExtResource("5_e17qh")
+resource_type = 3
+amount = 75
+
+[sub_resource type="Resource" id="Resource_glg5c"]
+script = ExtResource("5_e17qh")
+resource_type = 4
+amount = 50
+
+[sub_resource type="Resource" id="Resource_yevws"]
+script = ExtResource("5_e17qh")
+resource_type = 5
+amount = 25
+
+[sub_resource type="Resource" id="Resource_2xur7"]
+script = ExtResource("6_s1cta")
+resourcesExport = Array[ExtResource("5_e17qh")]([SubResource("Resource_aomh6"), SubResource("Resource_fhn23"), SubResource("Resource_m0gpc"), SubResource("Resource_vs1ot"), SubResource("Resource_glg5c"), SubResource("Resource_yevws")])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63qhj"]
+size = Vector2(35, 15)
+
 [node name="Hub" type="Area2D"]
 y_sort_enabled = true
 script = ExtResource("1_w3t3i")
@@ -109,6 +152,8 @@ position = Vector2(0, -105)
 scale = Vector2(5, 5)
 texture = ExtResource("3_8clii")
 offset = Vector2(0, -13)
+script = ExtResource("4_p86nu")
+required_resources = SubResource("Resource_2xur7")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Elevator"]
 
@@ -117,8 +162,68 @@ position = Vector2(0, 1.2)
 scale = Vector2(1.2, 1.2)
 shape = SubResource("RectangleShape2D_2hxfv")
 
+[node name="Area2D" type="Area2D" parent="Elevator"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevator/Area2D"]
+position = Vector2(-0.4, 5.7)
+shape = SubResource("RectangleShape2D_63qhj")
+
+[node name="Prompt" type="Node2D" parent="Elevator"]
+visible = false
+z_index = 30
+
+[node name="Ressources" type="HFlowContainer" parent="Elevator/Prompt"]
+z_index = 20
+offset_left = -29.0
+offset_top = -49.0
+offset_right = 239.0
+offset_bottom = 25.0
+scale = Vector2(0.216345, 0.216345)
+alignment = 1
+
+[node name="ShopResourceRequired" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ShopResourceRequired2" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ShopResourceRequired3" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ShopResourceRequired4" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ShopResourceRequired5" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ShopResourceRequired6" parent="Elevator/Prompt/Ressources" instance=ExtResource("4_3tihf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Elevator/Prompt"]
+position = Vector2(-42.1, -58.4)
+scale = Vector2(1, 1)
+texture = ExtResource("8_ry8jg")
+
+[node name="Label" type="Label" parent="Elevator/Prompt"]
+offset_left = -30.1
+offset_top = -61.0
+offset_right = 41.9
+offset_bottom = -55.0
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("9_3pec1")
+theme_override_font_sizes/font_size = 6
+text = "FIX ELEVATOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="InventoryShop" parent="." instance=ExtResource("4_7ugsu")]
 position = Vector2(-307, 18)
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="Elevator/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Elevator/Area2D" to="." method="_on_area_2d_body_exited"]
