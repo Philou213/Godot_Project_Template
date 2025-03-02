@@ -7,9 +7,7 @@ extends Area2D
 @export var current_battery: float = 100.0  # Current battery level
 @export var consumption_rate: float = 2.0  # Battery drain per second
 @export var min_light_scale := Vector2(1,1)  # Minimum light intensity
-@export var max_light_scale := Vector2(10,10) # Maximum light intensity
-@export var min_light_range: float = 50.0  # Minimum light range (scale)
-@export var max_light_range: float = 200.0  # Maximum light range (scale)
+@export var max_light_scale := Vector2(5,5) # Maximum light intensity
 @export var recharge_rate: float = 5.0 #Battery recharge per seconde
 
 var in_recharge_zone = false
@@ -29,7 +27,6 @@ func _process(delta):
 	update_light()
 
 	if time_passed >= 1.0:
-		print("Battery: ", current_battery)
 		time_passed = 0.0 
 
 func update_light():
