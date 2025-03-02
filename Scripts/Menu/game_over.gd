@@ -16,7 +16,7 @@ func _on_lantern_game_over() -> void:
 	visible = true
 	title.text = gameoverText
 	SubSystemManager.get_music_manager().set_static_noise_volume(-80)
-	SubSystemManager.get_sound_manager().play_sound(FLOODLIGHTS, 15)
+	SubSystemManager.get_sound_manager().play_sound(FLOODLIGHTS, 5)
 	animation.play("fade_in")
 	animation.seek(1, true)
 	emit_signal("ending_panel_visible")
