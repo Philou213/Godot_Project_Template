@@ -68,7 +68,7 @@ func _stop_spawning():
 	spawn_timer.stop()
 
 func _spawn_ghost():
-	if player:
+	if player and !is_gameover:
 		var ghost = ghost_scene.instantiate()
 		get_parent().get_parent().add_child(ghost)
 

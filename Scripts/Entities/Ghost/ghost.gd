@@ -28,6 +28,8 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float):
 	if player:
 		moveTo(player, delta)
+		if player.lantern.is_gameover:
+			dead()
 	
 func moveTo(player: Player, delta: float):
 	global_position = global_position.move_toward(player.global_position, speed * delta)
