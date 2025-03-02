@@ -534,5 +534,5 @@ ores_spawn_parameters = Array[ExtResource("6_os7l5")]([ExtResource("7_jvnow"), E
 [node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
 position = Vector2(-3, -174)
 
-[node name="FogManager" parent="." instance=ExtResource("11_yj342")]
+[node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
 visible = false

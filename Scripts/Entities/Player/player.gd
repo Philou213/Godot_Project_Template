@@ -24,8 +24,8 @@ var nb_dynamites : int = 5
 
 var current_item_chosen : int = 1
 var items_dict : Dictionary = {
-	1 : preload("res://Scripts/Entities/flare.tscn"),
-	2 : preload("res://Scripts/Entities/flare.tscn")
+	1 : preload("res://Scripts/Entities/Flair.tscn"),
+	2 : preload("res://Scripts/Entities/Flair.tscn")
 }
 
 var current_stamina: float = STAMINA_MAX
