@@ -1,4 +1,4 @@
-[gd_scene load_steps=86 format=3 uid="uid://diyfapdv6saeu"]
+[gd_scene load_steps=89 format=3 uid="uid://diyfapdv6saeu"]
 
 [ext_resource type="Script" path="res://Scripts/Shop/shop_menu.gd" id="1_tslf1"]
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://drtrmuwhk4ftx" path="res://Assets/Sprites/range_1.png" id="17_eneyt"]
 [ext_resource type="Texture2D" uid="uid://bb3xhhsoimb3f" path="res://Assets/Sprites/range_2.png" id="19_s5o8b"]
 [ext_resource type="Texture2D" uid="uid://che1yk1n8apf8" path="res://Assets/Sprites/range_3.png" id="20_yhkkg"]
+[ext_resource type="Texture2D" uid="uid://b5glmy4ekrdr1" path="res://Assets/Sprites/Flair.png" id="21_0dsbr"]
+[ext_resource type="Texture2D" uid="uid://b1jjcg5oyivqf" path="res://Assets/Sprites/bomb.png" id="23_uqug0"]
 
 [sub_resource type="Resource" id="Resource_uum5p"]
 script = ExtResource("9_8uw86")
@@ -340,8 +342,8 @@ resourcesExport = SubResource("Resource_2b53n")
 
 [sub_resource type="Resource" id="Resource_06cmw"]
 script = ExtResource("9_8uw86")
-resource_type = 2
-amount = 4
+resource_type = 0
+amount = 3
 
 [sub_resource type="Resource" id="Resource_gxi7e"]
 script = ExtResource("10_44iem")
@@ -350,22 +352,29 @@ resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_06cmw")])
 [sub_resource type="Resource" id="Resource_y4sah"]
 script = ExtResource("12_f8o1r")
 name = "Flare"
-description = "Light it up"
+description = "Can be used as breadcrumbs. NOT EDIBLE"
+image = ExtResource("21_0dsbr")
 resourcesExport = SubResource("Resource_gxi7e")
 
 [sub_resource type="Resource" id="Resource_3cphg"]
 script = ExtResource("9_8uw86")
-resource_type = 2
-amount = 4
+resource_type = 0
+amount = 5
+
+[sub_resource type="Resource" id="Resource_4aaq1"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 5
 
 [sub_resource type="Resource" id="Resource_xqot1"]
 script = ExtResource("10_44iem")
-resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_3cphg")])
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_3cphg"), SubResource("Resource_4aaq1")])
 
 [sub_resource type="Resource" id="Resource_jquy8"]
 script = ExtResource("13_5o4xi")
-name = "Dynamite"
-description = "Im gonna blow"
+name = "Bomb"
+description = "Kabooms"
+image = ExtResource("23_uqug0")
 resourcesExport = SubResource("Resource_xqot1")
 
 [node name="ShopMenu" type="HBoxContainer"]

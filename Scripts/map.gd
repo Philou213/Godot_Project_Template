@@ -38,7 +38,7 @@ func generate_map():
 		if x % 10 == 0 :
 			await get_tree().physics_frame
 			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
-	#await set_cells_terrain_connect_chunked(cells_to_set)
+	await set_cells_terrain_connect_chunked(cells_to_set)
 	loading_screen.visible = false
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	var mining_indicator = get_tree().get_nodes_in_group("Player")[0].pickaxe.mining_indicator
@@ -106,3 +106,29 @@ func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Ve
 	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
 	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
 	ore.global_position = to_global(map_to_local(spawn_position))
+
+
+func destroy_radius(global_position: Vector2, radius: float):
+	var local_position = to_local(global_position)  # Convert to local space
+	var radius_in_tiles = (radius / scale.x) / 16  # Convert world radius to tile units
+
+	# Convert local space position to map space position
+	var map_position = local_to_map(local_position)
+
+	# Define the bounding box in tile coordinates
+	var start_cell = map_position - Vector2i(ceil(radius_in_tiles), ceil(radius_in_tiles))
+	var end_cell = map_position + Vector2i(ceil(radius_in_tiles), ceil(radius_in_tiles))
+
+	var cells_to_delete := []
+	for x in range(start_cell.x, end_cell.x + 1):
+		for y in range(start_cell.y, end_cell.y + 1):
+			var cell = Vector2i(x, y)
+			
+			# Convert the cell back to local space for accurate distance comparison
+			var cell_local_position = map_to_local(cell)
+
+			# Use tile-space distances
+			if cell_local_position.distance_to(local_position) <= radius:
+				cells_to_delete.append(cell)
+
+	set_cells_terrain_connect(cells_to_delete, 0, -1)

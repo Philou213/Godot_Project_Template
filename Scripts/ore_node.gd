@@ -24,13 +24,15 @@ func mine(damage : float) :
 	tween.parallel().tween_property(sprite_2d, "rotation_degrees", 0, 0.08)
 	health -= damage
 	
+	for i in min(damage, health) :
+		spawn_gem()
+	
 	if health <= 0 :
 		queue_free()
 		for i in nb_of_resource_given_on_destroy :
 			spawn_gem()
 		return false
-	else :
-		spawn_gem()
+		
 	return true
 
 func spawn_gem():

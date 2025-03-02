@@ -1,11 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnfh2qpot3oib"]
+[gd_scene load_steps=6 format=3 uid="uid://cnfh2qpot3oib"]
 
-[ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="1_852mh"]
 [ext_resource type="Script" path="res://Scripts/Entities/dynamite.gd" id="1_twvvv"]
+[ext_resource type="Texture2D" uid="uid://b1jjcg5oyivqf" path="res://Assets/Sprites/bomb.png" id="2_0frxj"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ejrq"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_2ncmh"]
+
+[sub_resource type="Gradient" id="Gradient_2w1hj"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8182m"]
+radius = 200.0
 
 [node name="Dynamite" type="RigidBody2D"]
 gravity_scale = 0.0
@@ -13,18 +17,50 @@ linear_damp = 1.0
 script = ExtResource("1_twvvv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_5ejrq")
+position = Vector2(-3, 1)
+shape = SubResource("CircleShape2D_2ncmh")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_852mh")
+scale = Vector2(2, 2)
+texture = ExtResource("2_0frxj")
+
+[node name="Fuse" type="CPUParticles2D" parent="Sprite2D"]
+z_index = 1
+position = Vector2(5, -2)
+lifetime = 0.2
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 37.19
+initial_velocity_max = 37.19
+scale_amount_min = 0.0
+scale_amount_max = 5.13
+color = Color(1, 0.266667, 0, 1)
+color_ramp = SubResource("Gradient_2w1hj")
+
+[node name="Boom" type="CPUParticles2D" parent="Sprite2D"]
+z_index = 1
+position = Vector2(0.5, 0.5)
+emitting = false
+amount = 100
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.1
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 500.0
+scale_amount_min = 0.0
+scale_amount_max = 50.0
+color = Color(1, 0.266667, 0, 1)
+color_ramp = SubResource("Gradient_2w1hj")
 
 [node name="ExplosiveZone" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosiveZone"]
-scale = Vector2(20, 20)
 shape = SubResource("CircleShape2D_8182m")
 
 [node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
 one_shot = true
+autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

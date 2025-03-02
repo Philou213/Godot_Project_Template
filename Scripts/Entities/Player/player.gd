@@ -33,13 +33,13 @@ var is_sprinting: bool = false
 var is_recovering: bool = false
 
 func _ready():
-	fog_manager.reveal_area.call_deferred(global_position, 750 * (lantern.current_battery / lantern.max_battery))
+	fog_manager.reveal_area.call_deferred(global_position, lantern.light.scale.x * 256 * (lantern.current_battery / lantern.max_battery))
 
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
 	flip_sprite(direction.x)
 	move(delta, direction)
-	if direction != Vector2.ZERO : fog_manager.reveal_area(global_position, 750 * (lantern.current_battery / lantern.max_battery))
+	if direction != Vector2.ZERO : fog_manager.reveal_area(global_position, lantern.light.scale.x * 256 * (lantern.current_battery / lantern.max_battery))
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("change_item_down"):

@@ -86,7 +86,7 @@ height = 7
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 y_sort_enabled = true
 script = ExtResource("1_31iqd")
-SPEED = 1000
+SPEED = 500
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 y_sort_enabled = true

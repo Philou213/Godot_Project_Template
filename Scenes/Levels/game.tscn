@@ -602,7 +602,6 @@ environment = SubResource("Environment_r5yry")
 [node name="Player" parent="." instance=ExtResource("8_5rcps")]
 process_mode = 4
 position = Vector2(-1, -2)
-SPEED = 500
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(71, 23)
