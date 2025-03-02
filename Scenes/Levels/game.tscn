@@ -1,7 +1,8 @@
-[gd_scene load_steps=24 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=25 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
+[ext_resource type="PackedScene" uid="uid://band2va2am62p" path="res://Scenes/Menus/GameOver.tscn" id="5_48sx5"]
 [ext_resource type="Script" path="res://Scripts/map.gd" id="5_y1e06"]
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="6_os7l5"]
 [ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="8_5rcps"]
@@ -604,6 +605,7 @@ transform = Transform2D(1, 0, 0, 1, 1280, 720)
 
 [node name="LoadingScreen" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("8_ypbsx")]
 process_mode = 3
+visible = false
 z_index = 100
 scale = Vector2(2, 2)
 
@@ -629,6 +631,11 @@ offset_bottom = -487.0
 script = SubResource("GDScript_eqfd3")
 metadata/_edit_use_anchors_ = true
 
+[node name="GameOver" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("5_48sx5")]
+visible = false
+offset_left = -49.0
+offset_right = -49.0
+
 [node name="Static" type="Sprite2D" parent="Player/Camera2D"]
 modulate = Color(1, 1, 1, 0)
 z_index = 10
@@ -649,3 +656,9 @@ ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc
 [node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
 
 [node name="Hub" parent="." instance=ExtResource("9_qki6m")]
+
+[connection signal="game_over" from="Player/Lantern" to="Player/Camera2D/CanvasLayer/GameOver" method="_on_lantern_game_over"]
+[connection signal="is_in_shop" from="Hub/InventoryShop" to="Player/Sprite2D/Pickaxe" method="_on_inventory_shop_is_in_shop"]
+
+[editable path="Player"]
+[editable path="Hub"]

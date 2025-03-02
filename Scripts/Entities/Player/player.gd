@@ -33,17 +33,20 @@ var items_dict : Dictionary = {
 var current_stamina: float = STAMINA_MAX
 var is_sprinting: bool = false
 var is_recovering: bool = false
+var is_dead:bool = false
 
 func _ready():
 	fog_manager.reveal_area.call_deferred(global_position, lantern.light.scale.x * 256 * (lantern.current_battery / lantern.max_battery))
 
 func _physics_process(delta: float):
+	if is_dead : return
 	var direction = get_movement_direction()
 	flip_sprite(direction.x)
 	move(delta, direction)
 	if direction != Vector2.ZERO : fog_manager.reveal_area(global_position, lantern.light.scale.x * 256 * (lantern.current_battery / lantern.max_battery))
 
 func _process(delta: float) -> void:
+	if is_dead : return
 	if Input.is_action_just_pressed("change_item_down"):
 		current_item_chosen = max(current_item_chosen - 1, 1)
 		show_item()
@@ -180,3 +183,7 @@ func show_item():
 		item_chosen.visible = true
 		item_chosen.timer.start()
 	item.queue_free()
+
+
+func _on_lantern_game_over() -> void:
+	is_dead = true
