@@ -9,6 +9,8 @@ var pickaxe_damage := 1
 var mining := false
 var swinging := false
 var map : TileMapLayer
+var is_dead : bool = false
+var is_in_shop : bool = false
 
 func _ready() -> void:
 	assign_map.call_deferred()
@@ -28,6 +30,7 @@ func assign_map() :
 	map = get_tree().get_nodes_in_group("Map")[0]
 	
 func _input(event: InputEvent) -> void:
+	if is_dead or is_in_shop : return
 	if event.is_action_pressed("Click") :
 		mining = true
 	elif event.is_action_released("Click") :
@@ -85,3 +88,10 @@ func increase_mining() :
 			map.set_cells_terrain_connect([get_cell_from_position(mining_indicator.global_position)], 0, -1, false)
 		mining_indicator.frame += pickaxe_damage
 	
+
+
+func _on_lantern_game_over() -> void:
+	is_dead = true
+
+func _on_inventory_shop_is_in_shop(isTrue: bool) -> void:
+	is_in_shop = isTrue
