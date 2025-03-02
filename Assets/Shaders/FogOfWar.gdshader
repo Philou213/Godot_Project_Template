@@ -1,26 +1,26 @@
 shader_type canvas_item;
 
-uniform sampler2D fog_texture; // The fog of war texture
-uniform vec2 screen_size; // Size of the screen
-uniform float outline_thickness = 2.0; // Thickness of the white outline
+uniform float outline_size : hint_range(0.0, 10.0) = 1.0;
+uniform vec4 outline_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 
 void fragment() {
-    vec2 uv = SCREEN_UV; // Get the screen coordinates
-    vec4 fog_color = texture(fog_texture, uv); // Sample the fog texture
-    vec4 base_color = texture(TEXTURE, UV); // Sample the underlying game world
-
-    float visibility = fog_color.r; // Red channel stores visibility (0 = hidden, 1 = visible)
-
-    // Edge Detection: Check surrounding pixels
-    float left = texture(fog_texture, uv + vec2(-outline_thickness / screen_size.x, 0)).r;
-    float right = texture(fog_texture, uv + vec2(outline_thickness / screen_size.x, 0)).r;
-    float up = texture(fog_texture, uv + vec2(0, -outline_thickness / screen_size.y)).r;
-    float down = texture(fog_texture, uv + vec2(0, outline_thickness / screen_size.y)).r;
-
-    bool is_edge = (visibility < 0.5) && (left > 0.5 || right > 0.5 || up > 0.5 || down > 0.5);
-
-    vec4 fog_with_outline = mix(vec4(0, 0, 0, 1), vec4(1, 1, 1, 1), float(is_edge)); // White outline
-    vec4 final_fog = mix(fog_with_outline, vec4(0, 0, 0, 1), visibility);
-
-    COLOR = mix(final_fog, base_color, visibility);
+    // Sample the current pixel.
+    vec4 tex_color = texture(TEXTURE, UV);
+    float a = tex_color.a;
+    
+    // Check a 3x3 grid of neighboring pixels.
+    float max_alpha = a;
+    for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            vec2 offset = vec2(float(i), float(j)) * outline_size / vec2(textureSize(TEXTURE, 0));
+            max_alpha = max(max_alpha, texture(TEXTURE, UV + offset).a);
+        }
+    }
+    
+    // If the pixel is transparent but neighbors are not, use the outline color.
+    if (a < 0.1 && max_alpha > 0.1) {
+        COLOR = outline_color;
+    } else {
+        COLOR = tex_color;
+    }
 }
