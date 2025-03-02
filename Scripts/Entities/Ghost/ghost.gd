@@ -38,7 +38,10 @@ func _on_body_entered(body):
 		var lantern: Lantern = body.get_node("Lantern")
 		lantern.lose_light(damage)
 		
-		queue_free()
+		dead()
 	
 func _on_timeout():
+	dead()
+	
+func dead():
 	queue_free()
