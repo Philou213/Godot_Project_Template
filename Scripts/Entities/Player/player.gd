@@ -140,8 +140,12 @@ func _on_stamina_cooldown_timeout() -> void:
 	is_recovering = true
 	
 func _on_item_bought(itemBought : Item):
+	remove_resources(itemBought)
 	if itemBought is PickaxeItem:
 		pickaxe.upgrade_pickaxe(itemBought)
+		
+func remove_resources(itemBought : Item):
+	inventory.remove_ressources(itemBought.resourcesExport)
 		
 func show_item():
 	var item = items_dict[current_item_chosen].instantiate()

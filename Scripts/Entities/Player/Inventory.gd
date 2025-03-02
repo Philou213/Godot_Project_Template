@@ -17,7 +17,7 @@ func initialize_ressources():
 	ressources = MiningResourceContainer.create(newRessources)
 		
 func remove_ressources(ressourcesToRemove : MiningResourceContainer):
-	for ressourceToRemove : MiningResource in ressourcesToRemove.resources:
+	for ressourceToRemove : MiningResource in ressourcesToRemove.resourcesExport:
 		var resourceToModify = find_resource(ressourceToRemove.resource_type)
 		if resourceToModify == null : return
 		resourceToModify.amount -= ressourceToRemove.amount
