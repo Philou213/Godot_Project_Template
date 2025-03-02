@@ -10,6 +10,8 @@ class_name Player
 @onready var stamina_bar: Sprite2D = $StaminaBar
 @onready var fog_manager: Node2D = $"../FogManager"
 @onready var item_chosen : Sprite2D = $ItemChosen
+@onready var arrow_container: Node2D = $ArrowContainer
+@onready var arrow: Sprite2D = $ArrowContainer/Arrow
 
 @export var SPEED: int = 750
 @export var SPRINT_MULTIPLIER: float = 1.5  # Sprint speed is 1.5x normal speed
@@ -54,10 +56,10 @@ func _process(delta: float) -> void:
 			2: throw_dynamite()
 		show_item()
 	
-	
 	is_sprinting = Input.is_action_pressed("Sprint") && current_stamina > 0
 	var mouse_pos = get_global_mouse_position()
 	rotate_pickaxe(mouse_pos, delta)
+	update_arrow()
 	
 	if !is_sprinting && current_stamina < STAMINA_MAX && stamina_cooldown.is_stopped() && !is_recovering:
 		stamina_cooldown.start()
@@ -79,6 +81,15 @@ func rotate_pickaxe(mouse_pos: Vector2, delta : float):
 	pickaxe.rotation_degrees = fposmod(pickaxe.rotation_degrees, 360)
 	pickaxe.get_node("Sprite2D").flip_v = pickaxe.rotation_degrees > 90 and pickaxe.rotation_degrees < 270
 
+func update_arrow():
+	var camera = get_viewport().get_camera_2d()
+	if camera:
+		arrow.position.x = 200.0 / camera.zoom.x
+		
+		print(arrow.position.x)
+		
+	var angle = global_position.angle_to_point(Vector2.ZERO)
+	arrow_container.rotation = angle
 
 func move(delta: float, movement: Vector2):
 	var current_speed = SPEED

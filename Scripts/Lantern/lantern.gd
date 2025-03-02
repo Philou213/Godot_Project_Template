@@ -38,8 +38,6 @@ func update_light():
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
 	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
 	
-
-	
 func lose_light(battery_lost: float):
 	current_battery -= battery_lost
 	max(current_battery, 0)
