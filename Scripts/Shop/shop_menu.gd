@@ -1,34 +1,16 @@
 extends Control
 
-@onready var itemsContainer = $ItemsContainer
-@onready var resourcesContainer = $ResourcesContainer
-@export var resourceTemplate : PackedScene
-
-func _ready() -> void:
-	await get_tree().physics_frame
-	get_player_inventory()
-	
-
-func get_player_inventory():
-	var children = SubSystemManager.get_scene_manager().current_scene.get_children()
-	for child in children:
-		if child is Player:
-			child.inventory.ressources_updated.connect(on_ressources_updated)
-			create_ressources(child.inventory.ressources)
-
-func on_ressources_updated(updated_ressources : MiningResourceContainer):
-	for item : ShopItem in itemsContainer.get_children():
-		item.check_if_can_buy(updated_ressources)
-	for resourceInfo : ShopResourceRequired in resourcesContainer.get_children():
-		for playerResource in updated_ressources.ressources:
-			if resourceInfo.resourceRequired.resource_type == playerResource.resource_type:
-				resourceInfo.update_amount(playerResource.amount)
-				break
-
-
-func create_ressources(playerInventory : MiningResourceContainer):
-	for resource in playerInventory.ressources:
-		var newResScene : ShopResourceRequired = resourceTemplate.instantiate()
-		newResScene.call_deferred("set_resource", resource)
-		resourcesContainer.add_child(newResScene)
+func _on_visibility_changed() -> void:
+	if visible :
+		open.call_deferred.call_deferred.call_deferred()
+		
+func open():
+	var buttons := get_children()
+	for button in buttons :
+		var og_position = button.position
+		button.position = Vector2(700, 200)
+		button.scale = Vector2(0.0,0.0)
+		var tween := create_tween()
+		tween.tween_property(button, "position", og_position, 2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(button, "scale", Vector2.ONE, 1).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	

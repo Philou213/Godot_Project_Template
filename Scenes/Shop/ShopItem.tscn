@@ -19,8 +19,17 @@ corner_radius_bottom_left = 5
 
 [node name="Button" type="Button"]
 custom_minimum_size = Vector2(300, 200)
-offset_right = 300.0
-offset_bottom = 200.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
 flat = true
 script = ExtResource("1_t3e4a")
 items = Array[ExtResource("2_ypf4j")]([ExtResource("3_5ngbk")])
@@ -32,40 +41,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7bgmj")
 
 [node name="Description" type="Label" parent="."]
 layout_mode = 0
-offset_left = 7.0
-offset_top = 131.0
-offset_right = 287.0
-offset_bottom = 191.0
-text = "item_name"
+offset_left = 11.0
+offset_top = 182.0
+offset_right = 291.0
+offset_bottom = 283.0
+text = "item_description"
 label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Img" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 93.0
-offset_top = 46.0
-offset_right = 189.0
-offset_bottom = 142.0
+offset_left = 103.0
+offset_top = 72.0
+offset_right = 199.0
+offset_bottom = 168.0
+mouse_filter = 2
 texture = ExtResource("3_lgfcj")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 22.0
-offset_right = 235.0
-offset_bottom = 45.0
+offset_left = 61.0
+offset_top = 26.0
+offset_right = 241.0
+offset_bottom = 49.0
 text = "item_name"
 label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 
-[node name="ResourcesRequired" type="VBoxContainer" parent="."]
+[node name="ResourcesRequired" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 22.0
+offset_top = 297.0
+offset_right = 276.0
+offset_bottom = 345.0
+mouse_filter = 2
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

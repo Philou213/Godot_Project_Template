@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=25 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
@@ -16,6 +16,33 @@ glow_intensity = 1.37
 glow_strength = 0.55
 glow_bloom = 0.21
 glow_blend_mode = 0
+
+[sub_resource type="GDScript" id="GDScript_eqfd3"]
+script/source = "extends HBoxContainer
+
+const SHOP_RESOURCE_REQUIRED = preload(\"res://Scenes/Shop/ShopResourceRequired.tscn\")
+@onready var player: Player = $\"../../..\"
+
+func _ready() -> void:
+	setup.call_deferred()
+	
+func setup():
+	create_ressources(player.inventory.ressources)
+	player.inventory.ressources_updated.connect(on_ressources_updated)
+
+func on_ressources_updated(updated_ressources : MiningResourceContainer):
+	for resourceInfo : ShopResourceRequired in get_children():
+		for playerResource in updated_ressources.ressources:
+			if resourceInfo.resourceRequired.resource_type == playerResource.resource_type:
+				resourceInfo.update_amount(playerResource.amount)
+				break
+
+func create_ressources(playerInventory : MiningResourceContainer):
+	for resource in playerInventory.ressources:
+		var newResScene : ShopResourceRequired = SHOP_RESOURCE_REQUIRED.instantiate()
+		newResScene.call_deferred(\"set_resource\", resource)
+		add_child(newResScene)
+"
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_3mw72"]
 frequency = 1.0
@@ -576,11 +603,6 @@ environment = SubResource("Environment_r5yry")
 process_mode = 4
 position = Vector2(-1, -2)
 SPEED = 500
-SPRINT_MULTIPLIER = null
-STAMINA_CONSUMPTION = null
-STAMINA_MAX = null
-STAMINA_REGEN = null
-throw_force = null
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(71, 23)
@@ -597,7 +619,6 @@ transform = Transform2D(1, 0, 0, 1, 1280, 720)
 
 [node name="LoadingScreen" parent="Player/Camera2D/CanvasLayer" instance=ExtResource("8_ypbsx")]
 process_mode = 3
-visible = false
 z_index = 100
 scale = Vector2(2, 2)
 
@@ -608,12 +629,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1277.0
-offset_top = -712.0
-offset_right = -1277.0
-offset_bottom = -712.0
+offset_left = -1280.0
+offset_top = -720.0
+offset_right = -1280.0
+offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ResourcesContainer" type="HBoxContainer" parent="Player/Camera2D/CanvasLayer"]
+offset_left = -1246.0
+offset_top = -687.0
+offset_right = -246.0
+offset_bottom = -487.0
+script = SubResource("GDScript_eqfd3")
+metadata/_edit_use_anchors_ = true
 
 [node name="Static" type="Sprite2D" parent="Player/Camera2D"]
 modulate = Color(1, 1, 1, 0)

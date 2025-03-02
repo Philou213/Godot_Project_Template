@@ -60,3 +60,11 @@ func get_better_item():
 		if currentItemIndex + 1 < items.size(): 
 			currentItemIndex += 1
 			set_content()
+
+
+func _on_mouse_entered() -> void:
+	create_tween().tween_property(self, "scale", Vector2(1.1,1.1), 1.0).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+
+
+func _on_mouse_exited() -> void:
+	create_tween().tween_property(self, "scale", Vector2(1.0,1.0), 1.0).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
