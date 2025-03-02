@@ -2,7 +2,6 @@ class_name Lantern
 extends Area2D
 
 @onready var light: PointLight2D = $Light
-@onready var spawn_timer: Timer = Timer.new()
 
 @export var max_battery: float = 100.0  # Max battery capacity
 @export var current_battery: float = 100.0  # Current battery level
@@ -10,6 +9,7 @@ extends Area2D
 @export var min_light_scale := Vector2(1,1)  # Minimum light intensity
 @export var max_light_scale := Vector2(5,5) # Maximum light intensity
 @export var recharge_rate: float = 5.0 #Battery recharge per seconde
+@export var timeInDarkAlive : float = 5
 
 @export var ghost_scene: PackedScene = preload("res://Scenes/Ghost/Ghost.tscn") 
 @export var ghost_spawn_threshold: float = 30.0  # Battery percentage at which ghosts spawn
@@ -20,6 +20,9 @@ extends Area2D
 var player: Player
 var in_recharge_zone = false
 var time_passed = 0.0
+var time_passed_in_dark
+var is_gameover = false
+signal game_over
 
 func _ready():
 	player = get_tree().get_nodes_in_group("Player")[0]
@@ -27,6 +30,7 @@ func _ready():
 	spawn_timer.connect("timeout", Callable(self, "_spawn_ghost"))
 
 func _process(delta):
+	if is_gameover : return
 	time_passed += delta
 
 	if in_recharge_zone:
@@ -36,7 +40,15 @@ func _process(delta):
 	else:
 		current_battery -= consumption_rate * delta
 		current_battery = max(current_battery, 0)
-
+		
+	#Game over
+	if current_battery == 0:
+		time_passed_in_dark += delta
+		if time_passed_in_dark >= timeInDarkAlive:
+			emit_signal("game_over")
+			is_gameover = true
+	else: time_passed_in_dark = 0
+	
 	update_light()
 
 	if time_passed >= 10.0:
@@ -80,6 +92,11 @@ func update_light():
 	var cam := get_viewport().get_camera_2d()
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
 	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
+	
+func lose_light(battery_lost: float):
+	current_battery -= battery_lost
+	max(current_battery, 0)
+	update_light()
 	
 func upgrade_battery(newBattery: LanternBatteryItem):
 	print(current_battery)
