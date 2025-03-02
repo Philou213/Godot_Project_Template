@@ -162,6 +162,8 @@ theme_override_fonts/font = ExtResource("8_fyetx")
 theme_override_font_sizes/font_size = 10
 text = "X 100"
 
+[connection signal="game_over" from="Lantern" to="." method="_on_lantern_game_over"]
+[connection signal="game_over" from="Lantern" to="Sprite2D/Pickaxe" method="_on_lantern_game_over"]
 [connection signal="timeout" from="Stamina_Cooldown" to="." method="_on_stamina_cooldown_timeout"]
 [connection signal="visibility_changed" from="ItemChosen" to="ItemChosen" method="_on_visibility_changed"]
 [connection signal="timeout" from="ItemChosen/Timer" to="ItemChosen" method="_on_timer_timeout"]
