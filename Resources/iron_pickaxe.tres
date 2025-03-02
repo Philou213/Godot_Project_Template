@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="PickaxeItem" load_steps=6 format=3 uid="uid://cp673q5d1nosh"]
+[gd_resource type="Resource" script_class="PickaxeItem" load_steps=7 format=3 uid="uid://cp673q5d1nosh"]
 
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="1_em3fk"]
+[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/white_pickaxe.png" id="1_oui7w"]
 [ext_resource type="Script" path="res://Scripts/Resources/pickaxe.gd" id="3_ur1ov"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="3_vcfqm"]
 
@@ -19,4 +20,5 @@ lvl = 2
 damage = 1.5
 name = "Iron pickaxe"
 description = "A pickaxe in iron"
+image = ExtResource("1_oui7w")
 resourcesExport = SubResource("Resource_g1y34")

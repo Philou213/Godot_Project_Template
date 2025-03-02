@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dfxuxaabv5wph"]
 
-[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/pickaxe.png" id="1_oy1cj"]
+[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/white_pickaxe.png" id="1_oy1cj"]
 [ext_resource type="Script" path="res://Scripts/Entities/Pickaxe/pickaxe.gd" id="1_wegw8"]
 [ext_resource type="PackedScene" uid="uid://tthmjx57lcgv" path="res://Scenes/Pickaxe/MiningIndicator.tscn" id="3_rd0p4"]
 

@@ -6,7 +6,6 @@ enum ResourceType {
 	GREEN,
 	PINK,
 	YELLOW,
-	ORANGE,
 	CYAN
 }
 
@@ -14,9 +13,8 @@ const RESOURCE_COLORS: Dictionary = {
 	ResourceType.RED: Color.RED,
 	ResourceType.BLUE: Color.BLUE,
 	ResourceType.GREEN: Color.GREEN,
-	ResourceType.PINK: Color.PINK,
+	ResourceType.PINK: Color.MAGENTA,
 	ResourceType.YELLOW: Color.YELLOW,
-	ResourceType.ORANGE: Color.ORANGE,
 	ResourceType.CYAN: Color.CYAN,
 }
 

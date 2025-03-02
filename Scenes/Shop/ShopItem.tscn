@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scripts/Shop/shop_item.gd" id="1_t3e4a"]
 [ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="2_ypf4j"]
 [ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="3_5ngbk"]
-[ext_resource type="Texture2D" uid="uid://cexyw4bucmdps" path="res://Assets/Icons/back.svg" id="3_lgfcj"]
+[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/white_pickaxe.png" id="5_qasxy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bgmj"]
 bg_color = Color(0, 0, 0, 1)
@@ -46,41 +46,44 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7bgmj")
 
 [node name="Description" type="Label" parent="."]
 layout_mode = 0
-offset_left = 11.0
+offset_left = 9.0
 offset_top = 182.0
-offset_right = 291.0
+offset_right = 293.0
 offset_bottom = 283.0
-text = "item_description"
+text = "item_description asd asd asd "
 label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Img" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 103.0
-offset_top = 72.0
+offset_top = 77.0
 offset_right = 199.0
-offset_bottom = 168.0
+offset_bottom = 173.0
 mouse_filter = 2
-texture = ExtResource("3_lgfcj")
+texture = ExtResource("5_qasxy")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 61.0
-offset_top = 26.0
-offset_right = 241.0
-offset_bottom = 49.0
+offset_left = 8.0
+offset_top = 21.0
+offset_right = 294.0
+offset_bottom = 66.0
 text = "item_name"
 label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="ResourcesRequired" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 297.0
-offset_right = 276.0
-offset_bottom = 345.0
+offset_left = 26.0
+offset_top = 305.0
+offset_right = 280.0
+offset_bottom = 347.0
 mouse_filter = 2
+alignment = 1
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
