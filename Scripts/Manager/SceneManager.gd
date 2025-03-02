@@ -12,6 +12,7 @@ var previous_scene
 @onready var transition_rect_animation = $CanvasLayer/TransitionRect/AnimationPlayer
 @export var transition_speed = 2
 
+
 func load_game() -> Node2D:
 	return await load_scene(GAME)
 	

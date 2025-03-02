@@ -64,23 +64,38 @@ func generate_ores():
 	for parameters in ores_spawn_parameters:
 		var blob_count = randi_range(parameters.min_number_of_blobs, parameters.max_number_of_blobs)
 		for i in range(blob_count):
-			var angle = randf_range(0, 2 * PI)
-			var distance = randi_range(parameters.min_distance_from_spawn, parameters.max_distance_from_spawn)
-			var blob_position = Vector2i(Vector2(cos(angle), sin(angle)) * distance)
+			var blob_position: Vector2i
+			# Sample a candidate position uniformly from the square defined by max_distance.
+			# Reject candidates whose Euclidean distance from the center is less than min_distance.
+			while true:
+				var candidate = Vector2i(
+					randi_range(-parameters.max_distance_from_spawn, parameters.max_distance_from_spawn),
+					randi_range(-parameters.max_distance_from_spawn, parameters.max_distance_from_spawn)
+				)
+				# Compare squared distances to avoid costly square roots.
+				if candidate.x * candidate.x + candidate.y * candidate.y >= parameters.min_distance_from_spawn * parameters.min_distance_from_spawn:
+					blob_position = candidate
+					break
+			
+			# Use the original node-spawn logic (which offsets only in the positive direction).
 			var node_count = randi_range(parameters.min_number_of_nodes_per_blob, parameters.max_number_of_nodes_per_blob)
 			for j in range(node_count):
 				var spawn_position: Vector2i = Vector2i()
 				var distance_from_blob := 0
 				while true:
-					spawn_position = blob_position + Vector2i(randi_range(0, distance_from_blob), randi_range(0, distance_from_blob))
+					spawn_position = blob_position + Vector2i(
+						randi_range(0, distance_from_blob),
+						randi_range(0, distance_from_blob)
+					)
 					distance_from_blob += 1
-					if !spawn_position in spawned_node_positions : break
+					if not spawn_position in spawned_node_positions:
+						break
 					
 				var node = ORE_NODE.instantiate()
 				add_ore.call_deferred(node, parameters, spawn_position)
 				spawned_node_positions.append(spawn_position)
 				exception_zones.append(Rect2(spawn_position - Vector2i(1, 1), Vector2(2, 2)))
-
+				
 func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Vector2):
 	add_child(ore)
 	ore.global_scale = Vector2(1, 1)
@@ -91,4 +106,3 @@ func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Ve
 	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
 	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
 	ore.global_position = to_global(map_to_local(spawn_position))
-	

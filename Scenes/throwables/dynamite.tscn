@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnfh2qpot3oib"]
+
+[ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="1_852mh"]
+[ext_resource type="Script" path="res://Scripts/Entities/dynamite.gd" id="1_twvvv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ejrq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8182m"]
+
+[node name="Dynamite" type="RigidBody2D"]
+gravity_scale = 0.0
+linear_damp = 1.0
+script = ExtResource("1_twvvv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5ejrq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_852mh")
+
+[node name="ExplosiveZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosiveZone"]
+scale = Vector2(20, 20)
+shape = SubResource("CircleShape2D_8182m")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

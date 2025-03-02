@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhxe18x80dam6"
-path="res://.godot/imported/gold.png-d1c073f343edaa7c038bf82c444a8eeb.ctex"
+uid="uid://b5glmy4ekrdr1"
+path="res://.godot/imported/Flair.png-d864d43359458985199517ecca3ae406.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Resources/gold.png"
-dest_files=["res://.godot/imported/gold.png-d1c073f343edaa7c038bf82c444a8eeb.ctex"]
+source_file="res://Assets/Sprites/Flair.png"
+dest_files=["res://.godot/imported/Flair.png-d864d43359458985199517ecca3ae406.ctex"]
 
 [params]
 

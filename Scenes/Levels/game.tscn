@@ -1,17 +1,13 @@
-[gd_scene load_steps=21 format=4 uid="uid://blirv3itbin1"]
+[gd_scene load_steps=24 format=4 uid="uid://blirv3itbin1"]
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_6t2gv"]
 [ext_resource type="Texture2D" uid="uid://bvs1wlmg0ddmu" path="res://Assets/Sprites/tileset.png" id="4_wrbux"]
 [ext_resource type="Script" path="res://Scripts/map.gd" id="5_y1e06"]
 [ext_resource type="Script" path="res://Scripts/ore_spawn_parameters.gd" id="6_os7l5"]
-[ext_resource type="Resource" path="res://Scenes/Ores/RedOre.tres" id="7_jvnow"]
 [ext_resource type="PackedScene" uid="uid://oeykd2ymkrp5" path="res://Scenes/Player/player.tscn" id="8_5rcps"]
-[ext_resource type="Resource" path="res://Scenes/Ores/GreenOre.tres" id="8_q6xa1"]
 [ext_resource type="PackedScene" uid="uid://cjtfejhgva1lu" path="res://Scenes/Menus/loading_screen.tscn" id="8_ypbsx"]
-[ext_resource type="Resource" path="res://Scenes/Ores/BlueOre.tres" id="9_4rtcf"]
 [ext_resource type="PackedScene" uid="uid://d4fkxk6xk3ias" path="res://Scenes/Shop/Shop.tscn" id="10_5778x"]
 [ext_resource type="PackedScene" uid="uid://cgx6y2ofguvcr" path="res://Scenes/fog_manager.tscn" id="11_yj342"]
-[ext_resource type="PackedScene" uid="uid://6xepe5pmhhf4" path="res://Scenes/Hub/hub.tscn" id="12_kjae6"]
 
 [sub_resource type="Environment" id="Environment_r5yry"]
 background_mode = 3
@@ -471,6 +467,104 @@ width = 400
 height = 400
 noise = SubResource("FastNoiseLite_6cgdw")
 
+[sub_resource type="Resource" id="Resource_hvc8b"]
+script = ExtResource("6_os7l5")
+type = 0
+min_distance_from_spawn = 12.0
+max_distance_from_spawn = 60.0
+min_number_of_blobs = 18
+max_number_of_blobs = 36
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 0
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_w056a"]
+script = ExtResource("6_os7l5")
+type = 1
+min_distance_from_spawn = 50.0
+max_distance_from_spawn = 90.0
+min_number_of_blobs = 20
+max_number_of_blobs = 32
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_6mudc"]
+script = ExtResource("6_os7l5")
+type = 2
+min_distance_from_spawn = 40.0
+max_distance_from_spawn = 80.0
+min_number_of_blobs = 28
+max_number_of_blobs = 40
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_brm8n"]
+script = ExtResource("6_os7l5")
+type = 3
+min_distance_from_spawn = 70.0
+max_distance_from_spawn = 110.0
+min_number_of_blobs = 36
+max_number_of_blobs = 48
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_7hf6c"]
+script = ExtResource("6_os7l5")
+type = 4
+min_distance_from_spawn = 100.0
+max_distance_from_spawn = 140.0
+min_number_of_blobs = 44
+max_number_of_blobs = 56
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_wirlf"]
+script = ExtResource("6_os7l5")
+type = 5
+min_distance_from_spawn = 130.0
+max_distance_from_spawn = 170.0
+min_number_of_blobs = 52
+max_number_of_blobs = 64
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
+[sub_resource type="Resource" id="Resource_i1ubf"]
+script = ExtResource("6_os7l5")
+type = 6
+min_distance_from_spawn = 160.0
+max_distance_from_spawn = 200.0
+min_number_of_blobs = 60
+max_number_of_blobs = 72
+min_number_of_nodes_per_blob = 1
+max_number_of_nodes_per_blob = 5
+required_pick_level = 1
+health = 6
+nb_of_resource_given_per_hit = 1
+nb_of_resource_given_on_destroy = 4
+
 [node name="Game" type="Node2D"]
 modulate = Color(0.00392157, 0.00392157, 0.00392157, 1)
 y_sort_enabled = true
@@ -530,13 +624,10 @@ tile_set = SubResource("TileSet_mk8s2")
 script = ExtResource("5_y1e06")
 noise_map = SubResource("NoiseTexture2D_s5d3c")
 exception_zones = Array[Rect2]([Rect2(-10, -10, 20, 20)])
-ores_spawn_parameters = Array[ExtResource("6_os7l5")]([ExtResource("7_jvnow"), ExtResource("8_q6xa1"), ExtResource("9_4rtcf")])
+ores_spawn_parameters = Array[ExtResource("6_os7l5")]([SubResource("Resource_hvc8b"), SubResource("Resource_w056a"), SubResource("Resource_6mudc"), SubResource("Resource_brm8n"), SubResource("Resource_7hf6c"), SubResource("Resource_wirlf"), SubResource("Resource_i1ubf")])
 
 [node name="InventoryShop" parent="." instance=ExtResource("10_5778x")]
 position = Vector2(-3, -174)
 
-[node name="FogManager" parent="." instance=ExtResource("11_yj342")]
+[node name="FogManager" parent="." groups=["FogManager"] instance=ExtResource("11_yj342")]
 visible = false
-
-[node name="Hub" parent="." instance=ExtResource("12_kjae6")]
-position = Vector2(-4, -7)
