@@ -1,14 +1,10 @@
 extends TabContainer
 
-@onready var vsyncSlider = $"VIDEO/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider"
-@onready var fullscreenCheckbox : CheckButton = $VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox
-@onready var masterSlider = $AUDIO/AUDIO/Items/Master/HSplitContainer/MasterSlider
-@onready var musicSlider = $AUDIO/AUDIO/Items/Music/HSplitContainer/MusicSlider
-@onready var sfxSlider = $AUDIO/AUDIO/Items/SFX/HSplitContainer/SFXSlider
-@onready var languagesSlider = $GENERAL/GENERAL/Items/LanguagesMode/HSplitContainer/LanguagesSlider
-@onready var gamepadSens = $CONTROLS/CONTROLS/Items/GamepadSensitivity/HSplitContainer/GamepadSensSlider
-@onready var fpsCheckbox = $GENERAL/GENERAL/Items/FpsCounter/HSplitContainer/FPSCheckbox
-@onready var speedrunCheckbox = $GENERAL/GENERAL/Items/SpeedrunCounter/HSplitContainer/SpeedrunCheckbox
+@onready var vsyncSlider = $"Video/VIDEO/Items/V-Sync/HSplitContainer/VsyncSlider"
+@onready var fullscreenCheckbox : CheckButton = $Video/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox
+@onready var masterSlider = $Audio/AUDIO/Items/Master/HSplitContainer/MasterSlider
+@onready var musicSlider = $Audio/AUDIO/Items/Music/HSplitContainer/MusicSlider
+@onready var sfxSlider = $Audio/AUDIO/Items/SFX/HSplitContainer/SFXSlider
 
 @export var popupItemFontSize = 32
 var can_exit := true

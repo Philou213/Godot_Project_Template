@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://tthmjx57lcgv"]
+
+[ext_resource type="Texture2D" uid="uid://dwd05hyahldbw" path="res://Assets/Sprites/MiningIndicator.png" id="1_kctwu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7t8c"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e2st"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_87db5"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a40m2"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsuoy"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51ir3"]
+atlas = ExtResource("1_kctwu")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tl7oy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7t8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e2st")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_87db5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a40m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsuoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51ir3")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_taxb7"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="MiningIndicator" type="AnimatedSprite2D"]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_tl7oy")
+frame = 4
+frame_progress = 0.45533
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+z_index = 1
+emitting = false
+amount = 32
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 100.0
+linear_accel_min = -2000.0
+linear_accel_max = -2000.0
+scale_amount_min = 6.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Gradient_taxb7")
