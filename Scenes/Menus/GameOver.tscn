@@ -121,6 +121,7 @@ text = "Game Over"
 label_settings = SubResource("LabelSettings_bl745")
 
 [node name="Restart" parent="SuperContainer/Label" instance=ExtResource("4_yhdx4")]
+visible = false
 layout_mode = 1
 offset_top = 67.5
 offset_bottom = 112.5
