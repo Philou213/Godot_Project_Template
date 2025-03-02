@@ -1,8 +1,6 @@
 extends AudioStreamPlayer
 class_name MusicManager
 
-@onready var staticNoise = $StaticNoise
-
 func play_music(new_music_stream : AudioStream) -> void:
 	if (stream != new_music_stream):
 		stream = new_music_stream
@@ -13,6 +11,3 @@ func stop_music() -> void:
 
 func set_Music_volume_db(volume: float) -> void:
 	self.volume_db = volume
-
-func set_static_noise_volume(volume : float):
-	staticNoise.volume_db = volume

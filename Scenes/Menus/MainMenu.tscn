@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://iiopsl2jnac1"]
+[gd_scene load_steps=11 format=3 uid="uid://iiopsl2jnac1"]
 
 [ext_resource type="Script" path="res://Scripts/Menu/main_menu.gd" id="1_2asjq"]
 [ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="2_q8shq"]
@@ -8,48 +8,14 @@
 [ext_resource type="Script" path="res://Scripts/Buttons/credits_btn.gd" id="5_tryhm"]
 [ext_resource type="Script" path="res://Scripts/Buttons/settings_btn.gd" id="6_7art6"]
 [ext_resource type="Script" path="res://Scripts/Buttons/exit_btn.gd" id="6_xfefy"]
-[ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="9_itjks"]
-
-[sub_resource type="Environment" id="Environment_vu5wv"]
-background_mode = 3
-glow_enabled = true
-glow_intensity = 1.37
-glow_strength = 0.55
-glow_bloom = 0.21
-glow_blend_mode = 0
-
-[sub_resource type="Gradient" id="Gradient_jjwpk"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ygsg"]
-gradient = SubResource("Gradient_jjwpk")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_rf630"]
-frequency = 1.0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u6xvg"]
-width = 640
-height = 360
-noise = SubResource("FastNoiseLite_rf630")
-
-[sub_resource type="GDScript" id="GDScript_wb3m0"]
-script/source = "extends Sprite2D
-
-func _process(delta: float) -> void:
-	if modulate.a > 0 :
-		texture.noise.seed += 1
-"
+[ext_resource type="Texture2D" uid="uid://bnjlvngyx4wqx" path="res://Assets/Sprites/MainMenu/Piece.svg" id="7_8dkh6"]
+[ext_resource type="Texture2D" uid="uid://chvbdbjo8xytd" path="res://Assets/Sprites/MainMenu/By.svg" id="8_gt78w"]
 
 [node name="MainMenu" type="Node2D"]
-modulate = Color(0.00392157, 0.00392157, 0.00392157, 1)
 z_index = 15
-position = Vector2(1280, 720)
 script = ExtResource("1_2asjq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="MainMenu" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
 layout_mode = 3
@@ -97,7 +63,7 @@ pivot_offset = Vector2(170.43, 21.6613)
 script = ExtResource("4_q0me5")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer/Play" index="0"]
-text = "Play"
+text = "PLAY"
 
 [node name="CenterContainer2" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -114,7 +80,7 @@ pivot_offset = Vector2(169.414, 19.0557)
 script = ExtResource("5_tryhm")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer2/Credits" index="0"]
-text = "Credits"
+text = "CREDITS"
 
 [node name="CenterContainer4" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -131,7 +97,7 @@ pivot_offset = Vector2(168.844, 22.7205)
 script = ExtResource("6_7art6")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer4/Settings" index="0"]
-text = "Settings"
+text = "SETTINGS"
 
 [node name="CenterContainer3" type="Control" parent="MainMenu/VBoxContainer"]
 custom_minimum_size = Vector2(210, 45)
@@ -148,32 +114,70 @@ pivot_offset = Vector2(168.844, 21.825)
 script = ExtResource("6_xfefy")
 
 [node name="Label" parent="MainMenu/VBoxContainer/CenterContainer3/Exit" index="0"]
-text = "Exit"
+text = "EXIT"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_vu5wv")
+[node name="Piece" type="Control" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -274.0
+offset_top = -236.0
+offset_right = -234.0
+offset_bottom = -196.0
+scale = Vector2(0.75, 0.75)
+script = ExtResource("2_y3dni")
+vertical_intensity = 14.0
+horizontal_intensity = 10
 
-[node name="Label" type="Label" parent="."]
-offset_left = -552.0
-offset_top = -270.0
-offset_right = -408.0
-offset_bottom = -247.0
-scale = Vector2(7.70638, 7.70638)
-theme_override_fonts/font = ExtResource("9_itjks")
-text = "VOIDLIGHT"
+[node name="Piece" type="Sprite2D" parent="MainMenu/Piece"]
+texture = ExtResource("7_8dkh6")
 
-[node name="Light" type="PointLight2D" parent="."]
-z_as_relative = false
-scale = Vector2(6.38163, 6.38163)
-energy = 500.0
-texture = SubResource("GradientTexture2D_8ygsg")
+[node name="Piece2" type="Sprite2D" parent="MainMenu/Piece/Piece"]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(10, 10)
+texture = ExtResource("7_8dkh6")
 
-[node name="Static" type="Sprite2D" parent="."]
-modulate = Color(1, 1, 1, 0.0627451)
-z_index = 10
-scale = Vector2(4, 4)
-texture = SubResource("NoiseTexture2D_u6xvg")
-script = SubResource("GDScript_wb3m0")
+[node name="By" type="Control" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = -237.0
+offset_right = 41.0
+offset_bottom = -197.0
+scale = Vector2(0.75, 0.75)
+script = ExtResource("2_y3dni")
+vertical_intensity = 14.0
+horizontal_intensity = 10
+
+[node name="Piece" type="Sprite2D" parent="MainMenu/By"]
+texture = ExtResource("8_gt78w")
+
+[node name="Piece2" type="Sprite2D" parent="MainMenu/By/Piece"]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(10, 10)
+texture = ExtResource("8_gt78w")
+
+[node name="Piece2" type="Control" parent="MainMenu"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 273.0
+offset_top = -236.0
+offset_right = 313.0
+offset_bottom = -196.0
+scale = Vector2(0.75, 0.75)
+script = ExtResource("2_y3dni")
+vertical_intensity = 14.0
+horizontal_intensity = 10
+
+[node name="Piece" type="Sprite2D" parent="MainMenu/Piece2"]
+texture = ExtResource("7_8dkh6")
+
+[node name="Piece3" type="Sprite2D" parent="MainMenu/Piece2/Piece"]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(10, 10)
+texture = ExtResource("7_8dkh6")
 
 [editable path="MainMenu/VBoxContainer/CenterContainer/Play"]
 [editable path="MainMenu/VBoxContainer/CenterContainer2/Credits"]
