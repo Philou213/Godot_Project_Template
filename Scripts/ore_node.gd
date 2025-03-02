@@ -26,12 +26,18 @@ func mine(damage : float) :
 	
 	if health <= 0 :
 		queue_free()
+		for i in nb_of_resource_given_on_destroy :
+			spawn_gem()
 		return false
 	else :
+		spawn_gem()
+	return true
+
+func spawn_gem():
 		var gem := GEM.instantiate()
 		gem.global_position = global_position
 		gem.modulate = get_node("Accents").color
 		gem.type = type
 		gem.player = player
 		get_parent().get_parent().add_child(gem)
-	return true
+	
