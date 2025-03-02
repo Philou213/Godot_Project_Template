@@ -10,8 +10,6 @@ class_name OreSpawnParameters
 @export var max_number_of_blobs := 0
 @export var min_number_of_nodes_per_blob := 0
 @export var max_number_of_nodes_per_blob := 0
-@export var min_number_of_random_rogue_blobs := 0
-@export var max_number_of_random_rogue_blobs := 0
 @export_category("Resources")
 @export var required_pick_level := 0
 @export var health := 0
