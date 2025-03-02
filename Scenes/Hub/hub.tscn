@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://Scripts/elevator.gd" id="4_p86nu"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="5_e17qh"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="6_s1cta"]
-[ext_resource type="Texture2D" uid="uid://cj1ludy1cp6xv" path="res://Assets/Sprites/Glyphs/E.tres" id="8_ry8jg"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Glyphs/E.tres" id="8_ry8jg"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="9_3pec1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osgxe"]
@@ -207,7 +207,6 @@ size_flags_horizontal = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Elevator/Prompt"]
 position = Vector2(-42.1, -58.4)
-scale = Vector2(1, 1)
 texture = ExtResource("8_ry8jg")
 
 [node name="Label" type="Label" parent="Elevator/Prompt"]
@@ -225,5 +224,7 @@ vertical_alignment = 1
 [node name="InventoryShop" parent="." instance=ExtResource("4_7ugsu")]
 position = Vector2(-307, 18)
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
 [connection signal="body_entered" from="Elevator/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Elevator/Area2D" to="." method="_on_area_2d_body_exited"]
