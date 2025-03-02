@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" load_steps=6 format=3 uid="uid://c7ufoa0yunxi8"]
+
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="1_ihird"]
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="2_q6act"]
+[ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="3_s1cyr"]
+
+[sub_resource type="Resource" id="Resource_mgtbf"]
+script = ExtResource("1_ihird")
+resource_type = 2
+amount = 4
+
+[sub_resource type="Resource" id="Resource_v3bqq"]
+script = ExtResource("2_q6act")
+resourcesExport = Array[ExtResource("1_ihird")]([SubResource("Resource_mgtbf")])
+
+[resource]
+script = ExtResource("3_s1cyr")
+name = "Dynamite"
+description = "Im gonna blow"
+resourcesExport = SubResource("Resource_v3bqq")
