@@ -1,0 +1,451 @@
+[gd_scene load_steps=97 format=3 uid="uid://diyfapdv6saeu"]
+
+[ext_resource type="Script" path="res://Scripts/Shop/shop_menu.gd" id="1_tslf1"]
+[ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
+[ext_resource type="Texture2D" uid="uid://7131kvx7j16w" path="res://Assets/Sprites/red_pickaxe.png" id="4_gkuvq"]
+[ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="4_r1qu7"]
+[ext_resource type="Script" path="res://Scripts/Resources/pickaxe.gd" id="7_6u7y4"]
+[ext_resource type="Texture2D" uid="uid://c1f0leesewk2s" path="res://Assets/Sprites/blue_pickaxe.png" id="8_8lii0"]
+[ext_resource type="Script" path="res://Scripts/Resources/Lantern_Battery.gd" id="8_n7nge"]
+[ext_resource type="Texture2D" uid="uid://c7kcsvs8ien24" path="res://Assets/Sprites/green_pickaxe.png" id="9_2u8si"]
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="9_8uw86"]
+[ext_resource type="Script" path="res://Scripts/Resources/Lantern_Range.gd" id="9_m47xw"]
+[ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="10_44iem"]
+[ext_resource type="Texture2D" uid="uid://ckn157k6i0l7h" path="res://Assets/Sprites/pink_pickaxe.png" id="10_u56kv"]
+[ext_resource type="Texture2D" uid="uid://kqch20bbodls" path="res://Assets/Sprites/yellow_pickaxe.png" id="11_2qxem"]
+[ext_resource type="Texture2D" uid="uid://cglovwqlr4hey" path="res://Assets/Sprites/cyan_pickaxe.png" id="12_duy16"]
+[ext_resource type="Script" path="res://Scripts/Resources/Flare.gd" id="12_f8o1r"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dynamite.gd" id="13_5o4xi"]
+[ext_resource type="Texture2D" uid="uid://cf0n2aaciphj2" path="res://Assets/Sprites/batttery_1.png" id="13_iqmfh"]
+[ext_resource type="Texture2D" uid="uid://cly6pwxopv8aq" path="res://Assets/Sprites/batttery_2.png" id="15_h0fer"]
+[ext_resource type="Texture2D" uid="uid://dvumwnmahw013" path="res://Assets/Sprites/batttery_3.png" id="16_l2tss"]
+[ext_resource type="Texture2D" uid="uid://drtrmuwhk4ftx" path="res://Assets/Sprites/range_1.png" id="17_eneyt"]
+[ext_resource type="Texture2D" uid="uid://bb3xhhsoimb3f" path="res://Assets/Sprites/range_2.png" id="19_s5o8b"]
+[ext_resource type="Texture2D" uid="uid://che1yk1n8apf8" path="res://Assets/Sprites/range_3.png" id="20_yhkkg"]
+[ext_resource type="Texture2D" uid="uid://b5glmy4ekrdr1" path="res://Assets/Sprites/Flair.png" id="21_0dsbr"]
+[ext_resource type="Texture2D" uid="uid://b1jjcg5oyivqf" path="res://Assets/Sprites/bomb.png" id="23_uqug0"]
+
+[sub_resource type="Resource" id="Resource_uum5p"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 100
+
+[sub_resource type="Resource" id="Resource_ts7g8"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_uum5p")])
+
+[sub_resource type="Resource" id="Resource_rne78"]
+script = ExtResource("7_6u7y4")
+lvl = 2
+damage = 18.0
+name = "Red pickaxe"
+description = "A pickaxe made of red"
+image = ExtResource("4_gkuvq")
+resourcesExport = SubResource("Resource_ts7g8")
+
+[sub_resource type="Resource" id="Resource_h4yqm"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 50
+
+[sub_resource type="Resource" id="Resource_3g25f"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 100
+
+[sub_resource type="Resource" id="Resource_qeqpg"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_h4yqm"), SubResource("Resource_3g25f")])
+
+[sub_resource type="Resource" id="Resource_f426i"]
+script = ExtResource("7_6u7y4")
+lvl = 3
+damage = 32.0
+name = "Blue pickaxe"
+description = "A pickaxe made of blue"
+image = ExtResource("8_8lii0")
+resourcesExport = SubResource("Resource_qeqpg")
+
+[sub_resource type="Resource" id="Resource_nio30"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 25
+
+[sub_resource type="Resource" id="Resource_jddny"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 50
+
+[sub_resource type="Resource" id="Resource_uw33c"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 100
+
+[sub_resource type="Resource" id="Resource_whyeu"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_nio30"), SubResource("Resource_jddny"), SubResource("Resource_uw33c")])
+
+[sub_resource type="Resource" id="Resource_fvwr1"]
+script = ExtResource("7_6u7y4")
+lvl = 4
+damage = 58.0
+name = "Green pickaxe"
+description = "NOT ecological"
+image = ExtResource("9_2u8si")
+resourcesExport = SubResource("Resource_whyeu")
+
+[sub_resource type="Resource" id="Resource_cq3sy"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 10
+
+[sub_resource type="Resource" id="Resource_isyps"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 25
+
+[sub_resource type="Resource" id="Resource_don5c"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 50
+
+[sub_resource type="Resource" id="Resource_4b4em"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 100
+
+[sub_resource type="Resource" id="Resource_7jtnt"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_cq3sy"), SubResource("Resource_isyps"), SubResource("Resource_don5c"), SubResource("Resource_4b4em")])
+
+[sub_resource type="Resource" id="Resource_raf6v"]
+script = ExtResource("7_6u7y4")
+lvl = 5
+damage = 105.0
+name = "Pink pickaxe"
+description = "Technically magenta"
+image = ExtResource("10_u56kv")
+resourcesExport = SubResource("Resource_7jtnt")
+
+[sub_resource type="Resource" id="Resource_rvfot"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 10
+
+[sub_resource type="Resource" id="Resource_qyfge"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 10
+
+[sub_resource type="Resource" id="Resource_25tc4"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 25
+
+[sub_resource type="Resource" id="Resource_di8po"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 50
+
+[sub_resource type="Resource" id="Resource_h02q8"]
+script = ExtResource("9_8uw86")
+resource_type = 4
+amount = 100
+
+[sub_resource type="Resource" id="Resource_qy0s6"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_rvfot"), SubResource("Resource_qyfge"), SubResource("Resource_25tc4"), SubResource("Resource_di8po"), SubResource("Resource_h02q8")])
+
+[sub_resource type="Resource" id="Resource_7q87l"]
+script = ExtResource("7_6u7y4")
+lvl = 6
+damage = 189.0
+name = "Yellow pickaxe"
+description = "Will make your friends jealous"
+image = ExtResource("11_2qxem")
+resourcesExport = SubResource("Resource_qy0s6")
+
+[sub_resource type="Resource" id="Resource_u7eak"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 10
+
+[sub_resource type="Resource" id="Resource_aa318"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 10
+
+[sub_resource type="Resource" id="Resource_lhey4"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 10
+
+[sub_resource type="Resource" id="Resource_mdore"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 25
+
+[sub_resource type="Resource" id="Resource_5esxa"]
+script = ExtResource("9_8uw86")
+resource_type = 4
+amount = 50
+
+[sub_resource type="Resource" id="Resource_g1kec"]
+script = ExtResource("9_8uw86")
+resource_type = 5
+amount = 100
+
+[sub_resource type="Resource" id="Resource_3ljhb"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_u7eak"), SubResource("Resource_aa318"), SubResource("Resource_lhey4"), SubResource("Resource_mdore"), SubResource("Resource_5esxa"), SubResource("Resource_g1kec")])
+
+[sub_resource type="Resource" id="Resource_tr362"]
+script = ExtResource("7_6u7y4")
+lvl = 7
+damage = 340.0
+name = "Cyan pickaxe"
+description = "It's cyan, not diamond"
+image = ExtResource("12_duy16")
+resourcesExport = SubResource("Resource_3ljhb")
+
+[sub_resource type="Resource" id="Resource_d13m3"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_0e8kp"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
+
+[sub_resource type="Resource" id="Resource_unh6u"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_d13m3"), SubResource("Resource_0e8kp")])
+
+[sub_resource type="Resource" id="Resource_l42et"]
+script = ExtResource("8_n7nge")
+battery = 100.0
+name = "A Battery"
+description = "Your light lasts longer"
+image = ExtResource("13_iqmfh")
+resourcesExport = SubResource("Resource_unh6u")
+
+[sub_resource type="Resource" id="Resource_q5xik"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_8c3y8"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
+
+[sub_resource type="Resource" id="Resource_40pln"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 30
+
+[sub_resource type="Resource" id="Resource_k267c"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 30
+
+[sub_resource type="Resource" id="Resource_2p314"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_q5xik"), SubResource("Resource_8c3y8"), SubResource("Resource_40pln"), SubResource("Resource_k267c")])
+
+[sub_resource type="Resource" id="Resource_752of"]
+script = ExtResource("8_n7nge")
+battery = 175.0
+name = "AA Battery"
+description = "Your light lasts longer"
+image = ExtResource("15_h0fer")
+resourcesExport = SubResource("Resource_2p314")
+
+[sub_resource type="Resource" id="Resource_7w1o2"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_3ys4p"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
+
+[sub_resource type="Resource" id="Resource_n3ktf"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 30
+
+[sub_resource type="Resource" id="Resource_kqmp1"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 30
+
+[sub_resource type="Resource" id="Resource_m4wiq"]
+script = ExtResource("9_8uw86")
+resource_type = 4
+amount = 30
+
+[sub_resource type="Resource" id="Resource_4e4tc"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_7w1o2"), SubResource("Resource_3ys4p"), SubResource("Resource_n3ktf"), SubResource("Resource_kqmp1"), SubResource("Resource_m4wiq")])
+
+[sub_resource type="Resource" id="Resource_6svb3"]
+script = ExtResource("8_n7nge")
+battery = 250.0
+name = "AAA Battery"
+description = "AAAAAAAAAAAAAAA"
+image = ExtResource("16_l2tss")
+resourcesExport = SubResource("Resource_4e4tc")
+
+[sub_resource type="Resource" id="Resource_ys3f6"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_i4g5x"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_ys3f6")])
+
+[sub_resource type="Resource" id="Resource_a4ee2"]
+script = ExtResource("9_m47xw")
+range = 4.0
+name = "Range 1"
+description = "Upgrade your discovery range"
+image = ExtResource("17_eneyt")
+resourcesExport = SubResource("Resource_i4g5x")
+
+[sub_resource type="Resource" id="Resource_mlch3"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_ga278"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
+
+[sub_resource type="Resource" id="Resource_7mk51"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 30
+
+[sub_resource type="Resource" id="Resource_tapo4"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_mlch3"), SubResource("Resource_ga278"), SubResource("Resource_7mk51")])
+
+[sub_resource type="Resource" id="Resource_dqnao"]
+script = ExtResource("9_m47xw")
+range = 5.0
+name = "Range 1"
+description = "Upgrade your discovery range"
+image = ExtResource("19_s5o8b")
+resourcesExport = SubResource("Resource_tapo4")
+
+[sub_resource type="Resource" id="Resource_ih62b"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_obnin"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
+
+[sub_resource type="Resource" id="Resource_lsoak"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 30
+
+[sub_resource type="Resource" id="Resource_xyvpd"]
+script = ExtResource("9_8uw86")
+resource_type = 3
+amount = 30
+
+[sub_resource type="Resource" id="Resource_bnynd"]
+script = ExtResource("9_8uw86")
+resource_type = 4
+amount = 30
+
+[sub_resource type="Resource" id="Resource_2b53n"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_ih62b"), SubResource("Resource_obnin"), SubResource("Resource_lsoak"), SubResource("Resource_xyvpd"), SubResource("Resource_bnynd")])
+
+[sub_resource type="Resource" id="Resource_aeq8y"]
+script = ExtResource("9_m47xw")
+range = 10.0
+name = "Range 3"
+description = "Yeah its a wi-fi icon. No it doesn't make sense."
+image = ExtResource("20_yhkkg")
+resourcesExport = SubResource("Resource_2b53n")
+
+[sub_resource type="Resource" id="Resource_06cmw"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 3
+
+[sub_resource type="Resource" id="Resource_gxi7e"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_06cmw")])
+
+[sub_resource type="Resource" id="Resource_y4sah"]
+script = ExtResource("12_f8o1r")
+name = "Flare"
+description = "Used as breadcrumbs. NOT EDIBLE"
+image = ExtResource("21_0dsbr")
+resourcesExport = SubResource("Resource_gxi7e")
+
+[sub_resource type="Resource" id="Resource_3cphg"]
+script = ExtResource("9_8uw86")
+resource_type = 0
+amount = 5
+
+[sub_resource type="Resource" id="Resource_4aaq1"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 5
+
+[sub_resource type="Resource" id="Resource_xqot1"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_3cphg"), SubResource("Resource_4aaq1")])
+
+[sub_resource type="Resource" id="Resource_jquy8"]
+script = ExtResource("13_5o4xi")
+name = "Bomb"
+description = "Kabooms"
+image = ExtResource("23_uqug0")
+resourcesExport = SubResource("Resource_xqot1")
+
+[node name="ShopMenu" type="HBoxContainer"]
+offset_left = -840.0
+offset_top = -431.0
+offset_right = 840.0
+offset_bottom = -77.0
+scale = Vector2(0.815, 0.815)
+pivot_offset = Vector2(840.491, 430.675)
+theme_override_constants/separation = 45
+alignment = 1
+script = ExtResource("1_tslf1")
+
+[node name="Pickaxe" parent="." instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_rne78"), SubResource("Resource_f426i"), SubResource("Resource_fvwr1"), SubResource("Resource_raf6v"), SubResource("Resource_7q87l"), SubResource("Resource_tr362")])
+
+[node name="LanternBattery" parent="." instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_l42et"), SubResource("Resource_752of"), SubResource("Resource_6svb3")])
+
+[node name="LanternRange" parent="." instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_a4ee2"), SubResource("Resource_dqnao"), SubResource("Resource_aeq8y")])
+
+[node name="Flare" parent="." instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_y4sah")])
+
+[node name="Dynamite" parent="." instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_jquy8")])
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
