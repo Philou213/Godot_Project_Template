@@ -34,6 +34,7 @@ func check_if_can_buy(updated_ressources : MiningResourceContainer):
 	for resourceRequired : ShopResourceRequired in ressources.get_children():
 		var resourceToSend : MiningResource = find_resource(updated_ressources,resourceRequired.resourceRequired.resource_type)
 		if resourceRequired.check_if_requirement_fullfill(resourceToSend) == false : fullfilled = false
+	if modulate.a < 1 : fullfilled = false
 	can_buy = fullfilled
 	
 func set_content():
@@ -51,7 +52,10 @@ func set_content():
 			ressources.add_child(newResource)
 
 func _on_pressed() -> void:
+	check_if_can_buy(get_tree().get_nodes_in_group("Player")[0].inventory.ressources)
 	if !can_buy : return
+	create_tween().tween_property(self, "scale", Vector2(1.0, 1.0), 0)
+	_on_mouse_entered()
 	emit_signal("item_bought", items[currentItemIndex])
 	get_better_item()
 
@@ -60,11 +64,16 @@ func get_better_item():
 		if currentItemIndex + 1 < items.size(): 
 			currentItemIndex += 1
 			set_content()
+		else :
+			modulate.a = 0.5
+			scale = Vector2.ONE
 
 
 func _on_mouse_entered() -> void:
+	if modulate.a < 1 : return
 	create_tween().tween_property(self, "scale", Vector2(1.1,1.1), 1.0).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 
 
 func _on_mouse_exited() -> void:
+	if modulate.a < 1 : return
 	create_tween().tween_property(self, "scale", Vector2(1.0,1.0), 1.0).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

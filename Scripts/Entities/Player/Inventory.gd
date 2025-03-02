@@ -12,7 +12,7 @@ func _ready() -> void:
 func initialize_ressources():
 	var newRessources : Array[MiningResource]
 	for ressource in Ressources.ResourceType.values():
-		var mining_resource = MiningResource.create(ressource,0)
+		var mining_resource = MiningResource.create(ressource,1000)
 		newRessources.append(mining_resource)
 	ressources = MiningResourceContainer.create(newRessources)
 		

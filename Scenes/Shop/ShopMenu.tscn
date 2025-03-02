@@ -1,4 +1,4 @@
-[gd_scene load_steps=74 format=3 uid="uid://diyfapdv6saeu"]
+[gd_scene load_steps=86 format=3 uid="uid://diyfapdv6saeu"]
 
 [ext_resource type="Script" path="res://Scripts/Shop/shop_menu.gd" id="1_tslf1"]
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
@@ -16,6 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://cglovwqlr4hey" path="res://Assets/Sprites/cyan_pickaxe.png" id="12_duy16"]
 [ext_resource type="Script" path="res://Scripts/Resources/Flare.gd" id="12_f8o1r"]
 [ext_resource type="Script" path="res://Scripts/Resources/Dynamite.gd" id="13_5o4xi"]
+[ext_resource type="Texture2D" uid="uid://cf0n2aaciphj2" path="res://Assets/Sprites/batttery_1.png" id="13_iqmfh"]
+[ext_resource type="Texture2D" uid="uid://cly6pwxopv8aq" path="res://Assets/Sprites/batttery_2.png" id="15_h0fer"]
+[ext_resource type="Texture2D" uid="uid://dvumwnmahw013" path="res://Assets/Sprites/batttery_3.png" id="16_l2tss"]
+[ext_resource type="Texture2D" uid="uid://drtrmuwhk4ftx" path="res://Assets/Sprites/range_1.png" id="17_eneyt"]
+[ext_resource type="Texture2D" uid="uid://bb3xhhsoimb3f" path="res://Assets/Sprites/range_2.png" id="19_s5o8b"]
+[ext_resource type="Texture2D" uid="uid://che1yk1n8apf8" path="res://Assets/Sprites/range_3.png" id="20_yhkkg"]
 
 [sub_resource type="Resource" id="Resource_uum5p"]
 script = ExtResource("9_8uw86")
@@ -184,7 +190,7 @@ amount = 50
 
 [sub_resource type="Resource" id="Resource_g1kec"]
 script = ExtResource("9_8uw86")
-resource_type = 6
+resource_type = 5
 amount = 100
 
 [sub_resource type="Resource" id="Resource_3ljhb"]
@@ -203,7 +209,7 @@ resourcesExport = SubResource("Resource_3ljhb")
 [sub_resource type="Resource" id="Resource_d13m3"]
 script = ExtResource("9_8uw86")
 resource_type = 0
-amount = 10
+amount = 30
 
 [sub_resource type="Resource" id="Resource_unh6u"]
 script = ExtResource("10_44iem")
@@ -212,46 +218,64 @@ resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_d13m3")])
 [sub_resource type="Resource" id="Resource_l42et"]
 script = ExtResource("8_n7nge")
 battery = 150.0
-name = "Talk tuah "
-description = "Upgrade lantern's battery"
+name = "A Battery"
+description = "You light lasts longer"
+image = ExtResource("13_iqmfh")
 resourcesExport = SubResource("Resource_unh6u")
 
 [sub_resource type="Resource" id="Resource_q5xik"]
 script = ExtResource("9_8uw86")
 resource_type = 0
-amount = 20
+amount = 15
+
+[sub_resource type="Resource" id="Resource_8c3y8"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
 
 [sub_resource type="Resource" id="Resource_2p314"]
 script = ExtResource("10_44iem")
-resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_q5xik")])
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_q5xik"), SubResource("Resource_8c3y8")])
 
 [sub_resource type="Resource" id="Resource_752of"]
 script = ExtResource("8_n7nge")
 battery = 200.0
-name = "Talk tuah 2"
-description = "Upgrade lantern's battery"
+name = "AA Battery"
+description = "You light lasts longer"
+image = ExtResource("15_h0fer")
 resourcesExport = SubResource("Resource_2p314")
 
 [sub_resource type="Resource" id="Resource_7w1o2"]
 script = ExtResource("9_8uw86")
 resource_type = 0
+amount = 5
+
+[sub_resource type="Resource" id="Resource_3ys4p"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 15
+
+[sub_resource type="Resource" id="Resource_n3ktf"]
+script = ExtResource("9_8uw86")
+resource_type = 2
 amount = 30
 
 [sub_resource type="Resource" id="Resource_4e4tc"]
 script = ExtResource("10_44iem")
-resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_7w1o2")])
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_7w1o2"), SubResource("Resource_3ys4p"), SubResource("Resource_n3ktf")])
 
 [sub_resource type="Resource" id="Resource_6svb3"]
 script = ExtResource("8_n7nge")
 battery = 250.0
-name = "Talk tuah 3"
-description = "Upgrade lantern's battery"
+name = "AAA Battery"
+description = "AAAAAAAAAAAAAAA"
+image = ExtResource("16_l2tss")
 resourcesExport = SubResource("Resource_4e4tc")
 
 [sub_resource type="Resource" id="Resource_ys3f6"]
 script = ExtResource("9_8uw86")
 resource_type = 0
-amount = 10
+amount = 30
 
 [sub_resource type="Resource" id="Resource_i4g5x"]
 script = ExtResource("10_44iem")
@@ -260,40 +284,58 @@ resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_ys3f6")])
 [sub_resource type="Resource" id="Resource_a4ee2"]
 script = ExtResource("9_m47xw")
 range = 10.0
-name = "Hawk tuah"
-description = "Upgrade lantern's range"
+name = "Range 1"
+description = "Upgrade your discovery range"
+image = ExtResource("17_eneyt")
 resourcesExport = SubResource("Resource_i4g5x")
 
 [sub_resource type="Resource" id="Resource_mlch3"]
 script = ExtResource("9_8uw86")
 resource_type = 0
-amount = 20
+amount = 15
+
+[sub_resource type="Resource" id="Resource_ga278"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 30
 
 [sub_resource type="Resource" id="Resource_tapo4"]
 script = ExtResource("10_44iem")
-resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_mlch3")])
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_mlch3"), SubResource("Resource_ga278")])
 
 [sub_resource type="Resource" id="Resource_dqnao"]
 script = ExtResource("9_m47xw")
 range = 15.0
-name = "Hawk tuah 2"
-description = "Upgrade lantern's range"
+name = "Range 1"
+description = "Upgrade your discovery range"
+image = ExtResource("19_s5o8b")
 resourcesExport = SubResource("Resource_tapo4")
 
 [sub_resource type="Resource" id="Resource_ih62b"]
 script = ExtResource("9_8uw86")
 resource_type = 0
+amount = 5
+
+[sub_resource type="Resource" id="Resource_obnin"]
+script = ExtResource("9_8uw86")
+resource_type = 1
+amount = 15
+
+[sub_resource type="Resource" id="Resource_lsoak"]
+script = ExtResource("9_8uw86")
+resource_type = 2
 amount = 30
 
 [sub_resource type="Resource" id="Resource_2b53n"]
 script = ExtResource("10_44iem")
-resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_ih62b")])
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_ih62b"), SubResource("Resource_obnin"), SubResource("Resource_lsoak")])
 
 [sub_resource type="Resource" id="Resource_aeq8y"]
 script = ExtResource("9_m47xw")
 range = 20.0
-name = "Hawk tuah 3"
-description = "Upgrade lantern's range"
+name = "Range 3"
+description = "Yeah its a wi-fi icon. No it doesn't make sense."
+image = ExtResource("20_yhkkg")
 resourcesExport = SubResource("Resource_2b53n")
 
 [sub_resource type="Resource" id="Resource_06cmw"]

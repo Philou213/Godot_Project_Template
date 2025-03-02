@@ -17,6 +17,7 @@ func _ready() -> void:
 func upgrade_pickaxe(newPickaxe : PickaxeItem):
 	pickaxe_level = newPickaxe.lvl
 	pickaxe_damage = newPickaxe.damage
+	sprite_2d.texture = newPickaxe.image
 
 func setup_mining_indicator():
 	var map := get_parent().get_parent().get_parent().get_node("Map")

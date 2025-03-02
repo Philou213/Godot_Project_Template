@@ -142,27 +142,16 @@ func _on_stamina_cooldown_timeout() -> void:
 func _on_item_bought(itemBought : Item):
 	if itemBought is PickaxeItem:
 		pickaxe.upgrade_pickaxe(itemBought)
-		print("Pioche upgraded")
-		return
-	if itemBought is LanternBatteryItem:
+	elif itemBought is LanternBatteryItem:
 		lantern.upgrade_battery(itemBought)
-		print("Battery upgraded")
-		return
-	if itemBought is LanternRangeItem:
+	elif itemBought is LanternRangeItem:
 		lantern.upgrade_range(itemBought)
-		print("Range upgraded")
-		return
-	if itemBought is FlareItem:
+	elif itemBought is FlareItem:
 		nb_flares += 1
-		print("Bought 1 flare")
-		return
-	if itemBought is DynamiteItem:
+	elif itemBought is DynamiteItem:
 		nb_dynamites += 1
-		print("Bought 1 dynamite")
-		return
 	remove_resources(itemBought)
 	
-		
 func remove_resources(itemBought : Item):
 	inventory.remove_ressources(itemBought.resourcesExport)
 		

@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scripts/Shop/shop_item.gd" id="1_t3e4a"]
 [ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="2_ypf4j"]
 [ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="3_5ngbk"]
-[ext_resource type="Texture2D" uid="uid://myi5u5ygkdci" path="res://Assets/Sprites/white_pickaxe.png" id="5_qasxy"]
+[ext_resource type="Texture2D" uid="uid://cf0n2aaciphj2" path="res://Assets/Sprites/batttery_1.png" id="5_pl6aq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7bgmj"]
 bg_color = Color(0, 0, 0, 1)
@@ -49,7 +49,7 @@ layout_mode = 0
 offset_left = 9.0
 offset_top = 182.0
 offset_right = 293.0
-offset_bottom = 283.0
+offset_bottom = 262.0
 text = "item_description asd asd asd "
 label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
@@ -63,7 +63,8 @@ offset_top = 77.0
 offset_right = 199.0
 offset_bottom = 173.0
 mouse_filter = 2
-texture = ExtResource("5_qasxy")
+texture = ExtResource("5_pl6aq")
+stretch_mode = 5
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
@@ -76,14 +77,15 @@ label_settings = ExtResource("1_7ssrm")
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="ResourcesRequired" type="HBoxContainer" parent="."]
+[node name="ResourcesRequired" type="HFlowContainer" parent="."]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 305.0
-offset_right = 280.0
-offset_bottom = 347.0
+offset_left = 14.0
+offset_top = 264.0
+offset_right = 286.0
+offset_bottom = 346.0
 mouse_filter = 2
 alignment = 1
+last_wrap_alignment = 2
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
