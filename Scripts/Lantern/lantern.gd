@@ -88,7 +88,7 @@ func lose_light(battery_lost: float):
 func update_light():
 	var battery_ratio = current_battery / max_battery
 	var eased_ratio = ease(battery_ratio, 0.5)
-	
+																																																																																																  
 	light.scale = min_light_scale.lerp(max_light_scale, battery_ratio)
 	var cam := get_viewport().get_camera_2d()
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
