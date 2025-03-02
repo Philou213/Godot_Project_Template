@@ -22,7 +22,7 @@ class_name Player
 @export var throw_force : float = 500
 
 var nb_flares : int = 5
-var nb_dynamites : int = 10
+var nb_dynamites : int = 0
 
 var current_item_chosen : int = 1
 var items_dict : Dictionary = {
