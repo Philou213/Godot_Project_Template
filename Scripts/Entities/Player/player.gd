@@ -17,10 +17,10 @@ class_name Player
 @export var STAMINA_MAX: float = 3.0  # Max stamina in seconds of sprint
 @export var STAMINA_REGEN: float = 1.0  # Stamina regeneration rate per second
 
-@export var throw_force : float = 1000
+@export var throw_force : float = 500
 
 var nb_flares : int = 5
-var nb_dynamites : int = 5
+var nb_dynamites : int = 0
 
 var current_item_chosen : int = 1
 var items_dict : Dictionary = {

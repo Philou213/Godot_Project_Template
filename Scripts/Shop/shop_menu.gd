@@ -7,6 +7,7 @@ func _on_visibility_changed() -> void:
 func open():
 	var buttons := get_children()
 	for button in buttons :
+		button.check_if_can_buy(get_tree().get_nodes_in_group("Player")[0].inventory.ressources)
 		var og_position = button.position
 		button.position = Vector2(700, 200)
 		button.scale = Vector2(0.0,0.0)
