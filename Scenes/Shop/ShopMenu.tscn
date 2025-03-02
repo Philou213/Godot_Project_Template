@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
 [ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="4_r1qu7"]
 [ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="5_0qfts"]
-[ext_resource type="Resource" path="res://Resources/Flair.tres" id="5_ilsmg"]
+[ext_resource type="Resource" uid="uid://c7ufoa0yunxi8" path="res://Resources/Flair.tres" id="5_ilsmg"]
 [ext_resource type="Resource" uid="uid://pl3hj0sc3u20" path="res://Resources/gold_pickaxe.tres" id="6_5ql2w"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sevxu"]
