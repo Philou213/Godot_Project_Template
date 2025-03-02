@@ -33,7 +33,7 @@ var is_sprinting: bool = false
 var is_recovering: bool = false
 
 func _ready():
-	pass
+	fog_manager.reveal_area.call_deferred(global_position, 750 * (lantern.current_battery / lantern.max_battery))
 
 func _physics_process(delta: float):
 	var direction = get_movement_direction()
