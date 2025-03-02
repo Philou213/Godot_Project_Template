@@ -504,10 +504,10 @@ min_number_of_blobs = 36
 max_number_of_blobs = 72
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 0
-health = 3
-nb_of_resource_given_per_hit = 3
-nb_of_resource_given_on_destroy = 8
+required_pick_level = 1
+health = 30
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [sub_resource type="Resource" id="Resource_w056a"]
 script = ExtResource("6_os7l5")
@@ -518,10 +518,10 @@ min_number_of_blobs = 30
 max_number_of_blobs = 40
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 1
-health = 4
-nb_of_resource_given_per_hit = 3
-nb_of_resource_given_on_destroy = 6
+required_pick_level = 2
+health = 54
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [sub_resource type="Resource" id="Resource_6mudc"]
 script = ExtResource("6_os7l5")
@@ -532,10 +532,10 @@ min_number_of_blobs = 35
 max_number_of_blobs = 61
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 2
-health = 6
-nb_of_resource_given_per_hit = 1
-nb_of_resource_given_on_destroy = 4
+required_pick_level = 3
+health = 97
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [sub_resource type="Resource" id="Resource_brm8n"]
 script = ExtResource("6_os7l5")
@@ -546,10 +546,10 @@ min_number_of_blobs = 50
 max_number_of_blobs = 70
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 3
-health = 6
-nb_of_resource_given_per_hit = 1
-nb_of_resource_given_on_destroy = 4
+required_pick_level = 4
+health = 175
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [sub_resource type="Resource" id="Resource_7hf6c"]
 script = ExtResource("6_os7l5")
@@ -560,10 +560,10 @@ min_number_of_blobs = 176
 max_number_of_blobs = 224
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 4
-health = 6
-nb_of_resource_given_per_hit = 1
-nb_of_resource_given_on_destroy = 4
+required_pick_level = 5
+health = 315
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [sub_resource type="Resource" id="Resource_wirlf"]
 script = ExtResource("6_os7l5")
@@ -574,10 +574,10 @@ min_number_of_blobs = 208
 max_number_of_blobs = 256
 min_number_of_nodes_per_blob = 1
 max_number_of_nodes_per_blob = 5
-required_pick_level = 5
-health = 6
-nb_of_resource_given_per_hit = 1
-nb_of_resource_given_on_destroy = 4
+required_pick_level = 6
+health = 567
+min_nb_of_resources_contained = 6
+max_nb_of_resources_contained = 14
 
 [node name="Game" type="Node2D"]
 modulate = Color(0.00392157, 0.00392157, 0.00392157, 1)

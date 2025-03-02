@@ -103,8 +103,7 @@ func add_ore(ore : OreNode, parameters : OreSpawnParameters, spawn_position : Ve
 	ore.required_pick_level = parameters.required_pick_level
 	ore.health = parameters.health
 	ore.type = parameters.type
-	ore.nb_of_resource_given_on_destroy = parameters.nb_of_resource_given_on_destroy
-	ore.nb_of_resource_given_per_hit = parameters.nb_of_resource_given_per_hit
+	ore.nb_of_contained_resources = randi_range(parameters.min_nb_of_resources_contained, parameters.max_nb_of_resources_contained)
 	ore.global_position = to_global(map_to_local(spawn_position))
 
 

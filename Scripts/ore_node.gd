@@ -4,8 +4,7 @@ class_name OreNode
 const GEM = preload("res://Scenes/Ores/Gem.tscn")
 var health := 5.0
 var type : Ressources.ResourceType
-var nb_of_resource_given_per_hit := 1
-var nb_of_resource_given_on_destroy := 10
+var nb_of_contained_resources := 1
 var required_pick_level := 0
 var player : Player
 var mining_indicator
@@ -24,12 +23,14 @@ func mine(damage : float) :
 	tween.parallel().tween_property(sprite_2d, "rotation_degrees", 0, 0.08)
 	health -= damage
 	
-	for i in min(damage, health) :
+	var nb_of_gems_to_extract := randi_range(1, 4)
+	for i in min(nb_of_gems_to_extract, nb_of_contained_resources):
 		spawn_gem()
+		nb_of_contained_resources -= 1
 	
 	if health <= 0 :
 		queue_free()
-		for i in nb_of_resource_given_on_destroy :
+		for i in nb_of_contained_resources :
 			spawn_gem()
 		return false
 		

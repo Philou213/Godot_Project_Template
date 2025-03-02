@@ -4,8 +4,8 @@ extends Area2D
 @onready var mining_timer: Timer = $Timer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var mining_indicator: AnimatedSprite2D = $MiningIndicator
-var pickaxe_level: int = 0
-var pickaxe_damage := 1
+var pickaxe_level: int = 1
+var pickaxe_damage := 10
 var mining := false
 var swinging := false
 var map : TileMapLayer
@@ -91,7 +91,7 @@ func increase_mining() :
 		if mining_indicator.frame > 4 :
 			mining_indicator.self_modulate.a = 0
 			map.set_cells_terrain_connect([get_cell_from_position(mining_indicator.global_position)], 0, -1, false)
-		mining_indicator.frame += pickaxe_damage
+		mining_indicator.frame += pickaxe_level
 	
 
 

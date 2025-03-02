@@ -13,5 +13,5 @@ class_name OreSpawnParameters
 @export_category("Resources")
 @export var required_pick_level := 0
 @export var health := 0
-@export var nb_of_resource_given_per_hit := 0
-@export var nb_of_resource_given_on_destroy := 0
+@export var min_nb_of_resources_contained = 0
+@export var max_nb_of_resources_contained = 0
