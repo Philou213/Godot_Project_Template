@@ -37,6 +37,10 @@ var is_dead:bool = false
 
 func _ready():
 	fog_manager.reveal_area.call_deferred(global_position, lantern.light.scale.x * 200 * (lantern.current_battery / lantern.max_battery))
+	get_node("Camera2D").enabled = false
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	get_node("Camera2D").enabled = true
 
 func _physics_process(delta: float):
 	if is_dead : return

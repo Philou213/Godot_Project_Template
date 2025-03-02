@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var damage : float = 100
+@export var damage : float = 1000
 @export var detonationTime : float = 3
 @onready var explosiveZone : Area2D = $ExplosiveZone
 @onready var timer : Timer = $Timer
