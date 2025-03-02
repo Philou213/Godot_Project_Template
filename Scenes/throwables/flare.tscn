@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dsfintuaral3i"]
 
-[ext_resource type="Texture2D" uid="uid://b5glmy4ekrdr1" path="res://Assets/Sprites/Flair.png" id="1_l6dcr"]
+[ext_resource type="Texture2D" uid="uid://b5glmy4ekrdr1" path="res://Assets/Sprites/Flair.png" id="1_jhne0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g6j5t"]
 bounce = 0.39
@@ -51,7 +51,7 @@ texture = SubResource("GradientTexture2D_bkdyp")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(1, 0, 0, 1)
 scale = Vector2(2.14816, 2.14816)
-texture = ExtResource("1_l6dcr")
+texture = ExtResource("1_jhne0")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
 z_index = 1
