@@ -9,8 +9,12 @@ extends Node2D
 
 func _ready() -> void:
 	timer.start(detonationTime)
+	var audio : AudioStream = preload("res://Assets/Sounds/fusing.mp3")
+	var position = audio.get_length() - detonationTime
+	SubSystemManager.get_sound_manager().play_sound(audio, -8, 1, position)
 
 func _on_timer_timeout() -> void:
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/boom.mp3"), -8, 1)
 	var overlapping_areas = explosiveZone.get_overlapping_bodies()
 	for area in overlapping_areas:
 		if area is OreNode:
