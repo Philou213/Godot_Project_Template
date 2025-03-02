@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://Scripts/elevator.gd" id="4_p86nu"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="5_e17qh"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="6_s1cta"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Glyphs/E.tres" id="8_ry8jg"]
+[ext_resource type="Texture2D" uid="uid://cj1ludy1cp6xv" path="res://Assets/Sprites/Glyphs/E.tres" id="8_ry8jg"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="9_3pec1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_osgxe"]

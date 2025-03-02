@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dfxuxaabv5wph" path="res://Scenes/Pickaxe/pickaxe.tscn" id="3_ju4n8"]
 [ext_resource type="PackedScene" uid="uid://u6n7ehanj152" path="res://Scenes/lantern/lantern.tscn" id="4_si8rs"]
 [ext_resource type="Script" path="res://Scripts/Entities/Player/Inventory.gd" id="5_nlhjb"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/recent_resource_notifier.tscn" id="6_2k18u"]
+[ext_resource type="PackedScene" uid="uid://dt3qv14pnvhnk" path="res://Scenes/Player/recent_resource_notifier.tscn" id="6_2k18u"]
 [ext_resource type="Script" path="res://Scripts/UI/item_chosen_overlay.gd" id="7_admi3"]
 [ext_resource type="Texture2D" uid="uid://cij76v7cilua5" path="res://Assets/Sprites/arrow.png" id="7_qoqtp"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="8_fyetx"]
@@ -106,7 +106,10 @@ scale = Vector2(0.2, 0.2)
 
 [node name="Lantern" parent="." instance=ExtResource("4_si8rs")]
 z_index = 1
+max_battery = 50.0
+current_battery = 50.0
 consumption_rate = 1.0
+max_light_scale = Vector2(3, 3)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

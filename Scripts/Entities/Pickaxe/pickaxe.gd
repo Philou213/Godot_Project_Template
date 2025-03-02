@@ -4,7 +4,7 @@ extends Area2D
 @onready var mining_timer: Timer = $Timer
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var mining_indicator: AnimatedSprite2D = $MiningIndicator
-var pickaxe_level: int = 1
+var pickaxe_level: int = 0
 var pickaxe_damage := 1
 var mining := false
 var swinging := false
@@ -74,12 +74,17 @@ func increase_mining() :
 	if ore_nodes.size() > 0 : ore_node = ore_nodes[0]
 	
 	var pitch = randf_range(0.9,1)
-	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch)
 	if ore_node :
-		mining_indicator.frame = 0
-		if !ore_node.mine(pickaxe_damage) :
-			mining_indicator.self_modulate.a = 0
+		if ore_node.required_pick_level <= pickaxe_level : 
+			mining_indicator.frame = 0
+			SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch)
+			if !ore_node.mine(pickaxe_damage) :
+				mining_indicator.self_modulate.a = 0
+		else :
+			SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch + 1.0)
+			
 	else :
+		SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/stoneMine.mp3"),-12,pitch)
 		if mining_indicator.frame > 4 :
 			mining_indicator.self_modulate.a = 0
 			map.set_cells_terrain_connect([get_cell_from_position(mining_indicator.global_position)], 0, -1, false)
