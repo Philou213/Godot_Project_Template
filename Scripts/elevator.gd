@@ -4,6 +4,8 @@ extends Sprite2D
 @export var required_resources : MiningResourceContainer
 const SHOP_RESOURCE_REQUIRED = preload("res://Scenes/Shop/ShopResourceRequired.tscn")
 var can_buy := false
+var is_bought := false
+signal elevator_bought
 
 func _ready() -> void:
 	set_content.call_deferred()
@@ -33,3 +35,14 @@ func find_resource(all_resources : MiningResourceContainer,resourceToFind : Ress
 		if resource.resource_type == resourceToFind:
 			return resource
 	return null
+	
+func _input(event: InputEvent) -> void:
+	if is_bought : return
+	if event.is_action_pressed("Open_Shop"):
+		if can_buy:
+			emit_signal("elevator_bought")
+	
+
+func _on_prompt_visibility_changed() -> void:
+	if ressources.get_parent().visible == true:
+		check_if_can_buy.call_deferred(get_tree().get_nodes_in_group("Player")[0].inventory.ressources)
