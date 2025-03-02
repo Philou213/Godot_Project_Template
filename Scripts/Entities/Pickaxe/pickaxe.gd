@@ -95,8 +95,8 @@ func increase_mining() :
 	
 
 
-func _on_lantern_game_over() -> void:
-	is_dead = true
-
 func _on_inventory_shop_is_in_shop(isTrue: bool) -> void:
 	is_in_shop = isTrue
+
+func _on_game_over_ending_panel_visible() -> void:
+	is_dead = true
