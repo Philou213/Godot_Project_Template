@@ -36,7 +36,7 @@ func _on_body_entered(body):
 	if body is Player:
 		var lantern: Lantern = body.get_node("Lantern")
 		lantern.lose_light(damage)
-		SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/playerHit.ogg"),-4)
+		SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/playerHit.ogg"),2)
 		
 		dead()
 	
@@ -44,4 +44,12 @@ func _on_timeout():
 	dead()
 	
 func dead():
-	queue_free()
+	visible = false
+	var audio_player: AudioStreamPlayer2D = get_node_or_null("AudioStreamPlayer2D")
+	
+	if audio_player:
+		var tween := get_tree().create_tween()
+		tween.tween_property(audio_player, "volume_db", -20, 0.5) # Fade out over 0.5 seconds
+		tween.finished.connect(queue_free) # Wait until fade-out is done before freeing
+	else:
+		queue_free()
