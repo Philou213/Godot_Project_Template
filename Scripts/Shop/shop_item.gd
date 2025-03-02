@@ -54,6 +54,7 @@ func set_content():
 func _on_pressed() -> void:
 	check_if_can_buy(get_tree().get_nodes_in_group("Player")[0].inventory.ressources)
 	if !can_buy : return
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/button_click.ogg"),-10, 0.6)
 	create_tween().tween_property(self, "scale", Vector2(1.0, 1.0), 0)
 	_on_mouse_entered()
 	emit_signal("item_bought", items[currentItemIndex])
