@@ -26,7 +26,7 @@ func _process(delta):
 	
 	update_light()
 
-	if time_passed >= 1.0:
+	if time_passed >= 10.0:
 		time_passed = 0.0 
 
 func update_light():
@@ -37,9 +37,16 @@ func update_light():
 	var cam := get_viewport().get_camera_2d()
 	cam.zoom = Vector2(3,3).lerp(Vector2(1,1), eased_ratio)
 	cam.get_node("Static").modulate.a = lerp(0.3, 0.0, battery_ratio + 0.5)
+	
 
 	
 func lose_light(battery_lost: float):
 	current_battery -= battery_lost
 	max(current_battery, 0)
 	update_light()
+	
+func upgrade_battery(newBattery: LanternBatteryItem):
+	max_battery = newBattery.battery
+	
+func upgrade_range(newRange: LanternRangeItem):
+	max_light_scale = Vector2(newRange.range,newRange.range)

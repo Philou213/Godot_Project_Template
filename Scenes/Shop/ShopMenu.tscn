@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://diyfapdv6saeu"]
+[gd_scene load_steps=39 format=3 uid="uid://diyfapdv6saeu"]
 
 [ext_resource type="Script" path="res://Scripts/Shop/shop_menu.gd" id="1_tslf1"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_vpq6g"]
@@ -6,12 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://b70giwtwro1b8" path="res://Scenes/Shop/ShopItem.tscn" id="3_et2ej"]
 [ext_resource type="Script" path="res://Scripts/Resources/item.gd" id="4_r1qu7"]
 [ext_resource type="Resource" uid="uid://cp673q5d1nosh" path="res://Resources/iron_pickaxe.tres" id="5_0qfts"]
-[ext_resource type="Resource" uid="uid://c7ufoa0yunxi8" path="res://Resources/Flair.tres" id="5_ilsmg"]
 [ext_resource type="Resource" uid="uid://pl3hj0sc3u20" path="res://Resources/gold_pickaxe.tres" id="6_5ql2w"]
 [ext_resource type="Script" path="res://Scripts/Resources/Lantern_Battery.gd" id="8_n7nge"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceRequired.gd" id="9_8uw86"]
 [ext_resource type="Script" path="res://Scripts/Resources/Lantern_Range.gd" id="9_m47xw"]
 [ext_resource type="Script" path="res://Scripts/Resources/miningRessourceContainer.gd" id="10_44iem"]
+[ext_resource type="Script" path="res://Scripts/Resources/Flare.gd" id="12_f8o1r"]
+[ext_resource type="Script" path="res://Scripts/Resources/Dynamite.gd" id="13_5o4xi"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_sevxu"]
 font = ExtResource("2_vpq6g")
@@ -118,6 +119,36 @@ name = "Hawk tuah 3"
 description = "Upgrade lantern's range"
 resourcesExport = SubResource("Resource_2b53n")
 
+[sub_resource type="Resource" id="Resource_06cmw"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 4
+
+[sub_resource type="Resource" id="Resource_gxi7e"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_06cmw")])
+
+[sub_resource type="Resource" id="Resource_y4sah"]
+script = ExtResource("12_f8o1r")
+name = "Flare"
+description = "Light it up"
+resourcesExport = SubResource("Resource_gxi7e")
+
+[sub_resource type="Resource" id="Resource_3cphg"]
+script = ExtResource("9_8uw86")
+resource_type = 2
+amount = 4
+
+[sub_resource type="Resource" id="Resource_xqot1"]
+script = ExtResource("10_44iem")
+resourcesExport = Array[ExtResource("9_8uw86")]([SubResource("Resource_3cphg")])
+
+[sub_resource type="Resource" id="Resource_jquy8"]
+script = ExtResource("13_5o4xi")
+name = "Dynamite"
+description = "Im gonna blow"
+resourcesExport = SubResource("Resource_xqot1")
+
 [node name="ShopMenu" type="CanvasLayer"]
 
 [node name="ShopMenu" type="Control" parent="."]
@@ -169,7 +200,11 @@ items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_a4ee2"), SubResourc
 
 [node name="Flare" parent="ShopMenu/ItemsContainer" instance=ExtResource("3_et2ej")]
 layout_mode = 2
-items = Array[ExtResource("4_r1qu7")]([ExtResource("5_ilsmg")])
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_y4sah")])
+
+[node name="Dynamite" parent="ShopMenu/ItemsContainer" instance=ExtResource("3_et2ej")]
+layout_mode = 2
+items = Array[ExtResource("4_r1qu7")]([SubResource("Resource_jquy8")])
 
 [node name="ResourcesContainer" type="GridContainer" parent="ShopMenu"]
 layout_mode = 0
