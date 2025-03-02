@@ -38,7 +38,7 @@ func generate_map():
 		if x % 10 == 0 :
 			await get_tree().physics_frame
 			loading_screen.set_progress((float(x) / float(noise_map.width)) * 100.0)
-	await set_cells_terrain_connect_chunked(cells_to_set)
+	#await set_cells_terrain_connect_chunked(cells_to_set)
 	loading_screen.visible = false
 	player.process_mode = Node.PROCESS_MODE_INHERIT
 	var mining_indicator = get_tree().get_nodes_in_group("Player")[0].pickaxe.mining_indicator
