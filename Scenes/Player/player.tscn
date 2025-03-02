@@ -1,11 +1,12 @@
-[gd_scene load_steps=13 format=3 uid="uid://oeykd2ymkrp5"]
+[gd_scene load_steps=14 format=3 uid="uid://oeykd2ymkrp5"]
 
 [ext_resource type="Script" path="res://Scripts/Entities/Player/player.gd" id="1_31iqd"]
 [ext_resource type="Texture2D" uid="uid://0cnl5ilotori" path="res://Assets/Sprites/player.png" id="2_khv4p"]
 [ext_resource type="PackedScene" uid="uid://dfxuxaabv5wph" path="res://Scenes/Pickaxe/pickaxe.tscn" id="3_ju4n8"]
 [ext_resource type="PackedScene" uid="uid://u6n7ehanj152" path="res://Scenes/lantern/lantern.tscn" id="4_si8rs"]
 [ext_resource type="Script" path="res://Scripts/Entities/Player/Inventory.gd" id="5_nlhjb"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/recent_resource_notifier.tscn" id="6_2k18u"]
+[ext_resource type="PackedScene" uid="uid://dt3qv14pnvhnk" path="res://Scenes/Player/recent_resource_notifier.tscn" id="6_2k18u"]
+[ext_resource type="Script" path="res://Scripts/UI/item_chosen_overlay.gd" id="7_admi3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0s76c"]
 radius = 4.0
@@ -126,4 +127,15 @@ position = Vector2(-25, -50)
 texture = SubResource("GradientTexture2D_gpyhu")
 offset = Vector2(25, 0)
 
+[node name="ItemChosen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -77)
+texture = ExtResource("2_khv4p")
+script = ExtResource("7_admi3")
+
+[node name="Timer" type="Timer" parent="ItemChosen"]
+one_shot = true
+
 [connection signal="timeout" from="Stamina_Cooldown" to="." method="_on_stamina_cooldown_timeout"]
+[connection signal="visibility_changed" from="ItemChosen" to="ItemChosen" method="_on_visibility_changed"]
+[connection signal="timeout" from="ItemChosen/Timer" to="ItemChosen" method="_on_timer_timeout"]
