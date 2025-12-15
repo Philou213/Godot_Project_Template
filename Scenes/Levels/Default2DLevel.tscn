@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqpllpttx4007"]
+
+[ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_gxnw2"]
+
+[node name="Default2dLevel" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D"]
+
+[node name="PauseMenu" parent="Camera2D/CanvasLayer" instance=ExtResource("1_gxnw2")]
+visible = false

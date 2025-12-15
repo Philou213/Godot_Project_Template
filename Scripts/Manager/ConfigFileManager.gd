@@ -1,7 +1,6 @@
-extends Node
 class_name ConfigFileManager
 
-var configFile = ConfigFile.new()
+static var configFile = ConfigFile.new()
 const SETTINGS_FILE_PATH = "user://settings.ini"
 
 const VIDEO = "video"
@@ -13,7 +12,7 @@ const MASTER_VOLUME = "masterVolume"
 const MUSIC_VOLUME = "musicVolume"
 const SFX_VOLUME = "sfxVolume"
 
-const DEFAULT_FULLSCREEN = DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+const DEFAULT_FULLSCREEN = DisplayServer.WINDOW_MODE_FULLSCREEN
 const DEFAULT_VSYNC = DisplayServer.VSYNC_DISABLED
 
 const DEFAULT_MASTER_VOLUME = 1
@@ -21,7 +20,7 @@ const DEFAULT_MUSIC_VOLUME = 1
 const DEFAULT_SFX_VOLUME = 1
 
 
-var config_template = {
+static var config_template = {
 	VIDEO: {
 		FULLSCREEN: DEFAULT_FULLSCREEN,
 		VSYNC: DEFAULT_VSYNC
@@ -33,7 +32,10 @@ var config_template = {
 	}
 }
 
-func _load_config():
+static func _init() -> void:
+	_load_config()
+
+static func _load_config():
 	if !FileAccess.file_exists(SETTINGS_FILE_PATH):
 		_init_config()
 	else:
@@ -42,18 +44,16 @@ func _load_config():
 	_apply_config()
 		
 #Apply config values to the game
-func _apply_config():
-	var settings = SubSystemManager.get_settings_manager()
-
-	settings._update_display_mode(configFile.get_value(VIDEO,FULLSCREEN),false)
-	settings._update_Vsync_mode(configFile.get_value(VIDEO,VSYNC),false)
+static func _apply_config():
+	SettingsManager._update_display_mode(configFile.get_value(VIDEO,FULLSCREEN),false)
+	SettingsManager._update_Vsync_mode(configFile.get_value(VIDEO,VSYNC),false)
 	
-	settings._update_master_volume(configFile.get_value(AUDIO,MASTER_VOLUME),false)
-	settings._update_music_volume(configFile.get_value(AUDIO,MUSIC_VOLUME),false)
-	settings._update_sfx_volume(configFile.get_value(AUDIO,SFX_VOLUME),false)
+	SettingsManager._update_master_volume(configFile.get_value(AUDIO,MASTER_VOLUME),false)
+	SettingsManager._update_music_volume(configFile.get_value(AUDIO,MUSIC_VOLUME),false)
+	SettingsManager._update_sfx_volume(configFile.get_value(AUDIO,SFX_VOLUME),false)
 		
 #Create the config file at first launch
-func _init_config():
+static func _init_config():
 	for section in config_template.keys():
 		for key in config_template[section].keys():
 			configFile.set_value(section, key, config_template[section][key])
@@ -61,7 +61,7 @@ func _init_config():
 	configFile.save(SETTINGS_FILE_PATH)
 		
 #Check if the config template is correct
-func _verify_config():
+static func _verify_config():
 	var is_config_updated = false
 
 	for section in config_template.keys():
@@ -75,22 +75,22 @@ func _verify_config():
 		configFile.save(SETTINGS_FILE_PATH)
 		print("Config file updated with missing values.")
 		
-func _save_fullscreen_mode(fullscreenMode : DisplayServer.WindowMode):
+static func _save_fullscreen_mode(fullscreenMode : DisplayServer.WindowMode):
 	configFile.set_value(VIDEO,FULLSCREEN, fullscreenMode)
 	configFile.save(SETTINGS_FILE_PATH)
 	
-func _save_vsync_mode(vsyncMode : DisplayServer.VSyncMode):
+static func _save_vsync_mode(vsyncMode : DisplayServer.VSyncMode):
 	configFile.set_value(VIDEO,VSYNC, vsyncMode)
 	configFile.save(SETTINGS_FILE_PATH)
 
-func _save_master_volume(volume : float):
+static func _save_master_volume(volume : float):
 	configFile.set_value(AUDIO,MASTER_VOLUME, volume)
 	configFile.save(SETTINGS_FILE_PATH)
 	
-func _save_music_volume(volume : float):
+static func _save_music_volume(volume : float):
 	configFile.set_value(AUDIO,MUSIC_VOLUME, volume)
 	configFile.save(SETTINGS_FILE_PATH)
 
-func _save_sfx_volume(volume : float):
+static func _save_sfx_volume(volume : float):
 	configFile.set_value(AUDIO,SFX_VOLUME, volume)
 	configFile.save(SETTINGS_FILE_PATH)

@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://b5ui348xrja2j"]
 
-[ext_resource type="Script" path="res://Scripts/Menu/credits.gd" id="1_jgnww"]
-[ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="2_m0gci"]
+[ext_resource type="Script" uid="uid://rpqa4y10ikcg" path="res://Scripts/credits.gd" id="1_jgnww"]
+[ext_resource type="Script" uid="uid://cq7cboq7cayw0" path="res://Scripts/Buttons/GamepadUI.gd" id="2_m0gci"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_yqpi3"]
 [ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="3_6aw2s"]
-[ext_resource type="Script" path="res://Scripts/UI/floating_ui.gd" id="3_xtxaf"]
-[ext_resource type="PackedScene" uid="uid://dwg5gvl6rrjeg" path="res://Scenes/Menus/Buttons/BackButton.tscn" id="5_degih"]
+[ext_resource type="Script" uid="uid://dma16kredqnfv" path="res://Scripts/floating_ui.gd" id="3_xtxaf"]
+[ext_resource type="PackedScene" uid="uid://dwg5gvl6rrjeg" path="res://Scenes/Menus/BackButton.tscn" id="5_degih"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_41kea"]
 font = ExtResource("2_yqpi3")
@@ -28,8 +28,6 @@ shadow_offset = Vector2(2, 2)
 [node name="Credits" type="Node2D"]
 script = ExtResource("1_jgnww")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-
 [node name="Credits" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
 layout_mode = 3
 anchors_preset = 8
@@ -37,6 +35,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = 1327.0
+offset_top = 661.0
+offset_right = 1327.0
+offset_bottom = 661.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.895, 1.895)
@@ -44,7 +46,7 @@ script = ExtResource("2_m0gci")
 FirstControl = NodePath("Back/Button")
 
 [node name="Title" type="Label" parent="Credits"]
-layout_mode = 2
+layout_mode = 0
 offset_left = -362.0
 offset_top = -306.0
 offset_right = -64.0
@@ -64,11 +66,11 @@ offset_bottom = -305.013
 
 [node name="Sounds" type="VBoxContainer" parent="Credits"]
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-offset_left = -584.697
-offset_top = 64.9077
-offset_right = 115.303
-offset_bottom = 543.908
+layout_mode = 0
+offset_left = -280.739
+offset_top = 24.8021
+offset_right = 419.261
+offset_bottom = 503.802
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 script = ExtResource("3_xtxaf")
@@ -107,33 +109,13 @@ theme_override_font_sizes/font_size = 18
 text = "Impact sounds - Kenney"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer7" type="CenterContainer" parent="Credits/Sounds/Names"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer7"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "Rubbing Wooden sticks - NoisyRedFox"
-label_settings = ExtResource("3_6aw2s")
-
-[node name="CenterContainer8" type="CenterContainer" parent="Credits/Sounds/Names"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer8"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "2 Tallando madera - Checholio"
-label_settings = ExtResource("3_6aw2s")
-
 [node name="Music" type="VBoxContainer" parent="Credits"]
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-offset_left = 79.1557
-offset_top = -161.478
-offset_right = 709.155
-offset_bottom = -41.4778
+layout_mode = 0
+offset_left = -247.493
+offset_top = 220.58
+offset_right = 382.506
+offset_bottom = 340.581
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 script = ExtResource("3_xtxaf")
@@ -158,16 +140,16 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
-text = "Cozy - One man symphony"
+text = "Retro Dealership - Rhapsody"
 label_settings = ExtResource("3_6aw2s")
 
 [node name="Game" type="VBoxContainer" parent="Credits"]
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-offset_left = -541.953
-offset_top = -177.309
-offset_right = 88.0474
-offset_bottom = -12.3087
+layout_mode = 0
+offset_left = -261.741
+offset_top = -183.113
+offset_right = 368.259
+offset_bottom = -18.1131
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 script = ExtResource("3_xtxaf")
@@ -177,23 +159,13 @@ horizontal_speed = 0.5
 
 [node name="SubTitle2" type="Label" parent="Credits/Game"]
 layout_mode = 2
-text = "GAME_BY"
+text = "A Game By"
 label_settings = SubResource("LabelSettings_2sc2g")
 horizontal_alignment = 1
 
 [node name="Names2" type="VBoxContainer" parent="Credits/Game"]
 layout_mode = 2
 theme_override_constants/separation = 15
-
-[node name="CenterContainer" type="CenterContainer" parent="Credits/Game/Names2"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Game/Names2/CenterContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "Adam Maps"
-label_settings = ExtResource("3_6aw2s")
 
 [node name="CenterContainer2" type="CenterContainer" parent="Credits/Game/Names2"]
 layout_mode = 2
@@ -205,33 +177,13 @@ theme_override_font_sizes/font_size = 18
 text = "Philippe St-Laurent-Recoura"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer3" type="CenterContainer" parent="Credits/Game/Names2"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Game/Names2/CenterContainer3"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "Zachary Meunier"
-label_settings = ExtResource("3_6aw2s")
-
-[node name="CenterContainer4" type="CenterContainer" parent="Credits/Game/Names2"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Game/Names2/CenterContainer4"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "Chase Clayton"
-label_settings = ExtResource("3_6aw2s")
-
 [node name="Assets" type="VBoxContainer" parent="Credits"]
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-offset_left = 77.0449
-offset_top = 72.2955
-offset_right = 737.045
-offset_bottom = 551.296
+layout_mode = 0
+offset_left = -266.491
+offset_top = -92.3483
+offset_right = 393.509
+offset_bottom = 386.652
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 script = ExtResource("3_xtxaf")
@@ -256,7 +208,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
-text = "Main Artist - SpaceCadetAstrodite"
+text = "Kenney - Glyphs"
 label_settings = ExtResource("3_6aw2s")
 
 [node name="CenterContainer4" type="CenterContainer" parent="Credits/Assets/Names"]
@@ -277,7 +229,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
-text = "Sci-fi lab - Foozle"
+text = "Google font - Press Start Font"
 label_settings = ExtResource("3_6aw2s")
 
 [node name="CenterContainer7" type="CenterContainer" parent="Credits/Assets/Names"]
@@ -291,23 +243,13 @@ theme_override_font_sizes/font_size = 18
 text = "Pirate bomb - Pixel frog"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer8" type="CenterContainer" parent="Credits/Assets/Names"]
-layout_mode = 2
-
-[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer8"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_yqpi3")
-theme_override_font_sizes/font_size = 18
-text = "Kings and pigs - Pixel frog"
-label_settings = ExtResource("3_6aw2s")
-
 [node name="GameEngine" type="VBoxContainer" parent="Credits"]
 custom_minimum_size = Vector2(256, 0)
-layout_mode = 2
-offset_left = -256.992
-offset_top = 285.488
-offset_right = 403.008
-offset_bottom = 764.489
+layout_mode = 0
+offset_left = -265.435
+offset_top = 342.48
+offset_right = 394.565
+offset_bottom = 821.481
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 script = ExtResource("3_xtxaf")
@@ -317,7 +259,7 @@ horizontal_speed = 0.5
 
 [node name="SubTitle" type="Label" parent="Credits/GameEngine"]
 layout_mode = 2
-text = "GAME_ENGINE"
+text = "Made in Godot Engine"
 label_settings = ExtResource("3_6aw2s")
 horizontal_alignment = 1
 

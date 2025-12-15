@@ -2,4 +2,4 @@ extends ButtonScript
 
 func _on_pressed() -> void:
 	super()
-	SubSystemManager.get_scene_manager().load_credits_menu()
+	SceneManager.load_credits_menu()

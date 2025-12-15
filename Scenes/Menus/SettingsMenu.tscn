@@ -1,18 +1,18 @@
-[gd_scene load_steps=17 format=3 uid="uid://dbl6sigulrew8"]
+[gd_scene load_steps=18 format=3 uid="uid://dbl6sigulrew8"]
 
-[ext_resource type="Script" path="res://Scripts/Buttons/GamepadUI.gd" id="1_f2mn3"]
+[ext_resource type="Script" uid="uid://cq7cboq7cayw0" path="res://Scripts/Buttons/GamepadUI.gd" id="1_f2mn3"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_clsxa"]
-[ext_resource type="Script" path="res://Scripts/UI/floating_ui.gd" id="3_jponv"]
-[ext_resource type="PackedScene" uid="uid://dwg5gvl6rrjeg" path="res://Scenes/Menus/Buttons/BackButton.tscn" id="4_4ydkw"]
-[ext_resource type="Script" path="res://Scripts/Menu/settings_menu.gd" id="5_a5ffe"]
-[ext_resource type="Script" path="res://Scripts/UI/floating_section.gd" id="6_oeq6h"]
+[ext_resource type="Script" uid="uid://dma16kredqnfv" path="res://Scripts/floating_ui.gd" id="3_jponv"]
+[ext_resource type="PackedScene" uid="uid://dwg5gvl6rrjeg" path="res://Scenes/Menus/BackButton.tscn" id="4_4ydkw"]
+[ext_resource type="Script" uid="uid://4hp2gv8hlsue" path="res://Scripts/settings_menu.gd" id="5_a5ffe"]
+[ext_resource type="Script" uid="uid://bqqupisq6shwj" path="res://Scripts/floating_section.gd" id="6_oeq6h"]
 [ext_resource type="LabelSettings" uid="uid://cw355ejs16c6d" path="res://Assets/Fonts/label_settings.tres" id="7_snvv8"]
-[ext_resource type="Script" path="res://Scripts/Menu/SettingsTab.gd" id="8_uraa8"]
-[ext_resource type="Texture2D" uid="uid://c8xwe1haxe6yd" path="res://Assets/Sprites/Glyphs/GamepadLB.tres" id="9_rvsk0"]
-[ext_resource type="Script" path="res://Scripts/Buttons/Menu_tabs_button.gd" id="9_w6sgq"]
-[ext_resource type="Script" path="res://Scripts/Buttons/settings_parameter_btn.gd" id="9_xieh2"]
-[ext_resource type="Script" path="res://Scripts/Buttons/options_btn.gd" id="9_ytaa6"]
-[ext_resource type="Texture2D" uid="uid://cyo8gub1wlnwm" path="res://Assets/Sprites/Glyphs/GamepadRB.tres" id="10_c1hai"]
+[ext_resource type="Script" uid="uid://45mdjew0u1uj" path="res://Scripts/SettingsTab.gd" id="8_uraa8"]
+[ext_resource type="Texture2D" uid="uid://c8xwe1haxe6yd" path="res://Assets/Sprites/Glyphs/NINTENDO/GamepadLB.tres" id="9_rvsk0"]
+[ext_resource type="Script" uid="uid://cig5dj5u838s3" path="res://Scripts/Menu_tabs_button.gd" id="9_w6sgq"]
+[ext_resource type="Script" uid="uid://spxhbbc7866n" path="res://Scripts/Buttons/settings_parameter_btn.gd" id="9_xieh2"]
+[ext_resource type="Script" uid="uid://cqmp2awys3bpx" path="res://Scripts/Buttons/options_btn.gd" id="9_ytaa6"]
+[ext_resource type="Texture2D" uid="uid://cyo8gub1wlnwm" path="res://Assets/Sprites/Glyphs/NINTENDO/GamepadRB.tres" id="10_c1hai"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lwssg"]
 font = ExtResource("2_clsxa")
@@ -22,6 +22,8 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 15
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wjbr7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_3tyqm"]
 font = ExtResource("2_clsxa")
@@ -44,16 +46,14 @@ shadow_offset = Vector2(2, 2)
 [node name="Settings" type="Node2D"]
 z_index = 15
 
-[node name="Camera2D" type="Camera2D" parent="."]
-
 [node name="Settings" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
 layout_mode = 3
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1136.0
-offset_top = -564.0
-offset_right = -1136.0
-offset_bottom = -564.0
+offset_left = 146.0
+offset_top = 171.0
+offset_right = 146.0
+offset_bottom = 171.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -61,7 +61,7 @@ script = ExtResource("1_f2mn3")
 FirstControl = NodePath("TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox")
 
 [node name="Title" type="Label" parent="Settings"]
-layout_mode = 2
+layout_mode = 0
 offset_left = 309.0
 offset_top = -15.5
 offset_right = 830.0
@@ -80,6 +80,7 @@ vertical_alignment = 1
 script = ExtResource("3_jponv")
 
 [node name="Back" parent="Settings" instance=ExtResource("4_4ydkw")]
+layout_mode = 0
 offset_left = -69.0
 offset_top = -33.5
 offset_right = -69.0
@@ -87,18 +88,20 @@ offset_bottom = -33.5
 pivot_offset = Vector2(118, 21.5)
 
 [node name="TabContainer" type="TabContainer" parent="Settings"]
-custom_minimum_size = Vector2(800, 500)
+custom_minimum_size = Vector2(800, 300)
 layout_mode = 0
 offset_left = 170.5
 offset_top = 111.5
 offset_right = 970.5
-offset_bottom = 611.5
+offset_bottom = 561.5
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("2_clsxa")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wjbr7")
 tab_alignment = 1
 current_tab = 0
 tab_focus_mode = 0
 script = ExtResource("5_a5ffe")
+popupItemFont = ExtResource("2_clsxa")
 
 [node name="VIDEO" type="MarginContainer" parent="Settings/TabContainer"]
 layout_mode = 2
@@ -176,6 +179,7 @@ layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("2_clsxa")
+allow_reselect = true
 script = ExtResource("9_ytaa6")
 
 [node name="AUDIO" type="MarginContainer" parent="Settings/TabContainer"]

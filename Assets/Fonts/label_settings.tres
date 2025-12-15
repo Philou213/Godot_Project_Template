@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_pbsfd"]
 
 [resource]
+resource_local_to_scene = true
 font = ExtResource("1_pbsfd")
 font_size = 20
 outline_size = 5
