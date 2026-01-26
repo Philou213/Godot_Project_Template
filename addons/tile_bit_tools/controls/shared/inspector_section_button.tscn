@@ -4,9 +4,9 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mwoex"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kmslc"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e3ufk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kmslc"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lkr7c"]
 
@@ -18,8 +18,8 @@ anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_mwoex")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_kmslc")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_e3ufk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kmslc")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_lkr7c")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bxs77")
 toggle_mode = true

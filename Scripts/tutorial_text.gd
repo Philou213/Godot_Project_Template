@@ -1,4 +1,4 @@
-extends FloatingUI
+extends RichTextLabel
 class_name TutorialText
 
 var default_text : String
@@ -6,7 +6,6 @@ var default_text : String
 @export_multiline var mouse_and_keyboard_input := "[img=400][/img]"
 
 func _ready() -> void:
-	super._ready()
 	default_text = self.text
 	InputManager.on_input_type_changed.connect(_on_input_type_changed)
 	_set_text(InputManager.current_input_type, InputManager._get_gamepad_type(InputManager.current_gamepad_type))

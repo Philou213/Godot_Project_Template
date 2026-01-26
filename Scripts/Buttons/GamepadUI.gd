@@ -58,7 +58,8 @@ func _input(event):
 			#Set focus on first control
 			if last_focus_control:
 				_disable_controls_focus_neighbors(last_focus_control)
-				last_focus_control.grab_focus()
+				if last_focus_control.focus_mode != FOCUS_NONE:
+					last_focus_control.grab_focus()
 		#Second key input
 		elif last_focus_control and last_focus_control.has_focus():
 				#Allows inputs navigation
@@ -66,7 +67,8 @@ func _input(event):
 		if get_viewport().gui_get_focus_owner() == null :
 			if last_focus_control:
 				_disable_controls_focus_neighbors(last_focus_control)
-				last_focus_control.grab_focus()
+				if last_focus_control.focus_mode != FOCUS_NONE:
+					last_focus_control.grab_focus()
 			
 func _set_inputs_focus_mode(mode : Control.FocusMode):
 	for input in Inputs:

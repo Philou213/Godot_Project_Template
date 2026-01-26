@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bmeakpsuy73no" path="res://addons/tile_bit_tools/controls/tbt_plugin_control/popups/edit_template_dialog.gd" id="2_bgxlq"]
 
 [node name="EditTemplateDialog" instance=ExtResource("1_5jw1t")]
+transparent_bg = true
 title = "Edit Terrain Template"
 visible = false
 script = ExtResource("2_bgxlq")

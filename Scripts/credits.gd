@@ -3,7 +3,7 @@ var can_exit := true
 
 func _ready() -> void:
 	if get_tree().current_scene == self :
-		SceneManager.load_credits_menu.call_deferred(Vector2.ZERO)
+		SceneManager.load_credits_menu.call_deferred()
 		queue_free()
 
 func _on_back_pressed() -> void:

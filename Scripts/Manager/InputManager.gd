@@ -23,7 +23,7 @@ enum GAMEPAD_TYPE {
 func _input(event: InputEvent) -> void:
 	_set_new_input_type(event)
 		
-static func _set_new_input_type(event: InputEvent) :
+func _set_new_input_type(event: InputEvent) :
 	var new_input_type : INPUT_TYPE = current_input_type
 	var new_gamepad_type : GAMEPAD_TYPE = current_gamepad_type
 	
@@ -36,13 +36,13 @@ static func _set_new_input_type(event: InputEvent) :
 		
 	# Emit signal if the input type has changed
 	if new_input_type != current_input_type || new_gamepad_type != current_gamepad_type:	
-		InputManager.emit_signal("on_input_type_changed", new_input_type, new_gamepad_type)
+		on_input_type_changed.emit(new_input_type,new_gamepad_type)
 	
 	# Save the new values
 	current_input_type = new_input_type
 
 # Returns the actual gamepad type based on connected devices or a manual setting
-static func _get_gamepad_type(gamepad_type : GAMEPAD_TYPE) -> GAMEPAD_TYPE:
+func _get_gamepad_type(gamepad_type : GAMEPAD_TYPE) -> GAMEPAD_TYPE:
 	# Get the automatic gamepad type (Check for the first gamepad's type
 	if gamepad_type == GAMEPAD_TYPE.AUTOMATIC :
 		var connected_devices = Input.get_connected_joypads()
@@ -58,16 +58,16 @@ static func _get_gamepad_type(gamepad_type : GAMEPAD_TYPE) -> GAMEPAD_TYPE:
 	else : return gamepad_type
 	
 # Custom setter for the gamepad type
-static func set_gamepad_type(gamepad_type_index : int) -> void:
+func set_gamepad_type(gamepad_type_index : int) -> void:
 	# Get the schema (useful if automatic)
 	var new_gamepad_type = _get_gamepad_type(gamepad_type_index)
 	
 	# Set to the value chosen by the player
-	current_gamepad_type = gamepad_type_index
+	current_gamepad_type = gamepad_type_index as GAMEPAD_TYPE
 	
 	# Emit signal if using gamepad
 	if current_input_type == INPUT_TYPE.GAMEPAD:
 		InputManager.emit_signal("on_input_type_changed", current_input_type, new_gamepad_type)
 		
-static func is_using_mouse() -> bool :
+func is_using_mouse() -> bool :
 	return current_input_type == INPUT_TYPE.KEYBOARD

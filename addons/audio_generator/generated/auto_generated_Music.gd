@@ -6,5 +6,5 @@ enum Track {
 }
 
 static var Audio_Dictionnary = {
-	Track.MUSIC: preload("res://Assets/Music/Music.mp3")
+	Track.MUSIC: preload("res://Assets/Music//Music.mp3")
 }

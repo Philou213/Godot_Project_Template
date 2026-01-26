@@ -2,14 +2,13 @@ extends Control
 class_name PauseMenu
 
 @onready var blur: ColorRect = $Blur
-@onready var super_container: GamepadUI = $SuperContainer
+@onready var super_container: GamepadUI = $Container
 
 var is_opened := false
 	
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause") and get_parent().get_parent().is_visible_in_tree():
 		toggle_pause_menu(!is_opened)
-
 		
 func toggle_pause_menu(toggled_on : bool):
 	is_opened = toggled_on

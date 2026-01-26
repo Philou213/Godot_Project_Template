@@ -40,6 +40,7 @@ script = ExtResource("6_mie0u")
 anchors_preset = 0
 
 [node name="SaveTemplateDialog" parent="SaveDialogContainer" instance=ExtResource("3_p4ion")]
+transparent_bg = true
 visible = false
 theme_override_styles/embedded_border = SubResource("StyleBoxFlat_3by6e")
 
@@ -47,4 +48,5 @@ theme_override_styles/embedded_border = SubResource("StyleBoxFlat_3by6e")
 anchors_preset = 0
 
 [node name="EditTemplateDialog" parent="EditDialogContainer" instance=ExtResource("4_qymya")]
+transparent_bg = true
 theme_override_styles/embedded_border = SubResource("StyleBoxFlat_3by6e")

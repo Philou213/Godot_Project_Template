@@ -1,6 +1,6 @@
 extends Node2D
 
-const GAME = preload("res://Scenes/Levels/Default2DLevel.tscn")
+const GAME = preload("res://Scenes/Levels/GameScene.tscn")
 const CREDITS = preload("res://Scenes/Menus/Credits.tscn")
 const MAIN_MENU = preload("res://Scenes/Menus/MainMenu.tscn")
 const SETTINGS = preload("res://Scenes/Menus/SettingsMenu.tscn")

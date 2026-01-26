@@ -11,6 +11,6 @@ func _input(_event: InputEvent) -> void:
 		show_main_menu()
 
 func show_main_menu():
-	MusicManager.fade_music_in(MusicData.Track.MUSIC, 1)
+	#MusicManager.fade_music_in(MusicData.Track.MUSIC, 1)
 	SceneManager.load_main_menu()
 	queue_free()

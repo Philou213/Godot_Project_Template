@@ -99,7 +99,7 @@ mouse_filter = 2
 
 [node name="BackPanel" type="Panel" parent="ExpandedControls" groups=["TBTPreviewPanelBackground"]]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 186)
+custom_minimum_size = Vector2(0, 726)
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

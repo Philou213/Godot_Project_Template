@@ -62,7 +62,7 @@ func _ready() -> void:
 	get_tab_bar().mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	
 	if get_tree().current_scene == get_parent().get_parent() :
-		SceneManager.load_settings_menu.call_deferred(Vector2.ZERO)
+		SceneManager.load_settings_menu.call_deferred()
 		get_parent().get_parent().queue_free()
 		return
 	
