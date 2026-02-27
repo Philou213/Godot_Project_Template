@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="CodeGameJam2026"
+config/name="ProjectTemplate"
 config/description="No Description"
 config/version="1.0.0"
 run/main_scene="uid://5lbvsi7rf7ae"

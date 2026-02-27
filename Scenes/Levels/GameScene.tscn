@@ -2,12 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dh4cjxs7i6o8c" path="res://Scenes/Menus/PauseMenu.tscn" id="1_vhuc7"]
 
-[node name="Default2dLevel" type="Node2D" unique_id=1583536412]
+[node name="GameScene" type="Node2D" unique_id=312482986]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=762922538]
-anchor_mode = 0
+[node name="Camera2D" type="Camera2D" parent="." unique_id=452438665]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1120083378]
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=367893916]
 
-[node name="PauseMenu" parent="Camera2D/CanvasLayer" unique_id=1186259566 instance=ExtResource("1_vhuc7")]
+[node name="PauseMenu" parent="Camera2D/CanvasLayer" unique_id=2079383494 instance=ExtResource("1_vhuc7")]
 visible = false

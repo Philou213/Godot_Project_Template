@@ -54,7 +54,7 @@ func find_focusable(node: Node) -> Control:
 	return null  # Return null if no focusable node is found
 	
 func _on_tab_changed(_tab: int) -> void:
-	SoundManager.play_sound(SFXData.Track.TRANSITION, 0)
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/transition.wav"), 0)
 	update_focus()
 	
 ##############################################################################
@@ -69,7 +69,7 @@ func _ready() -> void:
 	
 #Fullscreen------------------------
 func _update_fullscreen_mode():
-	var fullscreen = SettingsManager._get_display_mode()
+	var fullscreen = SubSystemManager.get_settings_manager()._get_display_mode()
 	
 	if (fullscreen == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN):
 		fullscreenCheckbox.button_pressed = true
@@ -93,7 +93,7 @@ func addVsyncs():
 	_select_vsync_mode()
 	
 func _select_vsync_mode():
-	var currentVsync = SettingsManager._get_vsync_mode()
+	var currentVsync = SubSystemManager.get_settings_manager()._get_vsync_mode()
 	# Iterate through the items in the OptionButton
 	for i in range(vsyncSlider.item_count):
 		if vsyncSlider.get_item_id(i) == currentVsync:
@@ -102,49 +102,49 @@ func _select_vsync_mode():
 
 #Audio----------------------		
 func update_volume_sliders():
-	masterSlider.value = SettingsManager.masterVolume
-	musicSlider.value = SettingsManager.musicVolume
-	sfxSlider.value = SettingsManager.sfxVolume
+	masterSlider.value = SubSystemManager.get_settings_manager().masterVolume
+	musicSlider.value = SubSystemManager.get_settings_manager().musicVolume
+	sfxSlider.value = SubSystemManager.get_settings_manager().sfxVolume
 
 func _on_vsync_slider_item_selected(index: int) -> void:
 	var itemText = vsyncSlider.get_item_text(index)
 	var vsyncmode = vsyncModePossible[itemText]
-	SettingsManager._update_Vsync_mode(vsyncmode[0])	
+	SubSystemManager.get_settings_manager()._update_Vsync_mode(vsyncmode[0])	
 
 func _on_master_slider_value_changed(value: float) -> void:
-	SettingsManager._update_master_volume(value)
+	SubSystemManager.get_settings_manager()._update_master_volume(value)
 
 
 func _on_music_slider_value_changed(value: float) -> void:
-	SettingsManager._update_music_volume(value)
+	SubSystemManager.get_settings_manager()._update_music_volume(value)
 
 
 func _on_sfx_slider_value_changed(value: float) -> void:
-	SettingsManager._update_sfx_volume(value)
+	SubSystemManager.get_settings_manager()._update_sfx_volume(value)
 
 
 func _on_sfx_slider_drag_ended(_value_changed: bool) -> void:
-	SoundManager.play_sound(SFXData.Track.BUTTON_CLICK, -8, 1)
+	SubSystemManager.get_sound_manager().play_sound(preload("res://Assets/Sounds/button_click.ogg"), -8, 1)
 
 
 func _on_fullscreen_check_box_toggled(toggled_on: bool) -> void:
 	if (toggled_on):
-		SettingsManager._update_display_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+		SubSystemManager.get_settings_manager()._update_display_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	else:
-		SettingsManager._update_display_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+		SubSystemManager.get_settings_manager()._update_display_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
 	
 func _on_back_pressed() -> void:
 	if restore_on_exit :
 		if !exiting :
-			SceneManager.load_previous_scene()
+			SubSystemManager.get_scene_manager().load_previous_scene()
 			exiting = true
 	else :
-		if !exiting and await SceneManager.load_main_menu() :
+		if !exiting and await SubSystemManager.get_scene_manager().load_main_menu() :
 			exiting = true
 
 
 func _on_tab_hovered():
-	CursorManager.set_mouse_cursor(CursorManager.CursorType.CLICK)
+	SubSystemManager.get_cursor_manager().set_mouse_cursor(CursorManager.CursorType.CLICK)
 
 func _on_tab_unhovered():
-	CursorManager.set_mouse_cursor(CursorManager.CursorType.NORMAL)
+	SubSystemManager.get_cursor_manager().set_mouse_cursor(CursorManager.CursorType.NORMAL)

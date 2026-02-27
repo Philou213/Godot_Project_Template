@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dh4cjxs7i6o8c"]
+[gd_scene load_steps=7 format=3 uid="uid://dh4cjxs7i6o8c"]
 
 [ext_resource type="Script" uid="uid://cu4wbcc2qn18p" path="res://Scripts/Buttons/pause_menu.gd" id="1_87pjb"]
 [ext_resource type="Script" uid="uid://cq7cboq7cayw0" path="res://Scripts/Buttons/GamepadUI.gd" id="2_gauam"]
@@ -15,26 +15,6 @@ shadow_size = 20
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
-[sub_resource type="LabelSettings" id="LabelSettings_cvc81"]
-resource_local_to_scene = true
-font = ExtResource("11_wn772")
-font_size = 20
-outline_size = 5
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 5
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(2, 2)
-
-[sub_resource type="LabelSettings" id="LabelSettings_x6o4q"]
-resource_local_to_scene = true
-font = ExtResource("11_wn772")
-font_size = 20
-outline_size = 5
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 5
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(2, 2)
-
 [sub_resource type="LabelSettings" id="LabelSettings_atuhp"]
 resource_local_to_scene = true
 font = ExtResource("11_wn772")
@@ -45,7 +25,7 @@ shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
-[node name="PauseMenu" type="Control" unique_id=918023866]
+[node name="PauseMenu" type="Control"]
 process_mode = 3
 z_index = 100
 layout_mode = 3
@@ -56,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_87pjb")
 
-[node name="Blur" type="ColorRect" parent="." unique_id=1019133759]
+[node name="Blur" type="ColorRect" parent="."]
 modulate = Color(0, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -65,7 +45,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Container" type="Control" parent="." unique_id=1373981857 node_paths=PackedStringArray("FirstControl")]
+[node name="Container" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
 process_mode = 2
 anchors_preset = 0
 offset_left = 1209.0
@@ -75,7 +55,7 @@ offset_bottom = 353.0
 script = ExtResource("2_gauam")
 FirstControl = NodePath("VBoxContainer/Resume")
 
-[node name="Piece" type="Control" parent="Container" unique_id=1361492966]
+[node name="Piece" type="Control" parent="Container"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -88,7 +68,7 @@ grow_horizontal = 2
 scale = Vector2(0.75, 0.75)
 pivot_offset = Vector2(0.5, 0.5)
 
-[node name="Label" type="Label" parent="Container/Piece" unique_id=1379276158]
+[node name="Label" type="Label" parent="Container/Piece"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,7 +80,7 @@ label_settings = SubResource("LabelSettings_52or0")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=1991403685]
+[node name="VBoxContainer" type="VBoxContainer" parent="Container"]
 layout_mode = 0
 offset_left = -27.0
 offset_top = 217.0
@@ -108,25 +88,26 @@ offset_right = 204.0
 offset_bottom = 720.0
 theme_override_constants/separation = 20
 
-[node name="Resume" parent="Container/VBoxContainer" unique_id=2084549902 instance=ExtResource("3_x6o4q")]
+[node name="Resume" parent="Container/VBoxContainer" instance=ExtResource("3_x6o4q")]
 layout_mode = 2
 focus_mode = 2
 
 [node name="Label" parent="Container/VBoxContainer/Resume" index="0"]
 text = "Resume
 "
-label_settings = SubResource("LabelSettings_cvc81")
+label_settings = SubResource("LabelSettings_atuhp")
 
-[node name="Settings" parent="Container/VBoxContainer" unique_id=1063310438 instance=ExtResource("3_x6o4q")]
+[node name="Settings" parent="Container/VBoxContainer" instance=ExtResource("3_x6o4q")]
+visible = false
 layout_mode = 2
 focus_mode = 2
 
 [node name="Label" parent="Container/VBoxContainer/Settings" index="0"]
 text = "Settings
 "
-label_settings = SubResource("LabelSettings_x6o4q")
+label_settings = SubResource("LabelSettings_atuhp")
 
-[node name="Exit" parent="Container/VBoxContainer" unique_id=1857732047 instance=ExtResource("3_x6o4q")]
+[node name="Exit" parent="Container/VBoxContainer" instance=ExtResource("3_x6o4q")]
 layout_mode = 2
 focus_mode = 2
 

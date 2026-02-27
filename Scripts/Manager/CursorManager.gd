@@ -11,10 +11,10 @@ func _init() -> void:
 	init_mouse_cursors()
 
 var cursor_textures: Dictionary = {
-	CursorType.NORMAL: preload("res://Assets/Sprites/visor.tres"),
-	CursorType.FOCUS: preload("res://Assets/Sprites/visor.tres"),
-	CursorType.DRAG: preload("res://Assets/Sprites/visor.tres"),
-	CursorType.CLICK: preload("res://Assets/Sprites/visor.tres"),
+	#CursorType.NORMAL: preload("res://Assets/Sprites/visor.tres"),
+	#CursorType.FOCUS: preload("res://Assets/Sprites/visor.tres"),
+	#CursorType.DRAG: preload("res://Assets/Sprites/visor.tres"),
+	#CursorType.CLICK: preload("res://Assets/Sprites/visor.tres"),
 }
 
 func init_mouse_cursors():

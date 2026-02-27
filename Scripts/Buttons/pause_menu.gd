@@ -9,6 +9,7 @@ var is_opened := false
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause") and get_parent().get_parent().is_visible_in_tree():
 		toggle_pause_menu(!is_opened)
+
 		
 func toggle_pause_menu(toggled_on : bool):
 	is_opened = toggled_on

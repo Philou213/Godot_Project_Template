@@ -2,7 +2,7 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cefslntm5q10u"
+uid="uid://cqgt25fgtalfv"
 path="res://.godot/imported/transition.wav-32faaa4553a6dffebbe872015fb3ffd5.sample"
 
 [deps]
@@ -21,4 +21,4 @@ edit/normalize=false
 edit/loop_mode=0
 edit/loop_begin=0
 edit/loop_end=-1
-compress/mode=0
+compress/mode=2
