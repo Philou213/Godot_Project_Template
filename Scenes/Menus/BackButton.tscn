@@ -1,14 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://dwg5gvl6rrjeg"]
+[gd_scene format=3 uid="uid://dwg5gvl6rrjeg"]
 
 [ext_resource type="Script" uid="uid://dj66xipgdygm3" path="res://Scripts/Buttons/back_script.gd" id="3_binoc"]
 [ext_resource type="Texture2D" uid="uid://cexyw4bucmdps" path="res://Assets/Icons/back.svg" id="4_usqw1"]
 [ext_resource type="Texture2D" uid="uid://m2w4htec7827" path="res://Assets/Sprites/Glyphs/XBOX/GamepadB.tres" id="4_uvm42"]
 
-[node name="BackButton" type="Control"]
+[node name="BackButton" type="Control" unique_id=323531666]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="Button" type="TextureButton" parent="."]
+[node name="Button" type="TextureButton" parent="." unique_id=1264942975]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 4.0
@@ -19,7 +19,7 @@ mouse_default_cursor_shape = 2
 texture_normal = ExtResource("4_usqw1")
 script = ExtResource("3_binoc")
 
-[node name="GamepadIcon" type="TextureRect" parent="Button"]
+[node name="GamepadIcon" type="TextureRect" parent="Button" unique_id=2087299891]
 layout_mode = 0
 offset_left = 89.0
 offset_top = 29.0

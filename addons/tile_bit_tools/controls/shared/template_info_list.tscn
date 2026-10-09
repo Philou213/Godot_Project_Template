@@ -1,10 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://bscknm10ko78t"]
+[gd_scene format=3 uid="uid://bscknm10ko78t"]
 
 [ext_resource type="Script" uid="uid://doxry3qjp2dvn" path="res://addons/tile_bit_tools/controls/shared/template_info_list.gd" id="1_6r84n"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n7nl4"]
 
-[node name="TemplateInfoList" type="ItemList"]
+[node name="TemplateInfoList" type="ItemList" unique_id=1429318365]
 size_flags_horizontal = 3
 focus_mode = 0
 mouse_filter = 2

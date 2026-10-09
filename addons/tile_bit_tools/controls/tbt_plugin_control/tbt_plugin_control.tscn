@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bx6k2su2g3pj"]
+[gd_scene format=3 uid="uid://bx6k2su2g3pj"]
 
 [ext_resource type="Script" uid="uid://j7gfsp27r8ay" path="res://addons/tile_bit_tools/controls/tbt_plugin_control/tbt_plugin_control.gd" id="1_6xv2q"]
 [ext_resource type="Script" uid="uid://bkshe8ucmf11" path="res://addons/tile_bit_tools/controls/tbt_plugin_control/template_manager.gd" id="2_aj7pp"]
@@ -21,32 +21,29 @@ shadow_color = Color(0, 0, 0, 0.3)
 shadow_size = 8
 anti_aliasing = false
 
-[node name="TBTPlugin" type="Control"]
+[node name="TBTPlugin" type="Control" unique_id=2029794376]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_6xv2q")
 
-[node name="TemplateManager" type="Node" parent="."]
+[node name="TemplateManager" type="Node" parent="." unique_id=1364851856]
 script = ExtResource("2_aj7pp")
 
-[node name="TilesManager" type="Node" parent="."]
+[node name="TilesManager" type="Node" parent="." unique_id=1841920842]
 script = ExtResource("5_v5epd")
 
-[node name="ThemeUpdater" type="Control" parent="."]
+[node name="ThemeUpdater" type="Control" parent="." unique_id=569851531]
 anchors_preset = 0
 script = ExtResource("6_mie0u")
 
-[node name="SaveDialogContainer" type="Control" parent="."]
+[node name="SaveDialogContainer" type="Control" parent="." unique_id=1215599464]
 anchors_preset = 0
 
-[node name="SaveTemplateDialog" parent="SaveDialogContainer" instance=ExtResource("3_p4ion")]
-transparent_bg = true
-visible = false
+[node name="SaveTemplateDialog" parent="SaveDialogContainer" unique_id=547720630 instance=ExtResource("3_p4ion")]
 theme_override_styles/embedded_border = SubResource("StyleBoxFlat_3by6e")
 
-[node name="EditDialogContainer" type="Control" parent="."]
+[node name="EditDialogContainer" type="Control" parent="." unique_id=1672927098]
 anchors_preset = 0
 
-[node name="EditTemplateDialog" parent="EditDialogContainer" instance=ExtResource("4_qymya")]
-transparent_bg = true
+[node name="EditTemplateDialog" parent="EditDialogContainer" unique_id=126246064 instance=ExtResource("4_qymya")]
 theme_override_styles/embedded_border = SubResource("StyleBoxFlat_3by6e")

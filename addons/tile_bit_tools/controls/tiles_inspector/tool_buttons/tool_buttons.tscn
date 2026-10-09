@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b5nbqr8ah0ay2"]
+[gd_scene format=3 uid="uid://b5nbqr8ah0ay2"]
 
 [ext_resource type="Script" uid="uid://mvqmko82ls7u" path="res://addons/tile_bit_tools/controls/tiles_inspector/tool_buttons/tool_buttons.gd" id="1_8r32g"]
 [ext_resource type="Script" uid="uid://dd1yeweygbpfi" path="res://addons/tile_bit_tools/controls/shared/icon_button.gd" id="3_hprs6"]
 
-[node name="ToolButtons" type="HFlowContainer"]
+[node name="ToolButtons" type="HFlowContainer" unique_id=2036874917]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 149.0
@@ -12,7 +12,7 @@ theme_override_constants/h_separation = 16
 alignment = 1
 script = ExtResource("1_8r32g")
 
-[node name="FillButton" type="MenuButton" parent="." groups=["TBTToolButton"]]
+[node name="FillButton" type="MenuButton" parent="." unique_id=1245750140 groups=["TBTToolButton"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(123, 0)
 layout_mode = 2
@@ -25,7 +25,7 @@ alignment = 0
 script = ExtResource("3_hprs6")
 editor_name = "Bucket"
 
-[node name="BitButton" type="MenuButton" parent="." groups=["TBTToolButton"]]
+[node name="BitButton" type="MenuButton" parent="." unique_id=284564630 groups=["TBTToolButton"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(123, 0)
 layout_mode = 2
@@ -38,7 +38,7 @@ alignment = 0
 script = ExtResource("3_hprs6")
 editor_name = "EditKey"
 
-[node name="ClearButton" type="Button" parent="." groups=["TBTToolButton"]]
+[node name="ClearButton" type="Button" parent="." unique_id=1436372589 groups=["TBTToolButton"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4

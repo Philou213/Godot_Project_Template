@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bwhksm725kppf"]
+[gd_scene format=3 uid="uid://bwhksm725kppf"]
 
 [ext_resource type="Script" uid="uid://d3tvevaamwnra" path="res://Scripts/Manager/HudManager.gd" id="1_47kyg"]
 
-[node name="Hud" type="CanvasLayer"]
+[node name="Hud" type="CanvasLayer" unique_id=916197604]
 visible = false
 script = ExtResource("1_47kyg")

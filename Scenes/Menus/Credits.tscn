@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b5ui348xrja2j"]
+[gd_scene format=3 uid="uid://b5ui348xrja2j"]
 
 [ext_resource type="Script" uid="uid://rpqa4y10ikcg" path="res://Scripts/credits.gd" id="1_jgnww"]
 [ext_resource type="Script" uid="uid://cq7cboq7cayw0" path="res://Scripts/Buttons/GamepadUI.gd" id="2_m0gci"]
@@ -24,10 +24,10 @@ shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
-[node name="Credits" type="Node2D"]
+[node name="Credits" type="Node2D" unique_id=478124175]
 script = ExtResource("1_jgnww")
 
-[node name="Credits" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
+[node name="Credits" type="Control" parent="." unique_id=1078646932 node_paths=PackedStringArray("FirstControl")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,7 +44,7 @@ scale = Vector2(1.895, 1.895)
 script = ExtResource("2_m0gci")
 FirstControl = NodePath("Back/Button")
 
-[node name="Title" type="Label" parent="Credits"]
+[node name="Title" type="Label" parent="Credits" unique_id=1815191716]
 layout_mode = 0
 offset_left = -362.0
 offset_top = -306.0
@@ -55,14 +55,14 @@ text = "CREDITS"
 label_settings = ExtResource("3_6aw2s")
 horizontal_alignment = 1
 
-[node name="Back" parent="Credits" instance=ExtResource("5_degih")]
+[node name="Back" parent="Credits" unique_id=1043649291 instance=ExtResource("5_degih")]
 layout_mode = 1
 offset_left = -686.01587
 offset_top = -332.98154
 offset_right = -686.01587
 offset_bottom = -332.98154
 
-[node name="Sounds" type="VBoxContainer" parent="Credits"]
+[node name="Sounds" type="VBoxContainer" parent="Credits" unique_id=1609124486]
 visible = false
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 0
@@ -73,38 +73,38 @@ offset_bottom = 503.802
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 
-[node name="SubTitle" type="Label" parent="Credits/Sounds"]
+[node name="SubTitle" type="Label" parent="Credits/Sounds" unique_id=1767293795]
 layout_mode = 2
 text = "SOUND
 "
 label_settings = SubResource("LabelSettings_41kea")
 horizontal_alignment = 1
 
-[node name="Names" type="VBoxContainer" parent="Credits/Sounds"]
+[node name="Names" type="VBoxContainer" parent="Credits/Sounds" unique_id=1389789714]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="CenterContainer5" type="CenterContainer" parent="Credits/Sounds/Names"]
+[node name="CenterContainer5" type="CenterContainer" parent="Credits/Sounds/Names" unique_id=1712165620]
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer5"]
+[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer5" unique_id=1252468991]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Interface sounds - Kenney"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer6" type="CenterContainer" parent="Credits/Sounds/Names"]
+[node name="CenterContainer6" type="CenterContainer" parent="Credits/Sounds/Names" unique_id=1373954100]
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer6"]
+[node name="LinkButton" type="Label" parent="Credits/Sounds/Names/CenterContainer6" unique_id=534965202]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Impact sounds - Kenney"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="Music" type="VBoxContainer" parent="Credits"]
+[node name="Music" type="VBoxContainer" parent="Credits" unique_id=293208087]
 visible = false
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 0
@@ -115,27 +115,27 @@ offset_bottom = 340.581
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 
-[node name="SubTitle" type="Label" parent="Credits/Music"]
+[node name="SubTitle" type="Label" parent="Credits/Music" unique_id=151951029]
 layout_mode = 2
 text = "MUSIC"
 label_settings = SubResource("LabelSettings_41kea")
 horizontal_alignment = 1
 
-[node name="Names" type="VBoxContainer" parent="Credits/Music"]
+[node name="Names" type="VBoxContainer" parent="Credits/Music" unique_id=109322908]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="CenterContainer4" type="CenterContainer" parent="Credits/Music/Names"]
+[node name="CenterContainer4" type="CenterContainer" parent="Credits/Music/Names" unique_id=367450994]
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Music/Names/CenterContainer4"]
+[node name="LinkButton" type="Label" parent="Credits/Music/Names/CenterContainer4" unique_id=88612091]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Retro Dealership - Rhapsody"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="Game" type="VBoxContainer" parent="Credits"]
+[node name="Game" type="VBoxContainer" parent="Credits" unique_id=1970499393]
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -151,38 +151,38 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
 
-[node name="SubTitle2" type="Label" parent="Credits/Game"]
+[node name="SubTitle2" type="Label" parent="Credits/Game" unique_id=70233583]
 layout_mode = 2
 text = "A Game By"
 label_settings = SubResource("LabelSettings_2sc2g")
 horizontal_alignment = 1
 
-[node name="Names2" type="VBoxContainer" parent="Credits/Game"]
+[node name="Names2" type="VBoxContainer" parent="Credits/Game" unique_id=667899581]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Adam" type="Label" parent="Credits/Game/Names2"]
+[node name="Adam" type="Label" parent="Credits/Game/Names2" unique_id=1340896423]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 text = "Adam Maps"
 label_settings = ExtResource("3_6aw2s")
 horizontal_alignment = 1
 
-[node name="Philou" type="Label" parent="Credits/Game/Names2"]
+[node name="Philou" type="Label" parent="Credits/Game/Names2" unique_id=332886726]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 text = "Philippe St-Laurent-Recoura"
 label_settings = ExtResource("3_6aw2s")
 horizontal_alignment = 1
 
-[node name="Back" type="Label" parent="Credits/Game/Names2"]
+[node name="Back" type="Label" parent="Credits/Game/Names2" unique_id=1488158965]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 text = "Zachary Meunier"
 label_settings = ExtResource("3_6aw2s")
 horizontal_alignment = 1
 
-[node name="Assets" type="VBoxContainer" parent="Credits"]
+[node name="Assets" type="VBoxContainer" parent="Credits" unique_id=2132152800]
 visible = false
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 0
@@ -193,59 +193,59 @@ offset_bottom = 386.652
 scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 20
 
-[node name="SubTitle" type="Label" parent="Credits/Assets"]
+[node name="SubTitle" type="Label" parent="Credits/Assets" unique_id=462243261]
 layout_mode = 2
 text = "VISUAL"
 label_settings = SubResource("LabelSettings_41kea")
 horizontal_alignment = 1
 
-[node name="Names" type="VBoxContainer" parent="Credits/Assets"]
+[node name="Names" type="VBoxContainer" parent="Credits/Assets" unique_id=2041176200]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="CenterContainer9" type="CenterContainer" parent="Credits/Assets/Names"]
+[node name="CenterContainer9" type="CenterContainer" parent="Credits/Assets/Names" unique_id=276535030]
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer9"]
+[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer9" unique_id=186264293]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Kenney - Glyphs"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer4" type="CenterContainer" parent="Credits/Assets/Names"]
+[node name="CenterContainer4" type="CenterContainer" parent="Credits/Assets/Names" unique_id=271290676]
 visible = false
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer4"]
+[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer4" unique_id=1946636594]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Wooden pixel art GUI - Narik"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer6" type="CenterContainer" parent="Credits/Assets/Names"]
+[node name="CenterContainer6" type="CenterContainer" parent="Credits/Assets/Names" unique_id=1894847142]
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer6"]
+[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer6" unique_id=1240329613]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Google font - Press Start Font"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="CenterContainer7" type="CenterContainer" parent="Credits/Assets/Names"]
+[node name="CenterContainer7" type="CenterContainer" parent="Credits/Assets/Names" unique_id=1640560466]
 visible = false
 layout_mode = 2
 
-[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer7"]
+[node name="LinkButton" type="Label" parent="Credits/Assets/Names/CenterContainer7" unique_id=1359549964]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_yqpi3")
 theme_override_font_sizes/font_size = 18
 text = "Pirate bomb - Pixel frog"
 label_settings = ExtResource("3_6aw2s")
 
-[node name="SubTitle" type="Label" parent="Credits"]
+[node name="SubTitle" type="Label" parent="Credits" unique_id=292514602]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

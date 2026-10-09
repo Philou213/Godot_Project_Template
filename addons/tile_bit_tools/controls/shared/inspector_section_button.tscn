@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dkmdolef567aa"]
+[gd_scene format=3 uid="uid://dkmdolef567aa"]
 
 [ext_resource type="Script" uid="uid://b7gb2lps48qu0" path="res://addons/tile_bit_tools/controls/shared/inspector_section_button.gd" id="1_nbqv8"]
 
@@ -12,7 +12,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxs77"]
 
-[node name="InspectorSectionButton" type="Button" groups=["TBTSectionButton"]]
+[node name="InspectorSectionButton" type="Button" unique_id=1138329891 groups=["TBTSectionButton"]]
 custom_minimum_size = Vector2(0, 34)
 anchors_preset = 10
 anchor_right = 1.0
@@ -26,7 +26,7 @@ toggle_mode = true
 flat = true
 script = ExtResource("1_nbqv8")
 
-[node name="BackgroundRect" type="ColorRect" parent="."]
+[node name="BackgroundRect" type="ColorRect" parent="." unique_id=366934742]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -36,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.47451, 0.47451, 0.47451, 1)
 
-[node name="ArrowMarginContainer" type="MarginContainer" parent="."]
+[node name="ArrowMarginContainer" type="MarginContainer" parent="." unique_id=791043410]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,14 +44,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ArrowRect" type="TextureRect" parent="ArrowMarginContainer"]
+[node name="ArrowRect" type="TextureRect" parent="ArrowMarginContainer" unique_id=1863273966]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 stretch_mode = 2
 
-[node name="LabelMarginContainer" type="MarginContainer" parent="."]
+[node name="LabelMarginContainer" type="MarginContainer" parent="." unique_id=2143393332]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,7 +59,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="LabelMarginContainer" groups=["TBTSectionLabel"]]
+[node name="Label" type="Label" parent="LabelMarginContainer" unique_id=946992831 groups=["TBTSectionLabel"]]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Inspector Section"

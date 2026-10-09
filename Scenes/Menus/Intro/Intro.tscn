@@ -276,7 +276,7 @@ vertical_alignment = 1
 
 [node name="Triangle" type="Line2D" parent="NeonPolygons" unique_id=1316547107]
 position = Vector2(640, 360)
-rotation = 189.48195
+rotation = 5.6029253
 scale = Vector2(0.908516, 0.908516)
 points = PackedVector2Array(-41.0775, 23.716106, 41.0775, 23.716106, 0, -47.432213)
 closed = true

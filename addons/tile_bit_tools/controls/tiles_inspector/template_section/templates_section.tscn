@@ -1,48 +1,48 @@
-[gd_scene load_steps=4 format=3 uid="uid://dknch2tbr32yh"]
+[gd_scene format=3 uid="uid://dknch2tbr32yh"]
 
 [ext_resource type="Script" uid="uid://1yisajv8ksd7" path="res://addons/tile_bit_tools/controls/tiles_inspector/template_section/templates_section.gd" id="1_i6wsq"]
 [ext_resource type="PackedScene" uid="uid://bxhlehm73ligy" path="res://addons/tile_bit_tools/controls/tiles_inspector/template_section/template_info_panel.tscn" id="5_tlsqj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t8sf7"]
 
-[node name="TemplatesContainer" type="VBoxContainer"]
+[node name="TemplatesContainer" type="VBoxContainer" unique_id=232645451]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 26.0
 grow_horizontal = 2
 script = ExtResource("1_i6wsq")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1322741627]
 layout_mode = 2
 
-[node name="TagsMenuButton" type="MenuButton" parent="HBoxContainer2"]
+[node name="TagsMenuButton" type="MenuButton" parent="HBoxContainer2" unique_id=1615468672]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Select Tag to Filter..."
 
-[node name="TagsContainer" type="HFlowContainer" parent="." groups=["TBTDynamicContainer"]]
+[node name="TagsContainer" type="HFlowContainer" parent="." unique_id=136410031 groups=["TBTDynamicContainer"]]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TemplateSectionPanel" type="PanelContainer" parent="."]
+[node name="TemplateSectionPanel" type="PanelContainer" parent="." unique_id=771918078]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_t8sf7")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel" unique_id=1076011100]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TemplateSectionPanel/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TemplateSectionPanel/VBoxContainer" unique_id=599332532]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TemplateSectionPanel/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="TemplateSectionPanel/VBoxContainer/HBoxContainer" unique_id=2144485143]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Template"
 
-[node name="TemplatesOptionButton" type="OptionButton" parent="TemplateSectionPanel/VBoxContainer/HBoxContainer"]
+[node name="TemplatesOptionButton" type="OptionButton" parent="TemplateSectionPanel/VBoxContainer/HBoxContainer" unique_id=531828155]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -56,40 +56,40 @@ popup/item_2/id = 1
 popup/item_3/text = "Generic 16 Tiles"
 popup/item_3/id = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer" unique_id=1840807736]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer" unique_id=1834245228]
 layout_mode = 2
 
-[node name="TemplateInfoPanel" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_tlsqj")]
+[node name="TemplateInfoPanel" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=637621471 instance=ExtResource("5_tlsqj")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TerrainContainer" type="PanelContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer" groups=["TBTSubinspectorPropertiesPanel"]]
+[node name="TerrainContainer" type="PanelContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2015907381 groups=["TBTSubinspectorPropertiesPanel"]]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer" unique_id=1354489832]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer" unique_id=1850452033]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer" unique_id=1828150902]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/HBoxContainer" groups=["TBTPropertyLabel"]]
+[node name="Label" type="Label" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=877010557 groups=["TBTPropertyLabel"]]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Terrain Set"
 
-[node name="TerrainSetOptionButton" type="OptionButton" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="TerrainSetOptionButton" type="OptionButton" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=351635319]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -97,10 +97,10 @@ tooltip_text = "No terrain sets found matching template mode. Create a new one i
 disabled = true
 fit_to_longest_item = false
 
-[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer" unique_id=1536873556]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 
-[node name="TerrainPickersContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/MarginContainer" groups=["TBTDynamicContainer"]]
+[node name="TerrainPickersContainer" type="VBoxContainer" parent="TemplateSectionPanel/VBoxContainer/MarginContainer/VBoxContainer/TerrainContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=419284240 groups=["TBTDynamicContainer"]]
 unique_name_in_owner = true
 layout_mode = 2

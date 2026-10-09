@@ -108,7 +108,7 @@ offset_right = 171.0
 pivot_offset = Vector2(170.43, 21.6613)
 script = ExtResource("4_q0me5")
 
-[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer/Play" index="0"]
+[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer/Play" index="0" unique_id=913988668]
 text = "Play"
 label_settings = SubResource("LabelSettings_ts2fx")
 
@@ -127,7 +127,7 @@ offset_right = 171.0
 pivot_offset = Vector2(169.414, 19.0557)
 script = ExtResource("5_tryhm")
 
-[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer2/Credits" index="0"]
+[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer2/Credits" index="0" unique_id=913988668]
 text = "Credits"
 label_settings = SubResource("LabelSettings_8w8b8")
 
@@ -146,7 +146,7 @@ offset_right = 171.0
 pivot_offset = Vector2(168.844, 22.7205)
 script = ExtResource("6_7art6")
 
-[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer4/Settings" index="0"]
+[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer4/Settings" index="0" unique_id=913988668]
 text = "Settings"
 label_settings = SubResource("LabelSettings_mb40c")
 
@@ -165,7 +165,7 @@ offset_right = 171.0
 pivot_offset = Vector2(168.844, 21.825)
 script = ExtResource("6_xfefy")
 
-[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer3/Exit" index="0"]
+[node name="Label" parent="MainMenu/VBoxContainer/CenterContainer3/Exit" index="0" unique_id=913988668]
 text = "Exit"
 label_settings = SubResource("LabelSettings_mdbg0")
 

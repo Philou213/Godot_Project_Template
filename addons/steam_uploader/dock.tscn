@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://hv0oc6brtgsy"]
+[gd_scene format=3 uid="uid://hv0oc6brtgsy"]
 
 [sub_resource type="GDScript" id="GDScript_3et7d"]
 script/source = "@tool
@@ -408,13 +408,13 @@ func _on_file_selected(path: String) -> void:
 	steam_cmd.text = path
 "
 
-[node name="Steam Uploader" type="VBoxContainer" node_paths=PackedStringArray("build_preset")]
+[node name="Steam Uploader" type="VBoxContainer" unique_id=1173311407 node_paths=PackedStringArray("build_preset")]
 offset_right = 503.0
 offset_bottom = 171.0
 script = SubResource("GDScript_3et7d")
 build_preset = NodePath("Build/BuildPreset/Build Preset")
 
-[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." node_paths=PackedStringArray("file_name", "build_preset")]
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1804687306 node_paths=PackedStringArray("file_name", "build_preset")]
 title = "Build successful !"
 initial_position = 2
 size = Vector2i(349, 132)
@@ -428,36 +428,36 @@ script = SubResource("GDScript_yplel")
 file_name = NodePath("../Build/FileName/File Name")
 build_preset = NodePath("../Build/BuildPreset/Build Preset")
 
-[node name="Build" type="VBoxContainer" parent="."]
+[node name="Build" type="VBoxContainer" parent="." unique_id=1171451616]
 layout_mode = 2
 
-[node name="FileName" type="HBoxContainer" parent="Build"]
+[node name="FileName" type="HBoxContainer" parent="Build" unique_id=1764032492]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Build/FileName"]
+[node name="Label" type="Label" parent="Build/FileName" unique_id=1549443417]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 text = "File Name :"
 clip_text = true
 
-[node name="File Name" type="LineEdit" parent="Build/FileName"]
+[node name="File Name" type="LineEdit" parent="Build/FileName" unique_id=1158318526]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "The name of the file that will be executed by Steam. This needs to have the same name as the one you set up in Steamworks."
 placeholder_text = "PieceByPiece"
 
-[node name="BuildPreset" type="HBoxContainer" parent="Build"]
+[node name="BuildPreset" type="HBoxContainer" parent="Build" unique_id=347837090]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Build/BuildPreset"]
+[node name="Label" type="Label" parent="Build/BuildPreset" unique_id=857215449]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 text = "Build Preset :"
 clip_text = true
 
-[node name="Build Preset" type="OptionButton" parent="Build/BuildPreset"]
+[node name="Build Preset" type="OptionButton" parent="Build/BuildPreset" unique_id=491828755]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "If you don't see any build preset you need to create one in Project -> Export -> Add new"
@@ -471,24 +471,24 @@ popup/item_1/id = 1
 popup/item_2/text = "Linux"
 popup/item_2/id = 2
 
-[node name="UploadToSteam" type="VBoxContainer" parent="."]
+[node name="UploadToSteam" type="VBoxContainer" parent="." unique_id=1015798146]
 layout_mode = 2
 
-[node name="SteamAPIKey" type="HBoxContainer" parent="UploadToSteam"]
+[node name="SteamAPIKey" type="HBoxContainer" parent="UploadToSteam" unique_id=1259740703]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadToSteam/SteamAPIKey"]
+[node name="Label" type="Label" parent="UploadToSteam/SteamAPIKey" unique_id=1539884161]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 text = "Steam API Key :"
 clip_text = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UploadToSteam/SteamAPIKey"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UploadToSteam/SteamAPIKey" unique_id=1667433347]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Steam API Key" type="LineEdit" parent="UploadToSteam/SteamAPIKey/HBoxContainer"]
+[node name="Steam API Key" type="LineEdit" parent="UploadToSteam/SteamAPIKey/HBoxContainer" unique_id=1888974027]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "You can get your Steam API key in Steamworks in Accounts and permissions -> Manage Groups -> Everyone -> API Web (on the right sidebar)"
@@ -497,23 +497,23 @@ editable = false
 secret = true
 script = SubResource("GDScript_7y1ml")
 
-[node name="AppRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key"]
+[node name="AppRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key" unique_id=1032704272]
 
-[node name="DepotsRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key"]
+[node name="DepotsRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key" unique_id=1422220318]
 
-[node name="BranchRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key"]
+[node name="BranchRequest" type="HTTPRequest" parent="UploadToSteam/SteamAPIKey/HBoxContainer/Steam API Key" unique_id=142886546]
 
-[node name="AppID" type="HBoxContainer" parent="UploadToSteam"]
+[node name="AppID" type="HBoxContainer" parent="UploadToSteam" unique_id=75426734]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadToSteam/AppID"]
+[node name="Label" type="Label" parent="UploadToSteam/AppID" unique_id=2046112444]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.6
 text = "Steam App :"
 clip_text = true
 
-[node name="Steam App ID" type="OptionButton" parent="UploadToSteam/AppID"]
+[node name="Steam App ID" type="OptionButton" parent="UploadToSteam/AppID" unique_id=1769390377]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "You must input your Steam API key to select an App"
@@ -525,10 +525,10 @@ popup/item_0/id = 3249380
 popup/item_1/text = "Piece by Piece Demo (3429540)"
 popup/item_1/id = 3429540
 
-[node name="DepotIds" type="HBoxContainer" parent="UploadToSteam"]
+[node name="DepotIds" type="HBoxContainer" parent="UploadToSteam" unique_id=1780569765]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadToSteam/DepotIds"]
+[node name="Label" type="Label" parent="UploadToSteam/DepotIds" unique_id=1484582458]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -536,16 +536,16 @@ size_flags_stretch_ratio = 0.6
 text = "Steam depot ID :"
 clip_text = true
 
-[node name="Steam depot IDs" type="OptionButton" parent="UploadToSteam/DepotIds"]
+[node name="Steam depot IDs" type="OptionButton" parent="UploadToSteam/DepotIds" unique_id=1655812699]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "You must input your Steam API key to select a depot"
 disabled = true
 
-[node name="Branch" type="HBoxContainer" parent="UploadToSteam"]
+[node name="Branch" type="HBoxContainer" parent="UploadToSteam" unique_id=433434650]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadToSteam/Branch"]
+[node name="Label" type="Label" parent="UploadToSteam/Branch" unique_id=1296592060]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -553,17 +553,17 @@ size_flags_stretch_ratio = 0.6
 text = "Branch :"
 clip_text = true
 
-[node name="Branch" type="LineEdit" parent="UploadToSteam/Branch"]
+[node name="Branch" type="LineEdit" parent="UploadToSteam/Branch" unique_id=603602852]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "You can leave this blank and assign a branch manually on the Steamworks website in Edit Steamworks Settings -> SteamPipe -> Builds"
 placeholder_text = "public"
 editable = false
 
-[node name="Description" type="HBoxContainer" parent="UploadToSteam"]
+[node name="Description" type="HBoxContainer" parent="UploadToSteam" unique_id=357361161]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadToSteam/Description"]
+[node name="Label" type="Label" parent="UploadToSteam/Description" unique_id=487748868]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -571,19 +571,19 @@ size_flags_stretch_ratio = 0.6
 text = "Build description :"
 clip_text = true
 
-[node name="Description" type="LineEdit" parent="UploadToSteam/Description"]
+[node name="Description" type="LineEdit" parent="UploadToSteam/Description" unique_id=922674470]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "An optionnal build description that will show in the Steamworks website"
 placeholder_text = "fixed all the things"
 editable = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UploadToSteam"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UploadToSteam" unique_id=1729453452]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="Build" type="Button" parent="UploadToSteam/HBoxContainer" node_paths=PackedStringArray("build_preset", "file_name", "confirmation_dialog")]
+[node name="Build" type="Button" parent="UploadToSteam/HBoxContainer" unique_id=2140814728 node_paths=PackedStringArray("build_preset", "file_name", "confirmation_dialog")]
 process_mode = 3
 layout_mode = 2
 size_flags_horizontal = 3
@@ -593,7 +593,7 @@ build_preset = NodePath("../../../Build/BuildPreset/Build Preset")
 file_name = NodePath("../../../Build/FileName/File Name")
 confirmation_dialog = NodePath("../../../ConfirmationDialog")
 
-[node name="RunBuild" type="Button" parent="UploadToSteam/HBoxContainer" node_paths=PackedStringArray("build_preset", "file_name")]
+[node name="RunBuild" type="Button" parent="UploadToSteam/HBoxContainer" unique_id=1894010118 node_paths=PackedStringArray("build_preset", "file_name")]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Run Build"
@@ -601,7 +601,7 @@ script = SubResource("GDScript_hb1na")
 build_preset = NodePath("../../../Build/BuildPreset/Build Preset")
 file_name = NodePath("../../../Build/FileName/File Name")
 
-[node name="Upload" type="Button" parent="UploadToSteam" node_paths=PackedStringArray("build_preset", "file_name", "steam_api_key", "steam_depot_i_ds", "branch", "description", "steam_app_id", "steam_upload", "upload_dialog", "steam_cmd_dialog")]
+[node name="Upload" type="Button" parent="UploadToSteam" unique_id=1107995486 node_paths=PackedStringArray("build_preset", "file_name", "steam_api_key", "steam_depot_i_ds", "branch", "description", "steam_app_id", "steam_upload", "upload_dialog", "steam_cmd_dialog")]
 layout_mode = 2
 tooltip_text = "You must have a Steam API key and a valid build to upload on Steam"
 text = "Upload to Steam"
@@ -617,9 +617,9 @@ steam_upload = NodePath("SteamUpload")
 upload_dialog = NodePath("../../UploadDialog")
 steam_cmd_dialog = NodePath("../../SteamCMDDialog")
 
-[node name="SteamUpload" type="HTTPRequest" parent="UploadToSteam/Upload"]
+[node name="SteamUpload" type="HTTPRequest" parent="UploadToSteam/Upload" unique_id=1290792133]
 
-[node name="UploadDialog" type="ConfirmationDialog" parent="." node_paths=PackedStringArray("username", "password", "tfa", "file_name", "build_preset", "steam_api_key", "steam_app_id", "steam_depot_i_ds", "branch", "description", "steam_cmd", "confirmed_upload")]
+[node name="UploadDialog" type="ConfirmationDialog" parent="." unique_id=1970414832 node_paths=PackedStringArray("username", "password", "tfa", "file_name", "build_preset", "steam_api_key", "steam_app_id", "steam_depot_i_ds", "branch", "description", "steam_cmd", "confirmed_upload")]
 title = "Please log in to Steam to upload this build"
 initial_position = 2
 size = Vector2i(363, 158)
@@ -639,16 +639,16 @@ description = NodePath("../UploadToSteam/Description/Description")
 steam_cmd = NodePath("../SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer/SteamCMD")
 confirmed_upload = NodePath("../ConfirmedUpload")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UploadDialog"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UploadDialog" unique_id=111813900]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 355.0
 offset_bottom = 109.0
 
-[node name="Username" type="HBoxContainer" parent="UploadDialog/VBoxContainer"]
+[node name="Username" type="HBoxContainer" parent="UploadDialog/VBoxContainer" unique_id=653258533]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/Username"]
+[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/Username" unique_id=593381294]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -656,16 +656,16 @@ size_flags_stretch_ratio = 0.6
 text = "Username"
 clip_text = true
 
-[node name="Username" type="LineEdit" parent="UploadDialog/VBoxContainer/Username"]
+[node name="Username" type="LineEdit" parent="UploadDialog/VBoxContainer/Username" unique_id=1247188517]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Your Steam username"
 placeholder_text = "Psonbre"
 
-[node name="Password" type="HBoxContainer" parent="UploadDialog/VBoxContainer"]
+[node name="Password" type="HBoxContainer" parent="UploadDialog/VBoxContainer" unique_id=1514181247]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/Password"]
+[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/Password" unique_id=582492135]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -673,17 +673,17 @@ size_flags_stretch_ratio = 0.6
 text = "Password"
 clip_text = true
 
-[node name="Password" type="LineEdit" parent="UploadDialog/VBoxContainer/Password"]
+[node name="Password" type="LineEdit" parent="UploadDialog/VBoxContainer/Password" unique_id=1427556301]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Your Steam password"
 placeholder_text = "Password"
 secret = true
 
-[node name="TFA" type="HBoxContainer" parent="UploadDialog/VBoxContainer"]
+[node name="TFA" type="HBoxContainer" parent="UploadDialog/VBoxContainer" unique_id=223892813]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/TFA"]
+[node name="Label" type="Label" parent="UploadDialog/VBoxContainer/TFA" unique_id=1054959702]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -691,14 +691,14 @@ size_flags_stretch_ratio = 0.6
 text = "TFA Code"
 clip_text = true
 
-[node name="TFA" type="LineEdit" parent="UploadDialog/VBoxContainer/TFA"]
+[node name="TFA" type="LineEdit" parent="UploadDialog/VBoxContainer/TFA" unique_id=295369744]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Your mobile app Steam Two Factor Authentication (TFA) code. Leave this blank if you do not have TFA enabled"
 placeholder_text = "AAA111"
 secret = true
 
-[node name="ConfirmedUpload" type="AcceptDialog" parent="."]
+[node name="ConfirmedUpload" type="AcceptDialog" parent="." unique_id=85456031]
 auto_translate_mode = 1
 title = "Successful Upload"
 initial_position = 2
@@ -706,7 +706,7 @@ size = Vector2i(304, 80)
 exclusive = false
 dialog_text = "The build was uploaded successfully !"
 
-[node name="SteamCMDDialog" type="ConfirmationDialog" parent="." node_paths=PackedStringArray("steam_cmd", "upload_dialog", "error")]
+[node name="SteamCMDDialog" type="ConfirmationDialog" parent="." unique_id=867272325 node_paths=PackedStringArray("steam_cmd", "upload_dialog", "error")]
 auto_translate_mode = 1
 title = "Please provide a path to steamcmd.exe"
 initial_position = 2
@@ -719,16 +719,16 @@ steam_cmd = NodePath("VBoxContainer/SteamCMD/HBoxContainer/SteamCMD")
 upload_dialog = NodePath("../UploadDialog")
 error = NodePath("VBoxContainer/Error")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SteamCMDDialog"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SteamCMDDialog" unique_id=1837165414]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 445.0
 offset_bottom = 66.0
 
-[node name="SteamCMD" type="HBoxContainer" parent="SteamCMDDialog/VBoxContainer"]
+[node name="SteamCMD" type="HBoxContainer" parent="SteamCMDDialog/VBoxContainer" unique_id=1521375778]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="SteamCMDDialog/VBoxContainer/SteamCMD"]
+[node name="Label" type="Label" parent="SteamCMDDialog/VBoxContainer/SteamCMD" unique_id=2020132729]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -736,17 +736,17 @@ size_flags_stretch_ratio = 0.6
 text = "SteamCMD path : "
 clip_text = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SteamCMDDialog/VBoxContainer/SteamCMD"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SteamCMDDialog/VBoxContainer/SteamCMD" unique_id=34989034]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SteamCMD" type="LineEdit" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer"]
+[node name="SteamCMD" type="LineEdit" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer" unique_id=544450097]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Your Steam username"
 placeholder_text = "steamcmd.exe"
 
-[node name="Button" type="Button" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer" node_paths=PackedStringArray("file_dialog")]
+[node name="Button" type="Button" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer" unique_id=112666650 node_paths=PackedStringArray("file_dialog")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.21
@@ -754,7 +754,7 @@ text = "Pick File"
 script = SubResource("GDScript_7e6n7")
 file_dialog = NodePath("FileDialog")
 
-[node name="FileDialog" type="FileDialog" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer/Button" node_paths=PackedStringArray("steam_cmd")]
+[node name="FileDialog" type="FileDialog" parent="SteamCMDDialog/VBoxContainer/SteamCMD/HBoxContainer/Button" unique_id=482563425 node_paths=PackedStringArray("steam_cmd")]
 title = "Open a File"
 initial_position = 2
 size = Vector2i(348, 180)
@@ -766,7 +766,7 @@ use_native_dialog = true
 script = SubResource("GDScript_3o2nl")
 steam_cmd = NodePath("../../SteamCMD")
 
-[node name="Error" type="Label" parent="SteamCMDDialog/VBoxContainer"]
+[node name="Error" type="Label" parent="SteamCMDDialog/VBoxContainer" unique_id=576985466]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)

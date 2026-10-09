@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dbl6sigulrew8"]
+[gd_scene format=3 uid="uid://dbl6sigulrew8"]
 
 [ext_resource type="Script" uid="uid://cq7cboq7cayw0" path="res://Scripts/Buttons/GamepadUI.gd" id="1_f2mn3"]
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="2_clsxa"]
@@ -42,10 +42,10 @@ shadow_size = 5
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
-[node name="Settings" type="Node2D"]
+[node name="Settings" type="Node2D" unique_id=157327527]
 z_index = 15
 
-[node name="Settings" type="Control" parent="." node_paths=PackedStringArray("FirstControl")]
+[node name="Settings" type="Control" parent="." unique_id=1981760122 node_paths=PackedStringArray("FirstControl")]
 layout_mode = 3
 anchor_right = 0.5
 anchor_bottom = 0.5
@@ -59,7 +59,7 @@ scale = Vector2(2, 2)
 script = ExtResource("1_f2mn3")
 FirstControl = NodePath("TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer/FullscreenCheckBox")
 
-[node name="Title" type="Label" parent="Settings"]
+[node name="Title" type="Label" parent="Settings" unique_id=2116827923]
 layout_mode = 0
 offset_left = 309.0
 offset_top = -15.5
@@ -77,11 +77,11 @@ label_settings = SubResource("LabelSettings_lwssg")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FloatComponent" type="Node" parent="Settings/Title"]
+[node name="FloatComponent" type="Node" parent="Settings/Title" unique_id=1566622047]
 script = ExtResource("3_pn2nt")
 metadata/_custom_type_script = "uid://cfgpej0qc2pw2"
 
-[node name="Back" parent="Settings" instance=ExtResource("4_4ydkw")]
+[node name="Back" parent="Settings" unique_id=1438035629 instance=ExtResource("4_4ydkw")]
 layout_mode = 0
 offset_left = -69.0
 offset_top = -33.5
@@ -89,11 +89,11 @@ offset_right = -69.0
 offset_bottom = -33.5
 pivot_offset = Vector2(118, 21.5)
 
-[node name="FloatComponent" type="Node" parent="Settings/Back/Button" index="1"]
+[node name="FloatComponent" type="Node" parent="Settings/Back/Button" parent_id_path=PackedInt32Array(1438035629, 1264942975) index="1" unique_id=1846227190]
 script = ExtResource("3_pn2nt")
 metadata/_custom_type_script = "uid://cfgpej0qc2pw2"
 
-[node name="TabContainer" type="TabContainer" parent="Settings"]
+[node name="TabContainer" type="TabContainer" parent="Settings" unique_id=211298105]
 custom_minimum_size = Vector2(800, 300)
 layout_mode = 0
 offset_left = 170.5
@@ -109,44 +109,44 @@ tab_focus_mode = 0
 script = ExtResource("5_a5ffe")
 popupItemFont = ExtResource("2_clsxa")
 
-[node name="VIDEO" type="MarginContainer" parent="Settings/TabContainer"]
+[node name="VIDEO" type="MarginContainer" parent="Settings/TabContainer" unique_id=1067606475]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_bottom = -100
 metadata/_tab_index = 0
 
-[node name="VIDEO" type="VBoxContainer" parent="Settings/TabContainer/VIDEO"]
+[node name="VIDEO" type="VBoxContainer" parent="Settings/TabContainer/VIDEO" unique_id=432202591]
 layout_mode = 2
 theme_override_constants/separation = 50
 script = ExtResource("8_uraa8")
 
-[node name="VideoSubtitle" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO"]
+[node name="VideoSubtitle" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO" unique_id=243538016]
 layout_mode = 2
 text = "VIDEO"
 label_settings = SubResource("LabelSettings_3tyqm")
 horizontal_alignment = 1
 
-[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/VIDEO/VIDEO"]
+[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/VIDEO/VIDEO" unique_id=1061696960]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Fullscreen" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items"]
+[node name="Fullscreen" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items" unique_id=1311255733]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen" unique_id=504300260]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Fullscreen" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer"]
+[node name="Fullscreen" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer" unique_id=1237300960]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "FULLSCREEN"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="FullscreenCheckBox" type="CheckButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer"]
+[node name="FullscreenCheckBox" type="CheckButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/Fullscreen/HSplitContainer" unique_id=1338084198]
 layout_mode = 2
 size_flags_horizontal = 0
 focus_mode = 0
@@ -154,21 +154,21 @@ mouse_default_cursor_shape = 2
 button_pressed = true
 script = ExtResource("9_xieh2")
 
-[node name="V-Sync" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items"]
+[node name="V-Sync" type="CenterContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items" unique_id=37752170]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync" unique_id=1284258529]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Label" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer"]
+[node name="Label" type="Label" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer" unique_id=1404494014]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "VSYNC"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="VsyncSlider" type="OptionButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer"]
+[node name="VsyncSlider" type="OptionButton" parent="Settings/TabContainer/VIDEO/VIDEO/Items/V-Sync/HSplitContainer" unique_id=1927279009]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -177,42 +177,42 @@ theme_override_fonts/font = ExtResource("2_clsxa")
 allow_reselect = true
 script = ExtResource("9_ytaa6")
 
-[node name="AUDIO" type="MarginContainer" parent="Settings/TabContainer"]
+[node name="AUDIO" type="MarginContainer" parent="Settings/TabContainer" unique_id=1885976805]
 layout_mode = 2
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_bottom = -100
 metadata/_tab_index = 1
 
-[node name="AUDIO" type="VBoxContainer" parent="Settings/TabContainer/AUDIO"]
+[node name="AUDIO" type="VBoxContainer" parent="Settings/TabContainer/AUDIO" unique_id=858504544]
 layout_mode = 2
 theme_override_constants/separation = 50
 script = ExtResource("8_uraa8")
 
-[node name="AudioSubtitle" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO"]
+[node name="AudioSubtitle" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO" unique_id=1007205331]
 layout_mode = 2
 text = "AUDIO"
 label_settings = SubResource("LabelSettings_wsq6o")
 horizontal_alignment = 1
 
-[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/AUDIO/AUDIO"]
+[node name="Items" type="VBoxContainer" parent="Settings/TabContainer/AUDIO/AUDIO" unique_id=1169620368]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Master" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="Master" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items" unique_id=1397900899]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master" unique_id=404520453]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer" unique_id=19330634]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "MASTER"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="MasterSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer"]
+[node name="MasterSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Master/HSplitContainer" unique_id=1139879191]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -221,21 +221,21 @@ max_value = 1.0
 step = 0.01
 script = ExtResource("9_xieh2")
 
-[node name="Music" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="Music" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items" unique_id=294638803]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music" unique_id=434807043]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer" unique_id=1236357009]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "MUSIC"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="MusicSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer"]
+[node name="MusicSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/Music/HSplitContainer" unique_id=744782513]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -244,21 +244,21 @@ max_value = 1.0
 step = 0.01
 script = ExtResource("9_xieh2")
 
-[node name="SFX" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items"]
+[node name="SFX" type="CenterContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items" unique_id=335011197]
 layout_mode = 2
 
-[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX"]
+[node name="HSplitContainer" type="HSplitContainer" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX" unique_id=1185917937]
 layout_mode = 2
 dragger_visibility = 1
 
-[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer"]
+[node name="Resolution" type="Label" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer" unique_id=2039585647]
 custom_minimum_size = Vector2(220, 0)
 layout_mode = 2
 text = "SFX"
 label_settings = ExtResource("7_snvv8")
 horizontal_alignment = 2
 
-[node name="SFXSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer"]
+[node name="SFXSlider" type="HSlider" parent="Settings/TabContainer/AUDIO/AUDIO/Items/SFX/HSplitContainer" unique_id=119814422]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 focus_mode = 0
@@ -267,7 +267,7 @@ max_value = 1.0
 step = 0.01
 script = ExtResource("9_xieh2")
 
-[node name="GamepadButtons" type="Control" parent="Settings"]
+[node name="GamepadButtons" type="Control" parent="Settings" unique_id=493283271]
 visible = false
 anchors_preset = 0
 offset_top = -28.0
@@ -275,7 +275,7 @@ offset_right = 40.0
 offset_bottom = 12.0
 script = ExtResource("9_w6sgq")
 
-[node name="LBButton" type="TextureRect" parent="Settings/GamepadButtons"]
+[node name="LBButton" type="TextureRect" parent="Settings/GamepadButtons" unique_id=1651484209]
 layout_mode = 0
 offset_left = 270.0
 offset_top = 115.0
@@ -283,7 +283,7 @@ offset_right = 310.0
 offset_bottom = 155.0
 texture = ExtResource("9_rvsk0")
 
-[node name="RBButton" type="TextureRect" parent="Settings/GamepadButtons"]
+[node name="RBButton" type="TextureRect" parent="Settings/GamepadButtons" unique_id=1128733012]
 layout_mode = 0
 offset_left = 830.0
 offset_top = 115.0

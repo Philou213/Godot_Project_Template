@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://b5dqpgdoeb6x"]
+[gd_scene format=3 uid="uid://b5dqpgdoeb6x"]
 
 [ext_resource type="FontFile" uid="uid://b51e4e1htly8h" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_sgonx"]
 [ext_resource type="Script" uid="uid://ukjb2jr8v4ik" path="res://Scripts/Buttons/Button_script.gd" id="2_c2apb"]
@@ -6,7 +6,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nfsqc"]
 
-[node name="Button" type="Button"]
+[node name="Button" type="Button" unique_id=1035948774]
 custom_minimum_size = Vector2(210, 45)
 anchors_preset = 8
 anchor_left = 0.5
@@ -28,7 +28,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_nfsqc")
 flat = true
 script = ExtResource("2_c2apb")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=913988668]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://loch8a1s1gbq"]
+[gd_scene format=3 uid="uid://loch8a1s1gbq"]
 
 [ext_resource type="Script" uid="uid://bmwrc3o3bk6pi" path="res://addons/tile_bit_tools/controls/tiles_preview/tiles_preview.gd" id="1_78hye"]
 [ext_resource type="PackedScene" uid="uid://rt2lmg0mecbq" path="res://addons/tile_bit_tools/controls/tiles_preview/tiles_view.tscn" id="3_8hney"]
@@ -22,7 +22,7 @@ anti_aliasing = false
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vk4i3"]
 
-[node name="TilesPreview" type="Control"]
+[node name="TilesPreview" type="Control" unique_id=824467550]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +34,7 @@ size_flags_vertical = 3
 mouse_filter = 2
 script = ExtResource("1_78hye")
 
-[node name="CollapsedControls" type="Control" parent="."]
+[node name="CollapsedControls" type="Control" parent="." unique_id=1715756138]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BackPanelCollapsed" type="PanelContainer" parent="CollapsedControls" groups=["TBTPreviewPanelBackground"]]
+[node name="BackPanelCollapsed" type="PanelContainer" parent="CollapsedControls" unique_id=168868951 groups=["TBTPreviewPanelBackground"]]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -54,14 +54,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="CollapsedControls/BackPanelCollapsed"]
+[node name="MarginContainer" type="MarginContainer" parent="CollapsedControls/BackPanelCollapsed" unique_id=1182771676]
 layout_mode = 2
 
-[node name="FrontPanelCollapsed" type="PanelContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer" groups=["TBTPreviewPanelForeground"]]
+[node name="FrontPanelCollapsed" type="PanelContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer" unique_id=442595890 groups=["TBTPreviewPanelForeground"]]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_v4yc1")
 
-[node name="MarginContainer" type="MarginContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed"]
+[node name="MarginContainer" type="MarginContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed" unique_id=1273377488]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 8
@@ -69,24 +69,24 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer" unique_id=579040357]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer/HBoxContainer" unique_id=734438109]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "TileBitTools: Preview"
 
-[node name="Button" type="Button" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer/HBoxContainer"]
+[node name="Button" type="Button" parent="CollapsedControls/BackPanelCollapsed/MarginContainer/FrontPanelCollapsed/MarginContainer/HBoxContainer" unique_id=1387067818]
 layout_mode = 2
 mouse_filter = 2
 flat = true
 script = ExtResource("3_74kk7")
 editor_name = "MoveUp"
 
-[node name="ExpandedControls" type="Control" parent="."]
+[node name="ExpandedControls" type="Control" parent="." unique_id=597328802]
 unique_name_in_owner = true
 clip_contents = true
 layout_mode = 1
@@ -97,7 +97,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BackPanel" type="Panel" parent="ExpandedControls" groups=["TBTPreviewPanelBackground"]]
+[node name="BackPanel" type="Panel" parent="ExpandedControls" unique_id=1985369187 groups=["TBTPreviewPanelBackground"]]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 726)
 layout_mode = 1
@@ -109,7 +109,7 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 3
 
-[node name="VSplitContainer" type="VSplitContainer" parent="ExpandedControls"]
+[node name="VSplitContainer" type="VSplitContainer" parent="ExpandedControls" unique_id=2125030852]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -119,81 +119,81 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PlaceholderControl" type="Control" parent="ExpandedControls/VSplitContainer"]
+[node name="PlaceholderControl" type="Control" parent="ExpandedControls/VSplitContainer" unique_id=1066329854]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="FrontContainer" type="PanelContainer" parent="ExpandedControls/VSplitContainer" groups=["TBTPreviewPanelForeground"]]
+[node name="FrontContainer" type="PanelContainer" parent="ExpandedControls/VSplitContainer" unique_id=744736768 groups=["TBTPreviewPanelForeground"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="ExpandedControls/VSplitContainer/FrontContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="ExpandedControls/VSplitContainer/FrontContainer" unique_id=1346157570]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="PreviewContainer" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer"]
+[node name="PreviewContainer" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer" unique_id=1020947500]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_lvdcr")
 
-[node name="MarginContainer" type="MarginContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer" unique_id=412492689]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer" unique_id=1908741282]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer" unique_id=1656408848]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2113450994]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" groups=["TBTSubPropertyLabel"]]
+[node name="Label" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1369326600 groups=["TBTSubPropertyLabel"]]
 layout_mode = 2
 text = "Current Terrain Bits"
 horizontal_alignment = 1
 
-[node name="LeftPreview" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" groups=["TBTPreviewHBoxPanel"]]
+[node name="LeftPreview" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1383473413 groups=["TBTPreviewHBoxPanel"]]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="CurrentTilesView" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/LeftPreview" instance=ExtResource("3_8hney")]
+[node name="CurrentTilesView" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/LeftPreview" unique_id=322690105 instance=ExtResource("3_8hney")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vk4i3")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1420893211]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" groups=["TBTSubPropertyLabel"]]
+[node name="Label" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1638912674 groups=["TBTSubPropertyLabel"]]
 layout_mode = 2
 text = "Preview Changes"
 horizontal_alignment = 1
 
-[node name="RightPreview" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" groups=["TBTPreviewHBoxPanel"]]
+[node name="RightPreview" type="PanelContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1228007197 groups=["TBTPreviewHBoxPanel"]]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="PlaceholderLabel" type="RichTextLabel" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview" groups=["TBTPlaceholderLabel"]]
+[node name="PlaceholderLabel" type="RichTextLabel" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview" unique_id=316530668 groups=["TBTPlaceholderLabel"]]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
@@ -202,15 +202,15 @@ text = "[center]Use the [img]res://addons/tile_bit_tools/controls/icons/tile_bit
 Then click Apply Changes to apply them to the TileSet.[/center]"
 scroll_active = false
 
-[node name="PreviewTilesView" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview" instance=ExtResource("3_8hney")]
+[node name="PreviewTilesView" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview" unique_id=749645693 instance=ExtResource("3_8hney")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="Control" type="Control" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview"]
+[node name="Control" type="Control" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview" unique_id=491266773]
 layout_mode = 2
 
-[node name="ResetButton" type="Button" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview/Control"]
+[node name="ResetButton" type="Button" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/RightPreview/Control" unique_id=2047326859]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
@@ -223,24 +223,24 @@ tooltip_text = "Reset changes"
 script = ExtResource("3_74kk7")
 editor_name = "Reload"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer" unique_id=1784989698]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 32
 alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2112065945]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 theme_override_constants/separation = 16
 
-[node name="Label2" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer" groups=["TBTPropertyLabel"]]
+[node name="Label2" type="Label" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=1305659814 groups=["TBTPropertyLabel"]]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Terrain"
 
-[node name="TerrainOpacitySlider" type="HSlider" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer" groups=["TBTHSlider"]]
+[node name="TerrainOpacitySlider" type="HSlider" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer" unique_id=1953700609 groups=["TBTHSlider"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -249,17 +249,17 @@ max_value = 1.0
 step = 0.05
 value = 0.75
 
-[node name="Control" type="Control" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="Control" type="Control" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1633161895]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=760731373]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
 alignment = 2
 
-[node name="ApplyButton" type="Button" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer2" groups=["TBTTextButton"]]
+[node name="ApplyButton" type="Button" parent="ExpandedControls/VSplitContainer/FrontContainer/MarginContainer/PreviewContainer/MarginContainer/VBoxContainer/HBoxContainer2/HBoxContainer2" unique_id=1114414099 groups=["TBTTextButton"]]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

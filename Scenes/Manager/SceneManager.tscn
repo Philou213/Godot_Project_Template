@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cxgrba7hrmmij"]
+[gd_scene format=3 uid="uid://cxgrba7hrmmij"]
 
 [ext_resource type="Script" uid="uid://dl8swqx65ukxg" path="res://Scripts/Manager/SceneManager.gd" id="1_yswi4"]
 
@@ -54,13 +54,13 @@ _data = {
 &"fade_out": SubResource("Animation_ll6a8")
 }
 
-[node name="SceneManager" type="Node2D" groups=["GameManager"]]
+[node name="SceneManager" type="Node2D" unique_id=1533738315 groups=["GameManager"]]
 script = ExtResource("1_yswi4")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=432315061]
 layer = 128
 
-[node name="TransitionRect" type="ColorRect" parent="CanvasLayer"]
+[node name="TransitionRect" type="ColorRect" parent="CanvasLayer" unique_id=1971107901]
 modulate = Color(1, 1, 1, 0)
 top_level = true
 anchors_preset = 15
@@ -71,7 +71,5 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TransitionRect"]
-libraries = {
-&"": SubResource("AnimationLibrary_ll6a8")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/TransitionRect" unique_id=621892228]
+libraries/ = SubResource("AnimationLibrary_ll6a8")
